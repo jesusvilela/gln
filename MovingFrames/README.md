@@ -195,5 +195,93 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The previous check.sh covers phases 01–04. These two commands print their
-own axiom audits.
+The combined check.sh now covers phases 01–09, including these two files.
+
+## 07 · From one endpoint to an entire history
+
+[Phase07](Phase07.lean) generalizes the two-step calculation. Choose the
+probe basis from bottom to top. For a chain with unit steps, the j-th
+coordinate of the total operator is $Nx_j+x_{j+1}$, with boundary $x_m=0$.
+Continue the coordinates by zero. Once the first coordinate is chosen,
+every later one is forced.
+
+$$x_j=(-N)^j x_0,\qquad N^m x_0=0.$$
+
+Lean proves a linear equivalence between these sequences and the kernel of
+$N^m$ for every m, including zero. The choice of chain coordinates is the
+input model. Identifying an arbitrary arithmetic tensor representation with
+these coordinates remains a separate step. This argument uses no division
+by binomial coefficients. It works even where the Phase 04 pure endpoint
+construction loses multiplicity in positive characteristic.
+
+## 08 · Read the architecture from the increments
+
+[Phase08](Phase08.lean) proves two complementary statements. Write d(m) for
+the dimension calculated in Phase 07. Restrict N to its m-th image. Its
+kernel is precisely the layer from Phase 02, and its image is the next
+image. Rank-nullity gives
+
+$$d(m+1)-d(m)=\dim K_m(N).$$
+
+This calculation needs no basis and no nilpotence assumption. For a list of
+Jordan lengths s, a chain of length r contributes min(m,r) to d(m).
+Lean proves that the difference of consecutive increments of this sum
+counts the chains of length exactly m+1. The list theorem assumes the
+profile formula. It does not construct a Jordan basis from a matrix.
+
+| Lengths | d(0) | d(1) | d(2) | d(3) | d(4) | Successive increments |
+|---|---:|---:|---:|---:|---:|---|
+| 3, 1 | 0 | 2 | 3 | 4 | 4 | 2, 1, 1, 0 |
+| 2, 2 | 0 | 2 | 4 | 4 | 4 | 2, 2, 0, 0 |
+
+At depth one both answers are two. The first row loses one chain immediately.
+The second loses both together one step later. This explains the separation
+observed in Phase 06.
+
+## 09 · From Riemann's series back to Euler's factors
+
+[Phase09](Phase09.lean) asks how little of the analytic comparison suffices.
+Suppose at each required depth the two ordinary Dirichlet series converge
+absolutely sufficiently far right and agree for all sufficiently large real
+arguments. The threshold may vary with depth. Mathlib's L-series uniqueness
+theorem then identifies every positive-index coefficient.
+
+Fix a rational prime p. The exact local hypothesis at depth m is
+
+$$P_m(T)\sum_{k\ge 0} a_m(p^k) T^k=1$$
+
+as a formal power series. The same condition must hold on the other side.
+Equality of the coefficients forces equality of the inverse polynomials by
+uniqueness of the reciprocal. No analytic continuation is used. Lean only
+needs p nonzero for this implication. Primality enters the arithmetic
+interpretation of the coefficient identity.
+
+The second hypothesis identifies the degree of each polynomial with the
+chosen dimension profile. The spectral degree lemma verifies this for a
+product of one linear factor per coordinate with nonzero eigenvalues.
+Nontrivial inertia may leave fewer visible coordinates. A degree computed
+on inertia invariants cannot silently be assigned to the whole kernel.
+
+| Verified implication | Data needed |
+|---|---|
+| Equal layer dimensions at depth m | Calibrated probe comparisons at m and m+1 |
+| Equal counts of length m+1 | Calibrated chain profiles at m, m+1 and m+2 |
+| Same positive lengths up to permutation | Common upper bound B and comparisons at depths 0 through B+1 |
+
+The last bound is sufficient. Depth zero can be supplied by the trivial
+factor 1. No optimality claim is made.
+
+### Where a rational prime loses the name of a place
+
+For two degree-one places above p, exchanging distinct factors P and Q
+preserves their product. Lean checks the ordered pairs differ. Even perfect
+knowledge of the product leaves this ambiguity. More generally the rational
+prime can see a product of factors with variables raised to residue degrees.
+The isolation assumption needs an arithmetic proof or additional observations
+that separate the places.
+
+The formal implication runs from global equality to local recovery. To go
+back up, one must construct global probe families with the desired local
+types, prove the coefficient and degree identities, and obtain the analytic
+comparisons. These are open here. The proofs do not import Challenge.lean
+or establish its reciprocity assertions.
