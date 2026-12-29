@@ -113,3 +113,87 @@ Weil character decomposition, the full parameter identities, automorphy or
 global reciprocity. The abstract tensor layer theorem and the reindexed matrix
 cutoff are separate results. A coordinate identification for the full tensor
 layer theorem remains to be formalized.
+
+## 05 · How a change of frame travels up a tower
+
+[Phase05](Phase05.lean) reads the block formula in
+[IsInduced](../Challenge.lean#L23472-L23474) from the input coset outwards.
+For $K\subset H\subset G$, write $g r_x=r_{x'}h$ and $h s_y=s_{y'}k$.
+Then
+
+$$g(r_xs_y)=(r_{x'}s_{y'})k.$$
+
+The outer representative has absorbed part of the motion. Only h reaches the
+inner frame. Lean checks the factorization, its cocycle law under successive
+moves, uniqueness given unique coordinates, and agreement on a labelled block
+with the nested action. The theorem uses compatible representatives.
+Arbitrary independent choices of representatives require a change of basis.
+The chart hypotheses do not construct the full induced Galois representation.
+
+[Restriction](../Challenge.lean#L24641) keeps N fixed. When inertia acts
+through a smaller group, any previously fixed endpoint stays fixed, and new
+ones may appear. This inclusion holds separately at every depth. It does
+not identify the Frobenius operators at two places.
+
+## 06 · What would Euler need to ask twice?
+
+[Phase06](Phase06.lean) starts at the [inverse local factor](../Challenge.lean#L1237-L1241).
+With trivial inertia and variable T it reads $\det(1-TF\mid\ker N)$.
+Can this factor, even together with F on the whole space, tell us how
+the four coordinates are joined?
+
+Take $F=\mathrm{diag}(1,q,q^2,q)$ over the complex numbers with q a prime
+power. Use the convention $FN=qNF$ and the basis a,b,c,d.
+
+| Operator | Nonzero steps | Chain lengths | Kernel | Image of the square |
+|---|---|---|---|---|
+| A | a → b → c | 3, 1 | span(c,d) | span(c) |
+| B | a → d and b → c | 2, 2 | span(c,d) | zero |
+
+Both inverse factors are $(1-q^2T)(1-qT)$. The endpoint c remembers
+a two-step history only in A. The difference survives any change of frame
+by Phase 02. This is a local example without a purity assumption.
+
+### The second question uses Phase 04
+
+Tensor each system with the same chain of length two, with bottom weight q
+and top weight 1. In bottom and top coordinates the total operator is
+$(x,y)\mapsto(Nx+y,Ny)$. Its kernel consists exactly of pairs
+$(x,-Nx)$ with $N^2x=0$. Thus the second question sees one step further.
+
+Lean checks the coordinate descriptions. For A the first coordinate of x
+must vanish. For B all four are free. Frobenius on the graph acts by qF
+on x, since $FN=qNF$. Reading the diagonal entries gives the following
+inverse factors by hand.
+
+$$P_A^{(2)}(T)=(1-q^2T)^2(1-q^3T),\qquad
+P_B^{(2)}(T)=(1-qT)P_A^{(2)}(T).$$
+
+### What can a family of questions recover?
+
+For a single probe chain of length m, each successive coordinate satisfies
+$x_{r+1}=-Nx_r$, ending with $Nx_{m-1}=0$. Hence the kernel is the graph
+over $\ker N^m$. In characteristic zero the degree of the inverse factor
+equals its dimension when inertia is trivial and Frobenius invertible.
+Writing that degree as d(m), with d(0)=0, the difference d(m)−d(m−1)
+counts chains of length at least m. Each chain of length s contributes
+min(m,s). This recovers the Jordan lengths, without identifying a global
+automorphic representation. This general argument and the determinant
+computations are mathematical deductions outside the Lean proofs.
+
+A global product made from identical local factors agrees wherever the
+products converge. Analytic continuation alone cannot separate identical
+germs. The example supplies no global pair. The open arithmetic question is
+which local probes can actually be realized together by global data.
+
+### Recheck the two additions
+
+Both files use only Lean 4.34.1 Init. From the repository root run
+
+```sh
+lean -DwarningAsError=true MovingFrames/Phase05.lean
+lean -DwarningAsError=true MovingFrames/Phase06.lean
+```
+
+The previous check.sh covers phases 01–04. These two commands print their
+own axiom audits.
