@@ -7,7 +7,7 @@ out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
 mkdir -p "$out/MovingFrames"
 export LEAN_PATH="$out:${LEAN_PATH:-}"
-for phase in Phase02 Phase03 Phase04 Phase05 Phase06 Phase07 Phase08 Phase09; do
+for phase in Phase02 Phase03 Phase04 Phase05 Phase06 Phase07 Phase08 Phase09 Phase10 Phase11 Phase12; do
   lean -DwarningAsError=true -o "$out/MovingFrames/$phase.olean" "MovingFrames/$phase.lean" | tee -a "$out/audit"
 done
 lean -DwarningAsError=true MovingFrames/Audit.lean | tee -a "$out/audit"

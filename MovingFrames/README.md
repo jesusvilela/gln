@@ -195,7 +195,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–09, including these two files.
+The combined check.sh now covers phases 01–12, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -285,3 +285,87 @@ back up, one must construct global probe families with the desired local
 types, prove the coefficient and degree identities, and obtain the analytic
 comparisons. These are open here. The proofs do not import Challenge.lean
 or establish its reciprocity assertions.
+
+## 10 · A place can move between charts without losing its name
+
+[Phase10](Phase10.lean) treats the finite fibre above a prime as a discrete
+space. Each chart covers a subset and uses its own permutation of the
+indices. Moving from c to d means reading a label in c and finding the
+same ideal in d. Lean proves that a detour through a third frame gives the
+same answer. The frames can vary independently. This is the discrete
+change-of-coordinates part of the moving moving frame.
+
+The sheaf here is the sheaf of functions with a specified value type at
+each point. Lean proves existence and uniqueness of a glued function from
+agreement on overlaps, including the transport of dependent values. This
+is a direct proof of the gluing law for this sheaf.
+
+What should a chart measure? For a target v the Chinese remainder theorem
+gives a single integral element a whose residue is 1 at v and 0 at each
+other place above p. The rest of the proof only uses the zero pattern.
+Distinct target places give distinct survival patterns.
+
+## 11 · Ask Euler before collecting equal norms
+
+[Phase11](Phase11.lean) takes an ideal I and keeps it if every place above
+p dividing I has nonzero residue of a. This test is multiplicative because
+a prime divides a product exactly when it divides at least one factor.
+Ideals supported away from p always pass. Only the finite fibre is tested,
+so accidental divisors of a elsewhere cause no damage.
+
+For a complex weight b on integral ideals form a global sequence
+
+$$g_v(n)=\sum_{\mathrm N I=n,\ I\text{ passes at }v} b(I).$$
+
+Lean proves that if $\mathrm N v=p$, then for every $k\ge 0$,
+
+$$g_v(p^k)=b(v^k).$$
+
+The induction starts at the unit ideal. For positive k a maximal ideal above
+p divides I. The test forces this divisor to be v. Remove it, divide the norm
+by p and repeat. This also excludes mixed products. No multiplicativity of
+b is required.
+
+### A hand calculation at 5
+
+In the Gaussian integers, the two places are given by i mapping to 2 or
+−2 modulo 5. The element 3+4i evaluates to 11 and −5, hence to 1 and 0.
+Call the places v and w in that order. At norm 25 the ordinary coefficient
+adds the weights on v², vw and w². The first selector keeps only v².
+Its conjugate keeps only w². Even if the two weights happen to be equal,
+the tests select different ideals. This illustration is separate from the
+general Lean proofs.
+
+## 12 · One family of observations in every frame
+
+[Phase12](Phase12.lean) indexes places canonically by maximal ideals over
+p. For an infinite Dedekind domain finite free over the integers, assume
+every such place has norm p, as at a completely split prime. Finiteness of
+the fibre follows from finiteness of the norm-p set. No enumeration is
+required. The single-place result also works in a mixed fibre when its
+full finite list is supplied and the target has norm p.
+
+* **split_probes** chooses selectors for all places simultaneously, before
+  choosing the weights. Every chart reads a unique global array indexed by
+  place, probe depth and integer norm. The construction uses classical choice.
+* **compatible** allows independent choices of integral lifts in each frame.
+  The entire sequences agree on overlaps because the selection predicates
+  agree. Equality holds at all norms.
+* **family** derives the Phase 09 isolation condition from the local reciprocal
+  polynomial at powers of one ideal. **reconstruct** then proves equality of
+  the two chain partitions up to permutation, assuming degree calibration,
+  bounded positive chain lengths and SameTail for these filtered series at
+  depths zero through B+1.
+
+Euler's local multiplication and Riemann's uniqueness question meet at the
+order of operations. Filtering the ideal coefficients first preserves the
+place label. Analytic comparison can then recover that labelled answer.
+Exchanging two factors in a previously aggregated series remains invisible.
+
+**Boundary.** These are global coefficient probes. They require access to
+ideal-indexed data. Equality of the original unsieved series does not imply
+equality of the filtered series. The proofs do not construct automorphic
+representations or Hecke characters realizing the probes, prove convergence
+or comparison for the challenge's families, or identify local monodromy
+degrees at ramified places. All twelve phases can be checked together with
+`lake env bash MovingFrames/check.sh`.
