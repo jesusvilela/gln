@@ -195,7 +195,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–12, including these two files.
+The combined check.sh now covers phases 01–15, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -367,5 +367,81 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All twelve phases can be checked together with
+degrees at ramified places. All fifteen phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
+
+## 13 · Which character did we actually construct?
+
+[Phase13](Phase13.lean) identifies the modulus hidden in the CRT selector.
+Fix v over p and multiply the other prime ideals over p to form M.
+An integral ideal I survives exactly when it is coprime to M. Indeed,
+coprimality with each other maximal ideal says that none divides I.
+
+$$\epsilon_M(I)=\mathbf{1}_{I+M=\mathcal O}.$$
+
+Lean packages this function as a multiplicative map into the complex numbers.
+It is the principal character on ideals coprime to M, extended by zero.
+[Phase15](Phase15.lean) proves that weighting the ideal coefficients by
+this map reproduces the Phase 11 sieve at **every** integer norm.
+
+There is an important distinction at the excluded primes. The trivial
+idele-class character takes value one everywhere. The zeros here come from
+the convention of omitting Euler factors at the modulus. The mask itself
+cannot take values in complex units when a competing place is excluded.
+The [challenge's Hecke structure](../Challenge.lean#L580-L583) requires
+a continuous unit-valued map trivial on principal ideles. We have established
+the ideal-side formula. We have not constructed a new primitive character.
+
+## 14 · Let the frame change with the competitor
+
+[Phase14](Phase14.lean) asks how to isolate one ideal without assuming a
+single test already isolates it. Fix a norm and a target I. For each
+other ideal J of that norm choose a test f with f(I) different from f(J).
+The choice may vary with J. Suppose the available tests contain 1 and
+are closed under pointwise multiplication.
+
+If b is the difference of the two systems of coefficients, our observations
+say that the sum of b times each test is zero on this finite fibre.
+Replace b by the function
+
+$$b'(K)=b(K)(f(K)-f(J)).$$
+
+Every new observation against g still vanishes. It is the observation
+against fg minus f(J) times the observation against g. The competitor J
+has disappeared. Every earlier zero survives, and the target has acquired
+a nonzero multiplier. Induction leaves only the target.
+
+For two places with coefficients x and y, the two readings x+y and
+αx+βy recover x by subtracting β times the first reading and dividing by
+α−β. The induction is this same operation on a larger fibre. Linear
+combinations occur in the proof. Only the original tests and their
+products need analytic comparisons.
+
+## 15 · From twisted series to the length of one chain
+
+[Phase15](Phase15.lean) combines the finite argument with uniqueness of
+Dirichlet series. For each test f the coefficient at n is the sum of
+b(I)f(I) over ideals of norm n. Absolute convergence sufficiently far
+right and equality on a real tail give equality of these coefficients
+for positive n. Thresholds may vary between comparisons.
+
+At a place v of norm p, apply Phase 14 to the target vᵏ for each k.
+The test family may change with k and probe depth. Recovering all these
+coefficients identifies the reciprocal power series, hence its inverse
+polynomial. With the local degree calibration from Phase 12, comparisons
+at depths m, m+1 and m+2 recover the number of chains of length m+1.
+
+**Negative control.** If every test factors through the absolute norm,
+two distinct places of norm p give identical readings on the individual
+ideals. Even infinitely many such tests cannot meet the required separation
+condition. This is a failure of the observations before analytic continuation
+enters the argument.
+
+**Scope.** The deletion mask is a proved separator. The more general
+theorem also accepts nonvanishing tests if a product-closed separating
+family and the twisted comparisons are supplied. It does not derive those
+comparisons from the original untwisted equality. A construction of suitable
+idele-class twists with the analytic identities for the challenge remains
+open. Three depths still involve all prime-power exponents in this proof.
+
+Run `lake env bash MovingFrames/check.sh` to check phases 01–15 together.
