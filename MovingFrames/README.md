@@ -195,7 +195,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–15, including these two files.
+The combined check.sh now covers phases 01–18, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -367,7 +367,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All fifteen phases can be checked together with
+degrees at ramified places. All eighteen phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -444,4 +444,91 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–15 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–18 together.
+
+## 16 · Which changes of frame really distinguish two ideals?
+
+[Phase16](Phase16.lean) starts with a map q into a finite abelian group G.
+Take all complex characters of G and compose them with q. Mathlib's duality
+theorem gives the precise limit of these observations. Some character
+distinguishes x and y exactly when q(x) and q(y) differ. The resulting tests
+are finite, closed under multiplication, everywhere nonzero and include 1.
+
+For nonzero integral ideals take q to be the actual ideal class map.
+It is multiplicative, and the characters are trivial on principal ideals.
+The value assigned at the zero ideal merely makes the functions total.
+The positive norm fibres used in the proof never contain that ideal.
+These are unramified characters on the ideal side. We do not construct
+the continuous idelic maps required by Challenge.lean.
+
+There is an unavoidable loss of information. Raise any two classes to
+the exponent of the group and they both become the identity. Even all
+characters together can no longer separate them. Phase 15 asked for
+comparisons at every power. Do we need that much?
+
+## 17 · How far must Euler's expansion be read?
+
+[Phase17](Phase17.lean) answers this for local inverse polynomials of
+degree at most B. Suppose PS = QT = 1 as formal power series. Then
+
+$$Q-P=(S-T)PQ.$$
+
+Agreement of S and T through degree B forces the same agreement of Q
+and P. There are no higher polynomial coefficients left to compare.
+Lean proves this using truncation of formal series. No convergence or
+evaluation at a complex point enters the argument.
+
+The bound is sharp for arbitrary normalized polynomials. For B positive,
+1 and 1−Xᴮ have reciprocal series that first differ at degree B.
+This last example is a hand check.
+
+## 18 · The first collision of two places
+
+[Phase18](Phase18.lean) combines the preceding results with uniqueness
+of Dirichlet series from Phase 15. The exponent cutoff B here bounds
+the **polynomial degrees**. The earlier cutoff on chain lengths plays
+a different role.
+
+Suppose exactly two maximal ideals v and w lie over p and both have
+norm p. Put
+
+$$r=\operatorname{ord}([w][v]^{-1}).$$
+
+Every ideal of norm pᵏ is vⁱwʲ with i+j=k. Relative to the target vᵏ
+its ideal class differs by the j-th power of the displayed ratio.
+Two consequences are verified in Lean.
+
+* For k below r, every competitor differs from the target in the class
+  group. Some character detects the difference.
+* At k=r, the distinct ideals wʳ and vʳ have equal norm and identical
+  readings under every ideal-class character.
+
+For example, if the ratio has order three, the successive competing
+ratios at depth two are g and g². At depth three the competitor w³
+contributes g³=1. This is a calculation in a cyclic subgroup, without
+an assertion about a particular number field.
+
+**The exact separation test for this two-place case is B < r.** Failure
+at r concerns individual coefficient identification by these characters.
+It does not prove that no other arithmetic constraint can determine the
+polynomial. In a class-number-one field r=1, so ordinary class characters
+already fail at the first positive power. The Gaussian example of Phase 11
+still works with the deletion mask.
+
+### What the bridge now requires
+
+For a fixed depth, finite_factor permits a different finite abelian
+label space at each exponent through B. An arbitrary labelling gives
+tests on a set. Multiplicative arithmetic twists require multiplicative
+labels on the relevant ideals. The ideal class specialization class_count
+uses the same finite family at all these exponents and three consecutive
+depths to compare one chain multiplicity. For the two-place case,
+order_test supplies its separation premise when B < r.
+
+The local reciprocal identities, degree calibration and equality on a real
+tail of the absolutely convergent twisted series are still inputs. The
+number of required series is finite. Equality on a real tail is an analytic
+hypothesis, not a finite numerical check. No untwisted comparison alone
+is promoted to a family of twisted equalities.
+
+Run `lake env bash MovingFrames/check.sh` from the repository root.
