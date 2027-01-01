@@ -1751,7 +1751,25 @@ entangled, because both the square law and 5 | B depend on p mod 5.
 Caveats. C is a conjecture. Its existence as a density is of Artin/Hooley
 type, and would need GRH-style input to prove. The observed proportion
 0.5709 was known before C was computed (PREREG-75 says so), but nothing
-was fitted. Constants of this shape are classical for Artin-type problems
-(Hooley, and Moree's survey); I did not search for this specific one.
+was fitted. Constants of this shape are classical for Artin-type problems.
+
+Literature note (web search, 2027-01-01; abstracts and snippets only, not
+full papers). r(p) is the rank of apparition of the Lucas sequence U(4, 5),
+whose discriminant is −4, taken modulo the units {±1, ±i}. "Primes of
+maximal rank", where the rank equals p − (D/p), are an established
+notion ([Ieronymou](https://cs.uwaterloo.ca/journals/JIS/VOL17/Ieronymou/ier5.pdf)).
+Densities of primes with d | rank are proved, or conditional on GRH:
+[Sanna](https://arxiv.org/pdf/2008.12506),
+[index of appearance](https://arxiv.org/pdf/2212.06127) and
+[Cera Da Conceição](https://arxiv.org/abs/2604.20014). See also
+[Moree 1996](https://jtnb.centre-mersenne.org/item/JTNB_1996__8_2_449_0)
+and [Moree–Stevenhagen 2001](https://jtnb.centre-mersenne.org/item/JTNB_2001__13_1_241_0.pdf).
+Near-primitive-root densities have the form ρ·A with ρ rational
+([near-primitive roots](https://arxiv.org/pdf/1112.5090)). None of these
+sources, as far as the snippets show, states the square law for
+(2+i)/(2−i) or the constant (29/19)·A. Both are special cases of that
+machinery: the square law is the q = 2 Kummer entanglement, since
+√z ∈ ℚ(ζ₂₀). They are recorded as likely known in principle and not
+located, with no novelty claimed.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
