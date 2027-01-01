@@ -25,3 +25,17 @@ the formula with brute force on random integer matrices for
   the cycle stops at multiplicativity and says so.
 * Out of scope for this cycle: the Laplace identity (the wedge pairing
   into the top degree), the Hodge star, and the general-n Phase 26.
+
+## Outcome (recorded after the run)
+
+* Held, all three parts, over any commutative ring, for every m and n.
+  `compound_mul` follows from `exteriorPower.map_comp`. `compound_apply`
+  extracts the minor from `ιMultiDual_apply_ιMulti`. The transpose
+  introduced there is removed with `det_transpose`. `cauchy_binet`
+  follows from both. Only [propext, Classical.choice, Quot.sound].
+* Control: 2725 minor identities matched brute force on random integer
+  matrices. The minors were computed by permutation expansion, which is
+  independent of the exterior algebra.
+* The kill condition did not trigger. No amendments.
+* Still open for a general-n Phase 26: Laplace (the wedge pairing
+  ⋀ⁿ × ⋀ⁿ → ⋀²ⁿ ≅ R scales by det), then the Hodge star identity.

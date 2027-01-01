@@ -195,7 +195,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–30, including these two files.
+The combined check.sh now covers phases 01–31, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -367,7 +367,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All thirty phases can be checked together with
+degrees at ramified places. All thirty-one phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -444,7 +444,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–30 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–31 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -824,5 +824,23 @@ The separation itself is proved for SO(4) only. At SO(8) it is measured
 and independently replicated, but it rests on a sampled identity. A Lean
 proof for all n would first need Cauchy–Binet, Laplace expansion and the
 Hodge star on exterior powers. Mathlib does not yet provide them.
+
+## 31 · Cauchy–Binet in every size
+
+This is the first brick of the general-n proof. It was
+[pre-registered](PREREG-31.md). [Phase31](Phase31.lean) defines the
+compound C_n(X) as the matrix of `exteriorPower.map n X` in Mathlib's
+subset basis of ⋀ⁿ R^m. Three results hold over any commutative ring,
+for every m and n:
+
+* `compound_mul`: C_n(AB) = C_n(A) C_n(B). This is functoriality.
+* `compound_apply`: entry (s, t) is the minor det X[s, t].
+* `cauchy_binet`: det (AB)[s, t] = Σ_u det A[s, u] · det B[u, t].
+
+Mathlib had none of the three. [cauchy_binet_control.py](cauchy_binet_control.py)
+checks 2725 instances against minors computed by permutation expansion.
+Still missing for a general-n Phase 26: the Laplace identity, that the
+wedge pairing scales by det, and the Hodge star identity that follows
+from it.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
