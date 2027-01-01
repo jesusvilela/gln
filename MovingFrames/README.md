@@ -195,7 +195,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–34, including these two files.
+The combined check.sh now covers phases 01–35, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -367,7 +367,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All thirty-four phases can be checked together with
+degrees at ramified places. All thirty-five phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -444,7 +444,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–34 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–35 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -900,5 +900,32 @@ Hᵀ = (−1)^(n·n) H. Swapping the two blocks of the top wedge gives
 det G = (−1)^(n·n). The signs cancel. So ⋀ⁿ R²ⁿ splits into the ±1
 eigenspaces of S wherever 2 is a unit, in every dimension. That is the
 setting in which Phase 32's reading of the test applies.
+
+## 35 · The [2,…,2] obstruction in every SO(4m)
+
+[Pre-registered](PREREG-35.md). Phase 26 proved the obstruction for SO(4)
+only. [Phase35](Phase35.lean) proves it for every SO(4m), over any
+commutative ring with 2 ≠ 0. The invariant is new to this programme and
+classical in substance: it distinguishes the two families of Lagrangian
+subspaces.
+
+* **The invariant** (`eigen_conj`). If S C_n(N) = c C_n(N), then
+  conjugating N by an orthogonal X gives eigenvalue det X · c.
+* **The witness** (`compound_N₁`, `star_N₁`). Let N₁ = [[0, a], [0, 0]]
+  for a skew n×n block a. Its image is the Lagrangian span{e₀, …, e₍ₙ₋₁₎}.
+  C_n(N₁) has a single nonzero entry det a, and S C_n(N₁) = ε C_n(N₁)
+  with ε = (−1)^(n·n).
+* **The theorem** (`not_SO_conjugate_general`, `very_even_obstruction`).
+  With P the reflection swapping e_(i₀) and e_(n+i₀), the nilpotents N₁
+  and P N₁ P lie in so(G) and have the same layers (Phase 28). If
+  2 det a ≠ 0, no X with Xᵀ G X = G and det X = 1 conjugates one to
+  the other. For a = J, the standard skew block of size 2m, det J is a
+  unit, so the condition is exactly 2 ≠ 0.
+
+The very even class [2,…,2] is therefore proved to split in every SO(4m).
+[lagrangian_control.py](lagrangian_control.py) confirms the signs on
+random conjugates at 2n = 4 and 8. **Still measured only:** other very
+even classes such as [4,4], where N² ≠ 0 and C_n(N) is no longer rank
+one. That N₁ has rank n is also measured rather than stated in Lean.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
