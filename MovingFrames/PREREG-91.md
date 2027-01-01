@@ -10,3 +10,10 @@ Written 2027-01-01 after §90, before any ℓ other than 5 and 13 is examined.
 Kill: any exception. If some ℓ fails, the failing classes
 (p mod 16, p mod ℓ) will be reported.
 Code: `quartic_law.py` with a flag to test the general law.
+
+## Outcome (recorded after the run)
+
+* **P156 held:** 0 exceptions for all ten ℓ (185,466 cases).
+* Literature: the shape matches Burde's rational quartic reciprocity
+  (seen in search summaries of arXiv 1310.6591 and 2002.02236, not read
+  in full). It has not been derived from them.

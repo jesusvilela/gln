@@ -1,6 +1,6 @@
 # Reading guide
 
-Eighty-five short cycles are hard to review in order. This page says what
+Ninety-one short cycles are hard to review in order. This page says what
 the programme proves, which files carry it, and where to be sceptical.
 The [README](README.md) is the full chronological record.
 
@@ -61,7 +61,7 @@ global Langlands for GLₙ, and it does not touch `Challenge.lean`.
   above at every prime other than 2 and 5 (65–67), relate it across
   coprime moduli (68), and at prime powers (69–72), where 463 is exceptional; a square law (73–74)
   explains how often the prime bound is attained. [RAY_DEPTH.md](RAY_DEPTH.md)
-  summarises 63–85 in one page. These build on the recovery machinery of 07 to 17.
+  summarises 63–91 in one page. These build on the recovery machinery of 07 to 17.
 
 ## Superseded as results
 

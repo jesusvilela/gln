@@ -43,6 +43,8 @@ python3 MovingFrames/factor_control.py
 python3 MovingFrames/split_primes.py 200000
 python3 MovingFrames/wss_split.py 3000
 python3 MovingFrames/lucas_wieferich.py 20000
+python3 MovingFrames/index_dist.py 200000 quartic
+python3 MovingFrames/quartic_law.py 3 200000 2 3
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
 mkdir -p "$out/MovingFrames"
