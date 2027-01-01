@@ -17,7 +17,9 @@ def mk(g, m): return (g[0] % m, g[1] % m)
 def coll(g, j, m):
     u, w = pw(mk(g, m), j, m), pw(mk((g[0], -g[1]), m), j, m)
     return any(mul(e, u, m) == w for e in [(1, 0), (m-1, 0), (0, 1), (0, m-1)])
-def divisors(n): return [d for d in range(1, n + 1) if n % d == 0]
+def divisors(n):
+    small = [d for d in range(1, math.isqrt(n) + 1) if n % d == 0]
+    return sorted(set(small + [n // d for d in small]))
 def depth(g, m, cands): return min(d for d in cands if coll(g, d, m))
 def poisson_interval(lam, lo=0.005, hi=0.995):
     c, k, t = 0.0, 0, math.exp(-lam); a = None
