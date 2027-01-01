@@ -2037,6 +2037,6 @@ by the Lucas-sequence computation. Two against λ = 0.71 (99% interval
 
 Totals for the eleven ℓ ≠ 5, all searched below 4·10⁹: 29 exceptional
 primes against 31.1 expected. ℓ = 53 now has four (3, 157, 74284513,
-1760321471). ℓ = 17, 29, 37, 61, 97 and 101 have none above 10⁷.
+1760321471). ℓ = 17, 29, 37, 61, 73, 97 and 101 have none above 10⁷.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
