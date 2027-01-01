@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–58, including these two files.
+The combined check.sh now covers phases 01–59, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All fifty-eight phases can be checked together with
+degrees at ramified places. All fifty-nine phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–58 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–59 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -1344,7 +1344,28 @@ independent evidence. §57's enumeration is, for n ≤ 5.
 **Scope.** G is chosen to fit len. Over a field that is not algebraically
 closed a given G may miss some allowed types: the non-split so(4) over 𝔽₃
 has no [2,2]. Transferring the result to every G over an algebraically
-closed field needs that all such forms are equivalent, which is not
-formalized here.
+closed field needs that all such forms are equivalent, which is §59.
+
+## 59 · Jordan types for a fixed form
+
+[Pre-registered](PREREG-59.md). Here K is algebraically closed and 2 ≠ 0.
+[Phase59](Phase59.lean):
+
+* `forms_congruent`: invertible G and G′ with Gᵀ = εG, G′ᵀ = εG′ and
+  ε² = 1 are congruent, XᵀGX = G′. One argument covers symmetric and
+  alternating forms: A = G⁻¹G′ satisfies AᵀG = GA, and a polynomial square
+  root a of A gives aᵀGa = Ga² = G′.
+* `orthogonal_types`, `symplectic_types`: for *every* invertible symmetric
+  (alternating) G, the types that occur are those of §58.
+
+With §51 and §54 this describes the nilpotent orbits of O(G) and Sp(G)
+over such a field: they correspond to the partitions of n in which even
+sizes (odd sizes for Sp) have even multiplicity. §52 and §55 say which
+O-orbits split under SO. The correspondence is assembled here in words,
+from separate Lean theorems, not stated as one bijection.
+
+[congruence_control.py](congruence_control.py) checks the formula over
+𝔽₁₀₁ on 540 random pairs, and that diag(1,1) and diag(1,−1) are not
+congruent over 𝔽₃.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

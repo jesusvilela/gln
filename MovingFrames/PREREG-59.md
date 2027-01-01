@@ -18,3 +18,12 @@ square eigenvalues), check aᵀGa = G′. Negative: over F₃, I₄ and
 diag(1,1,1,−1) are not congruent, since their determinants differ by a
 non-square.
 Kill: a computed root that fails the identity.
+
+## Outcome (recorded after the run)
+
+* **P99 held:** `forms_congruent`. **P100 held:** `orthogonal_types`,
+  `symplectic_types`. Standard axioms only; no failed compiles.
+* Control `congruence_control.py`, seed 595959: a root existed in 𝔽₁₀₁ for
+  242, 44 and 254 of 2000 pairs, and all gave G′. Kill not triggered.
+* Deviation: the negative was run for diag(1,1) and diag(1,−1), not the
+  4 × 4 forms registered, so that every X could be searched.
