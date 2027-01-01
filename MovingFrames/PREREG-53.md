@@ -24,3 +24,16 @@ Scope: this fixes the object in the hypothesis. It does not derive any
 SameTail comparison, construct idele-class characters, or prove anything
 about Hecke L-functions.
 Kill: a multiplicativity failure for χ̃.
+
+## Outcome (recorded after the run)
+
+* **P87 held:** `rayChar`, `rayChar_zero`. **P88 held:**
+  `isUnit_generator_iff`. **P89 held:** `rayChar_factor`,
+  `rayChar_count`. Standard axioms only.
+* Control `hecke_control.py`, exact in F₃, F₁₃, F₃₁: all 2, 12 and 30
+  extended characters are multiplicative on the 105² pairs of ideals of
+  norm ≤ 130, with a_n multiplicative for n ≤ 5M². The old convention
+  fails both for 1, 11 and 29 characters: every one but the trivial.
+  Kill not triggered.
+* Failed compile: a cancellation instance missing on Ray M, and an
+  untyped `if` in two `change` steps.

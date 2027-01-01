@@ -195,7 +195,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–52, including these two files.
+The combined check.sh now covers phases 01–53, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -367,7 +367,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All fifty-two phases can be checked together with
+degrees at ramified places. All fifty-three phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -444,7 +444,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–52 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–53 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -665,7 +665,8 @@ At M = 11, (11) and (11)(2+i) get 1 while (2+i) does not. So the twisted
 series are not Euler products and are not Hecke L-series. Phase 24 uses
 only fibre ideals above 5 with M prime to 5, where multiplicativity holds
 (`idealLabel_mono`, and in general `idealLabel_mul` for ideals coprime
-to M). The right arithmetic object is the character extended by zero.
+to M). The right arithmetic object is the character extended by zero,
+built in §53.
 
 ## 24 · Recovery at 2+i
 
@@ -1213,5 +1214,31 @@ exactly for [2,2].
 reflection. The classical fact that even parts occur with even
 multiplicity in 𝔰𝔬(V), which is why such types are called very even, is
 neither used nor proved.
+
+## 53 · Ray characters extended by zero
+
+[Pre-registered](PREREG-53.md). §32 answered the review's second finding
+by restricting multiplicativity to ideals coprime to M.
+[Phase53](Phase53.lean) builds the object that needs no restriction.
+
+* `rayChar χ`: for a character χ of the ray label group, the value is
+  χ(label I) when I is coprime to (M), and 0 otherwise. It is a monoid
+  homomorphism Ideal ℤ[i] →* ℂ, so it is multiplicative on all ideals.
+  `rayChar_zero` gives value 0 at the zero ideal when M is not a unit.
+* `isUnit_generator_iff`: the coprimality condition does not mention a
+  generator.
+* `rayChar_factor`, `rayChar_count`: Phase 24's recovery at 2+i, with its
+  hypotheses on twists by these characters. The two families agree on
+  ideals of norm 5ᵏ, the only coefficients the proof reads.
+
+[hecke_control.py](hecke_control.py) checks M = 3, 7 and 11 exactly. The
+extended characters are multiplicative on all pairs of ideals tested, and
+so are their coefficient sums a_n in n. The earlier convention fails both
+for every nontrivial χ.
+
+**Scope.** This corrects the object in the hypothesis. The comparison
+itself, SameTail for each twisted series, is still an input that nothing
+here derives. No idele-class character or Hecke L-function result is
+proved.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
