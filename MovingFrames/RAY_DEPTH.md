@@ -1,6 +1,6 @@
 # The collision depth of Gaussian ray labels
 
-A standalone summary of phases 21–24 and 63–80. Every statement marked
+A standalone summary of phases 21–24 and 63–81. Every statement marked
 **proved** is a Lean theorem checked with only the standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`). Statements marked
 **measured** are computations, not proofs, and **conjectural** marks a
@@ -46,6 +46,7 @@ a prime p ≡ ±1 mod 4.
 | Step law: r(p^k) divides r(p^(k+1)), which divides p·r(p^k) (k ≥ 1) | [`order_prime_pow`](Phase69.lean), [`order_step`](Phase71.lean) |
 | After one factor p, every later step has factor p: if r(p²) = p·r(p), then r(p^(k+1)) = p^k·r(p) | [`all_steps`](Phase72.lean) |
 | r(p²) = r(p) iff p² divides 2a, 2b, a+b or a−b at depth B | [`exceptional_iff_three`, `exceptional_iff_one`](Phase70.lean) |
+| The same criterion for every split ℓ, without orders: a collision mod p² at a depth 0 < B < p where p collides makes the collision depths mod p and p² coincide | [`gen_exceptional_iff`](Phase81.lean) |
 | r(463) = r(463²) = 116, and r(463^(k+2)) = 463^k·116 for all k | [`exceptional_463`](Phase69.lean), [`depth_463`](Phase72.lean) |
 
 **The square law**
@@ -107,9 +108,9 @@ about log₅ p and B, and the square law says exactly when r(p) | B/2.
   * any formula for r(p) itself;
   * that the density of primes attaining the bound exists (a GRH-type
     statement);
-  * the step law for ℓ ≠ 5, which the §80 criterion uses and which is
-    checked directly only below 3000;
+  * the full step law for ℓ ≠ 5 (the §80 criterion no longer needs it:
+    §81);
   * whether there are infinitely many primes like 463.
 
 Pre-registrations with outcomes and failed attempts:
-[PREREG-63](PREREG-63.md) … [PREREG-80](PREREG-80.md).
+[PREREG-63](PREREG-63.md) … [PREREG-81](PREREG-81.md).

@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–80, including these two files.
+The combined check.sh now covers phases 01–81, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All eighty phases can be checked together with
+degrees at ramified places. All eighty-one phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–80 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–81 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -1881,9 +1881,27 @@ every ℓ tried except 29 has such primes, at about the rate the heuristic
 predicts. Several are small (3, 7, 11 for ℓ = 41), where the chance 1/p
 is large.
 
-For ℓ ≠ 5 the criterion also relies on r_ℓ(p) | r_ℓ(p²) | p·r_ℓ(p).
-That is proved here only for ℓ = 5 (§69); for other ℓ it is checked
-directly below 3000. I have not checked whether these lists appear in
+The criterion is proved for every ℓ in §81; it is also checked directly
+below 3000. I have not checked whether these lists appear in
 OEIS or the Wall–Sun–Sun literature for the Lucas sequences U(2a, ℓ).
+
+## 81 · The exceptional-prime criterion for every split prime
+
+[Pre-registered](PREREG-81.md). [Phase81](Phase81.lean) proves the
+criterion §80's search uses, without orders or labels. Write `Coll g K j`
+when some unit u has K | g^j·u − ḡ^j.
+
+* `coll_add`, `coll_sub`, `coll_gcd`: the depths of collision mod K
+  contain 0 and are closed under sums, under differences (when g cancels
+  mod K) and under gcd.
+* `gen_exceptional_iff`: take g·ḡ = ℓ prime, p a prime other than ℓ, and
+  0 < B < p with a collision mod p at depth B. Then there is a collision
+  mod p² at depth B iff the collision depths mod p and mod p² coincide,
+  which is the order-free form of r_ℓ(p²) = r_ℓ(p).
+
+Phase 79 supplies B = (p ∓ 1)/4. The proof: a collision at depth j mod p
+lifts to depth p·j mod p² (Phase 71's `lift_step`). Since p ∤ B, the gcd
+closure then gives gcd(B, p·j) = gcd(B, j), and hence j itself. So the
+lists of §80 rest on proved mathematics plus the Python search.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

@@ -14,3 +14,12 @@ Let C(K, j) mean: some unit u has K | g^j·u − ḡ^j.
   gcd(B, j) in S_{p²}, so j ∈ S_{p²}.
 
 Kill: extra hypotheses needed.
+
+## Outcome (recorded after the run)
+
+* **P141 held, with fewer hypotheses:** `gen_exceptional_iff` holds for
+  any depth 0 < B < p at which p collides; p = 2 is not excluded (the
+  `p ≠ 2` hypothesis was unused and removed). Standard axioms only.
+* Failed compiles: two. A sign in a `linear_combination`, a cast in
+  `canc_pow`, and an over-complicated coprimality term; then an unused
+  hypothesis flagged by the linter.
