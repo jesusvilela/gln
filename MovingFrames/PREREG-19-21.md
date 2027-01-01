@@ -51,3 +51,19 @@ how far r(M) exceeds this bound.
   scope for this cycle. If attempted it is a separate amendment.
 * No result here constructs continuous idele-class characters or derives
   any twisted analytic comparison from the untwisted one.
+
+## Outcome (recorded after the runs)
+
+* P19 held. Brute force came first: no counterexample in 1,996
+  labellings. Lean then proved `separated_iff`, `separated_iff_lt`,
+  `depth_le_order` and `two_places` in Phase19.lean. The ideal form is in
+  Phase20.lean.
+* P20 held. It is `word_map` and `refinement` in Phase19.lean.
+* P21 held without using the fallback. Lean proves finiteness of both
+  quotients, `no_word`, `ray_depth` and `ray_character`. The numerical
+  prediction held for all 319 moduli prime to 5 in [2, 400].
+* Not done, as declared: wiring into the ideal-indexed `finite_factor`,
+  idele-class continuity, and any twisted analytic comparison.
+* Amendment: the phases map to the predictions as 19 ↔ P19 and P20
+  (abstract), 20 ↔ P19 on ideals, 21 ↔ P21. This split was decided
+  during writing and does not change any prediction.
