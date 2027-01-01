@@ -195,7 +195,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–41, including these two files.
+The combined check.sh now covers phases 01–42, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -367,7 +367,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All forty-one phases can be checked together with
+degrees at ramified places. All forty-two phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -444,7 +444,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–41 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–42 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -1021,5 +1021,15 @@ reduces to the single lower bound dim L(N) ≥ n for very even N.
 This covers every class [2s,…,2s] with no Jordan chains. For mixed very
 even classes the pieces overlap and no single i suffices, so §38 remains
 measured there.
+
+## 42 · Direct sums
+
+[Pre-registered](PREREG-42.md). [Phase42](Phase42.lean), `canon_prod`:
+L(N₁ ⊕ N₂) = L(N₁) × L(N₂) over any commutative ring, so dimensions add
+(`finrank_canon_prod`). With §41, L is Lagrangian for every orthogonal
+sum of uniform classes, including mixed witnesses such as
+[4,4,2,2] = [4,4] ⊕ [2,2]. That every very even nilpotent is conjugate to
+such a sum is Jordan theory, not proved here. The family criterion is
+also still open.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
