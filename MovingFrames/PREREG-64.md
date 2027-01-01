@@ -27,3 +27,17 @@ Kill: any mismatch.
 
 Scope: classification of when one bound is attained. It gives no formula
 for the typical depth.
+
+## Outcome (recorded after the run)
+
+* **P108 held:** `collide_iff`. **P109 held:** `tight_iff`. Standard
+  axioms only.
+* Control `tight_control.py`: brute force on all ideals of norm 5^(B+1)
+  agrees with the criterion for all 3998 moduli 3–5000 prime to 5; 29 are
+  tight. Kill not triggered.
+* §63's README paragraph, which left 17 tight moduli unexplained, now
+  points here.
+* Failed compiles: two. The first had unit bounds nlinarith could not
+  find, a looping simp_all, wrong lemma names (`re_star`, not `star_re`)
+  and a dvd rewrite. The second lacked a cancellation instance on the ray
+  group, as in Phase 53.

@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–63, including these two files.
+The combined check.sh now covers phases 01–64, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All sixty-three phases can be checked together with
+degrees at ramified places. All sixty-four phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–63 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–64 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -1443,13 +1443,37 @@ The first ones are 4, 8, 22, 48, 82, 234, 556, 1054, 2398, 6232, 12938,
 
 [sharp_control.py](sharp_control.py) recomputes r(M) for these twelve
 moduli and finds r = j each time. Among the 1599 moduli up to 2000 prime to
-5, 25 are tight (1.6%), eight of them from this family. *Measured, not
-proved:* the other tight moduli, such as 3, 7, 13 and 31, come from other
-small elements; no formula for them is claimed.
+5, 25 are tight (1.6%), eight of them from this family. §64 explains the
+other seventeen.
 
 **What this means.** The proved bound is logarithmic in M, while typical
 collision depths measured here are far larger. No better bound can hold
 for all M, since this family attains it. A better bound for typical M would
 need different input, such as the order of (2−i)/(2+i) modulo M.
+
+## 64 · Exactly which moduli attain the ray depth bound
+
+[Pre-registered](PREREG-64.md). [Phase64](Phase64.lean) replaces the family
+of §63 by a complete criterion. Write (2+i)^j = a + bi, and let M be prime
+to 5.
+
+* `collide_iff`: (2+i)^j and (2−i)^j have the same ray label mod M if and
+  only if M divides one of 2a, 2b, a + b, a − b. These four numbers are
+  the contents of u(2+i)^j − (2−i)^j for the four units u = −1, 1, i, −i.
+* `tight_iff`: if 4·5^B < M², then some ideal of norm 5^(B+1) other than
+  (2+i)^(B+1) shares its label exactly when M divides one of the four
+  numbers at j = B + 1. Only (2−i)^(B+1) can do it: a mixed monomial would
+  give a collision at a depth the bound already excludes.
+
+So the moduli attaining the bound are exactly the divisors of 2a, 2b,
+a + b or a − b, at the depth that the size of M selects. For example,
+(2+i)^4 = −7 + 24i gives 48 = 2b and 24 | 2b, as well as 31 = |a − b|.
+(17 = a + b is too small for depth 4.)
+
+[tight_control.py](tight_control.py) does not use the criterion. It
+compares labels of every ideal of norm 5^(B+1) by brute force for all 3998
+moduli from 3 to 5000 prime to 5, and matches the criterion on every one.
+It finds 29 tight moduli. The criterion had been checked informally before
+pre-registration, which the pre-registration records.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
