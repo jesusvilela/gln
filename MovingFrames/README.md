@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–65, including these two files.
+The combined check.sh now covers phases 01–66, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All sixty-five phases can be checked together with
+degrees at ramified places. All sixty-six phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–65 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–66 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -1504,7 +1504,26 @@ through the §64 criterion, for every prime below 20000 other than 2 and 5:
 
 r(p) equals the bound for 1304 of the 2260 primes. So for primes the depth
 is usually linear in p, far above the logarithmic guarantee. The proof does
-not cover p ≡ 1 mod 4, which would need ℤ[i]/p ≅ F_p × F_p, nor does it
-prove divisibility rather than the inequality.
+not cover p ≡ 1 mod 4, which would need ℤ[i]/p ≅ F_p × F_p. §66 upgrades
+the inequality to divisibility.
+
+## 66 · The collision depth is a group order
+
+[Pre-registered](PREREG-66.md). Let ρ = label(2+i) / label(2−i) in the
+ray group mod M, with M prime to 5. [Phase66](Phase66.lean):
+
+* `collide_order`: the labels of (2+i)^j and (2−i)^j agree iff
+  orderOf ρ divides j. So the collision depths are exactly the multiples
+  of r(M) = orderOf ρ.
+* `order_pos`: r(M) > 0 for M ≠ 0, since the ray group is finite.
+* `order_gt`: if 4·5^B < M², then B < r(M). This is §21's bound restated.
+* `order_dvd_prime`: r(p) divides (p+1)/4 for primes p ≡ 3 mod 4, which
+  is the divisibility §65's data showed.
+
+Combined with §64: r(M) is the least j ≥ 1 at which M divides 2a, 2b,
+a+b or a−b, and every later collision depth is a multiple of it.
+[order_control.py](order_control.py) confirms, for the 479 moduli up to 600
+prime to 5, that the collision depths up to 3·r(M) are exactly r(M),
+2r(M), 3r(M).
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

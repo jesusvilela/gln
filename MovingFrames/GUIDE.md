@@ -1,6 +1,6 @@
 # Reading guide
 
-Sixty-five short cycles are hard to review in order. This page says what
+Sixty-six short cycles are hard to review in order. This page says what
 the programme proves, which files carry it, and where to be sceptical.
 The [README](README.md) is the full chronological record.
 
@@ -25,6 +25,7 @@ and Quot.sound.
 | Depth bound is sharp | the separation depth of Phase 21 is attained for infinitely many moduli | [`sharp_unbounded`, `depth_exact`](Phase63.lean) |
 | Which moduli are tight | the bound is attained iff M divides 2a, 2b, a+b or a−b, where (2+i)^(B+1) = a+bi | [`tight_iff`, `collide_iff`](Phase64.lean) |
 | Ray depth at primes | for p ≡ 3 mod 4 the depth is at most (p+1)/4 | [`prime_collision`](Phase65.lean) |
+| Depth is an order | collisions happen exactly at multiples of orderOf(label(2+i)/label(2−i)) | [`collide_order`, `order_dvd_prime`](Phase66.lean) |
 | Recovery at 2+i | *if* the twisted tails agree for every ray character mod M, for local data of bounded degree, the chain counts at 2+i agree | [`rayChar_count`](Phase53.lean) |
 
 The last row is conditional. Its hypotheses, `LocalData` and the `SameTail`
@@ -43,8 +44,9 @@ global Langlands for GLₙ, and it does not touch `Challenge.lean`.
   and 61 says which orbits split. Phase 62 stands alone.
 * **Lagrangian L(N), used by 52:** 39 and 40.
 * **Arithmetic:** 18 to 24, then 53, which replaces the label convention
-  of 23, and 63–65, which show the depth bound is sharp, say
-  exactly when, and bound the depth from above at primes p ≡ 3 mod 4. These build on the recovery machinery of 07 to 17.
+  of 23, and 63–66, which show the depth bound is sharp, say
+  exactly when, bound the depth from above at primes p ≡ 3 mod 4, and
+  identify the depth as a group order. These build on the recovery machinery of 07 to 17.
 
 ## Superseded as results
 
