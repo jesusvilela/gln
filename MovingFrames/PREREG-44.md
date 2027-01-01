@@ -27,3 +27,23 @@ this cycle.
 
 Kill: if bridging the Matrix nondegeneracy and skewness to the BilinForm
 API costs more than the rest, record it and ship P62–P63.
+
+## Outcome (recorded after the run)
+
+* **P62 held:** `lie_Nm`.
+* **P63 held:** `low_le_canon`, via `range_le_piece` with the pre-registered
+  factorizations (T₁ = dg 0 (dg a 0) and T₂ = dg 0 (dg 0 (−J))), plus
+  `a36_sq` and `J_sq`.
+* **P64 held:** `canon_Nm`, via `canon_half` with toBilin'(split)
+  (`skew_of_lie`, and nondegeneracy from det split = ε).
+* **P65 held:** `mixed_obstruction`. Standard axioms only.
+* The kill was not triggered; the BilinForm bridge was cheap.
+* Control: `mixed_control.py` over 𝔽₁₂₇, seed 127127. Types [4,4,2,2],
+  [4,4,2,2,2,2] and [4,4,4,4,2,2]; L(N) = low in each; family parity
+  = det Y on 40/40 at (1,1).
+* Failed compiles: a missing BilinearForm import, lemma namespaces
+  (`dotProduct_neg`, `LinearMap.BilinForm.nondegenerate_…`), unused simp
+  arguments, and `set` hiding `Nb` from rewriting.
+* Still open: the Jordan type of this witness is measured only. Very even
+  classes with three or more distinct part sizes, such as [6,6,4,4,2,2],
+  need a further block. The general class needs Jordan theory.

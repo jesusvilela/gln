@@ -195,7 +195,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–43, including these two files.
+The combined check.sh now covers phases 01–44, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -367,7 +367,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All forty-three phases can be checked together with
+degrees at ramified places. All forty-four phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -444,7 +444,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–43 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–44 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -1046,5 +1046,22 @@ So any very even class with a representative satisfying L(N) = low splits
 under SO, and the family criterion is never used. The remaining step for
 mixed classes is to place the §42 direct sums in split coordinates and
 check L(N) = low there.
+
+## 44 · A mixed very even class splits: [4^(2k), 2^(2j)]
+
+[Pre-registered](PREREG-44.md). [Phase44](Phase44.lean) builds
+N = [[A, B], [0, −Aᵀ]] with A = diag(Aq, 0) and B = diag(Bq, J) in split
+coordinates, and proves, over any field with 2 ≠ 0:
+
+* `lie_Nm`: N ∈ so(split);
+* `canon_Nm`: L(N) = low. The first block of low lies in im N² ∩ ker N²,
+  the J-block in im N ∩ ker N, and equality follows by dimension (§40);
+* `mixed_obstruction`: N and PNP are not SO-conjugate (§43).
+
+[mixed_control.py](mixed_control.py) measures Jordan types [4,4,2,2],
+[4,4,2,2,2,2] and [4,4,4,4,2,2] for these witnesses. So the mixed classes
+of SO(12) and SO(16) with two part sizes have proved SO-splittings for
+these representatives. The Jordan type of the witness is measured, not
+proved. Classes with three part sizes, and the general class, remain open.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
