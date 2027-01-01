@@ -13,3 +13,12 @@ B = (p ∓ 1)/4, arguing from proved divisibilities in prose.
 
 Kill: an extra hypothesis is needed. No new control: this formalizes
 the argument the search already used; its numerical content is §69's.
+
+## Outcome (recorded after the run)
+
+* **P120 held:** `exceptional_iff`, through the arithmetic lemma
+  `key_arith`. **P121 held:** `exceptional_iff_three`,
+  `exceptional_iff_one`. No extra hypotheses. Standard axioms only.
+* Failed compiles: two. `set` abbreviations did not match the proof terms
+  syntactically, fixed by an abstract arithmetic lemma; then an
+  unnecessary case split tripped the linter.

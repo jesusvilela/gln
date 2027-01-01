@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–69, including these two files.
+The combined check.sh now covers phases 01–70, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All sixty-nine phases can be checked together with
+degrees at ramified places. All seventy phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–69 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–70 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -1598,8 +1598,8 @@ modular power per prime decides the question exactly:
 * r(p²) ∈ {r(p), p·r(p)} (this section);
 * p·r(p) does not divide B, since B < p.
 
-So p is exceptional iff the collision holds mod p² at depth B. Only the C
-code itself is unverified. It reproduces the Python result below 10⁷.
+So p is exceptional iff the collision holds mod p² at depth B; §70 proves
+this test. Only the C code itself is unverified. It reproduces the Python result below 10⁷.
 Heuristically such primes up to x should number about log log x, so a
 single one in this range is unsurprising.
 
@@ -1608,5 +1608,20 @@ roots are 2 ± i. This is a Wall–Sun–Sun-type condition for that sequence.
 463 is not a Wieferich prime to base 5, nor to base 2+i in ℤ[i]. A web
 search found the k-Wall–Sun–Sun literature (Q = −1) but nothing on U(4, 5)
 or on 463. I claim no novelty; such searches over (P, Q) may exist.
+
+## 70 · The exact test behind the 463 search
+
+[Pre-registered](PREREG-70.md). [Phase70](Phase70.lean) turns §69's prose
+argument into theorems.
+
+* `exceptional_iff`: for a prime p ≠ 5 and 0 < B < p with r(p) | B,
+  r(p²) = r(p) iff (2+i)^B and (2−i)^B collide mod p².
+* `exceptional_iff_three` and `exceptional_iff_one`: at B = (p+1)/4 for
+  p ≡ 3 mod 4, and at B = (p−1)/4 for p ≡ 1 mod 4 with p ≠ 5,
+  r(p²) = r(p) iff p² divides 2a, 2b, a+b or a−b, where (2+i)^B = a + bi.
+
+This is exactly what [wss_search.c](wss_search.c) computes. So the claim
+that 463 is the only such prime below 4·10⁹ now rests on proved
+mathematics plus one unverified C program.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
