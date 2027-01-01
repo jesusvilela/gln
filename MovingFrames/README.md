@@ -195,7 +195,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–46, including these two files.
+The combined check.sh now covers phases 01–47, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -367,7 +367,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All forty-six phases can be checked together with
+degrees at ramified places. All forty-seven phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -444,7 +444,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–46 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–47 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -1099,5 +1099,20 @@ representative with a proved SO-splitting, one glue at a time.
 including a glued [6,6,2,2]. **Still not proved:** the Jordan type of
 the witnesses, and that every nilpotent of the class is conjugate to
 such a representative. Both need Jordan theory.
+
+## 47 · The Jordan types, proved
+
+[Pre-registered](PREREG-47.md). [Phase47](Phase47.lean):
+
+* `profile_Nu`: the §46 witness has kernel profile [2s, 2s]. The Phase 08
+  increments are antitone. The first s sum to dim ker Nˢ = 2s and the
+  next s to 2s more, so every one equals 2 (`all_two`). No Jordan chains.
+* `profile_glue`: kernel profiles add under glue.
+
+So for every very even partition λ, the glued witness has proved Jordan
+type λ (as a kernel profile), proved L(N) = low, and a proved SO-splitting.
+Each glue step is a separate theorem application. The remaining
+classical gap is that every nilpotent of type λ is O-conjugate to this
+witness, which needs Jordan theory.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
