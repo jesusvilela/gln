@@ -1,6 +1,6 @@
 # The collision depth of Gaussian ray labels
 
-A standalone summary of phases 21–24 and 63–79. Every statement marked
+A standalone summary of phases 21–24 and 63–80. Every statement marked
 **proved** is a Lean theorem checked with only the standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`). Statements marked
 **measured** are computations, not proofs.
@@ -87,8 +87,11 @@ a prime p, the depth lies between about log₅ p and (p ∓ 1)/4 (proved).
   one has Poisson probability 0.26 (*derived*, computed after the search
   was known). So one hit is unremarkable, and the heuristic predicts
   infinitely many, growing like log log x. Nothing here proves that.
+  Other split primes have their own: 73 for ℓ = 13, 313 for ℓ = 17, and
+  41, 223919, 4242247 for ℓ = 37, below 10⁷. That is 9 across five ℓ,
+  against 12.5 expected (*measured*, §80).
 * Not proved: any formula for r(p) itself, which primes attain the
   upper bound, or whether there are infinitely many primes like 463.
 
 Pre-registrations with outcomes and failed attempts:
-[PREREG-63](PREREG-63.md) … [PREREG-79](PREREG-79.md).
+[PREREG-63](PREREG-63.md) … [PREREG-80](PREREG-80.md).

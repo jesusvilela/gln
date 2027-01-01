@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–79, including these two files.
+The combined check.sh now covers phases 01–80, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All seventy-nine phases can be checked together with
+degrees at ramified places. All eighty phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–79 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–80 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -1857,5 +1857,33 @@ So r_ℓ(p) | (p ∓ 1)/4, which §77 only asserted, is proved for every split
 b⁴ = a⁴ forces b = a·u for a unit u. For p ≡ 3, `frob_three` gives
 x^(p+1) = xy = y^(p+1). For p ≡ 1, Fermat modulo π gives
 X^(p−1) = 1 = Y^(p−1), and `lift_pi_gen` lifts the result to p.
+
+## 80 · 463-type primes for other split primes (measured)
+
+[Pre-registered](PREREG-80.md). No Lean; [wss_split.py](wss_split.py).
+
+Primes p < 10⁷ with r_ℓ(p²) = r_ℓ(p), found by the collision test mod p²
+at depth (p ∓ 1)/4. The test was checked against a direct computation of
+r_ℓ(p²) for every p < 3000.
+
+| ℓ | g | exceptional primes p < 10⁷ |
+|---|---|---|
+| 5 | 1+2i | 463 |
+| 13 | 2+3i | 73 |
+| 17 | 1+4i | 313 |
+| 29 | 2+5i | none |
+| 37 | 1+6i | 41, 223919, 4242247 |
+| 41 | 4+5i | 3, 7, 11, 31247 |
+
+For ℓ ≠ 5 there are 9 in total, against λ = 12.49 expected from the 1/p
+heuristic (99% Poisson interval [4, 22]). So 463 is not special to 5:
+every ℓ tried except 29 has such primes, at about the rate the heuristic
+predicts. Several are small (3, 7, 11 for ℓ = 41), where the chance 1/p
+is large.
+
+For ℓ ≠ 5 the criterion also relies on r_ℓ(p) | r_ℓ(p²) | p·r_ℓ(p).
+That is proved here only for ℓ = 5 (§69); for other ℓ it is checked
+directly below 3000. I have not checked whether these lists appear in
+OEIS or the Wall–Sun–Sun literature for the Lucas sequences U(2a, ℓ).
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
