@@ -5,8 +5,9 @@ import Mathlib.Tactic.LinearCombination
 /-! Phase 26. The second question: act on Λ²R⁴ and split it by the Hodge
 star of the split form. Orthogonal maps of determinant 1 commute with the
 star, those of determinant −1 anticommute. The two nilpotents of Phase 25
-act differently on the self-dual half, so no element of SO(G) conjugates
-one into the other. Everything holds over any commutative ring. -/
+act differently on the image of 1 + S, so no element of SO(G) conjugates
+one into the other. The identities hold over any commutative ring; the
+separation needs 2 ≠ 0. -/
 
 namespace MovingFrames.Orth
 open Matrix
@@ -110,7 +111,8 @@ theorem S_sq : (S : Matrix (Fin 6) (Fin 6) R) * S = 1 := by
   fin_cases p <;> fin_cases q <;>
     simp [S, C, H, G, fst, snd, Matrix.mul_apply, Fin.sum_univ_succ]
 
-/-- U fixes every self-dual vector of Λ²: (C U − 1)(1 + S) = 0. -/
+/-- C U fixes the image of 1 + S: (C U − 1)(1 + S) = 0. When 2 is a unit this
+is "U fixes every self-dual vector" (Phase 32); over ℤ/4 it is weaker. -/
 def FixesSelfDual (U : Matrix (Fin 4) (Fin 4) R) : Prop := (C U - 1) * (1 + S) = 0
 
 theorem fixes_two : FixesSelfDual (1 + N₂ : Matrix (Fin 4) (Fin 4) R) := by

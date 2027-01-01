@@ -29,3 +29,16 @@ Jordan normal form.
 
 Kill condition: if P33 or P34 fails to compile, the wording is still
 corrected and the failure is recorded.
+
+## Outcome (recorded after the run)
+
+* P33 held: `idealLabel_mul`. P34 held: `kills_image_iff` for any
+  involution with 2 a unit, and `fixesSelfDual_iff`. Only [propext,
+  Classical.choice, Quot.sound].
+* P35 held: `review_control.py` reproduces both counterexamples.
+* One failed compile along the way: a stray `mul_one` rewrite in
+  `kills_image_iff`, removed.
+* Also added at the review's request: a CI workflow running check.sh,
+  and a one-paragraph pointer in the root README.
+* Finding 4's theorem, that equal kernel profiles imply GL conjugacy for
+  nilpotents, remains open.

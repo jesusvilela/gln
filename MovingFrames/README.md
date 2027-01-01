@@ -195,7 +195,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–31, including these two files.
+The combined check.sh now covers phases 01–32, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -367,7 +367,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All thirty-one phases can be checked together with
+degrees at ramified places. All thirty-two phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -444,7 +444,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–31 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–32 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -658,10 +658,14 @@ the units. Lean proves that the label of span{x} is the label of x,
 whichever generator was chosen. On the monomials of the fibre it is the
 monomial in the two place labels.
 
-**Convention.** Ideals not prime to M receive the label 1. The twisted
-series below therefore differ from genuine Hecke L-series at the Euler
-factors of the primes dividing M. This is the price of a total function,
-as with the zero ideal in Phase 16.
+**Convention.** Ideals not prime to M receive the label 1. *Corrected
+after review (Phase 32):* this is worse than a change of Euler factors at
+primes dividing M. The label is not multiplicative on mixed products.
+At M = 11, (11) and (11)(2+i) get 1 while (2+i) does not. So the twisted
+series are not Euler products and are not Hecke L-series. Phase 24 uses
+only fibre ideals above 5 with M prime to 5, where multiplicativity holds
+(`idealLabel_mono`, and in general `idealLabel_mul` for ideals coprime
+to M). The right arithmetic object is the character extended by zero.
 
 ## 24 · Recovery at 2+i
 
@@ -693,8 +697,9 @@ treats fields with infinitely many units.
 
 ## 25 · Beyond GLₙ: two histories that agree
 
-For GLₙ, Phases 07–08 recover the conjugacy class of N from its kernel
-profile. For another reductive dual group, probes through its standard
+For GLₙ, Phases 07–08 recover the Jordan partition of N from its kernel
+profile. That the partition determines the conjugacy class is classical
+Jordan theory and is not formalized here. For another reductive dual group, probes through its standard
 representation see N only up to GL-conjugacy. Where does this first lose
 information? The cycle was [pre-registered](PREREG-25-27.md).
 
@@ -715,9 +720,11 @@ S = C(G)H, and S² = 1. For **every** X with XᵀGX = G,
 
 $$C(X)\,S=\det X\cdot S\,C(X).$$
 
-Orthogonal maps of determinant 1 preserve the self-dual half Λ²₊.
-Reflections exchange the two halves. The test is whether C(1+N) fixes
-every vector of Λ²₊. It is invariant under conjugation by SO(G).
+Orthogonal maps of determinant 1 commute with S and reflections
+anticommute. The test is whether C(1+N) fixes the image of 1 + S. When 2
+is a unit this image is the self-dual half Λ²₊, and the test reads "fixes
+every self-dual vector" (Phase 32). Over ℤ/4 it is strictly weaker:
+diag(3,1,3,1) passes it yet moves e₁∧e₂, as the external review showed. It is invariant under conjugation by SO(G).
 It holds for N₂ and fails for N₁. Hence:
 
 > `not_SO_conjugate`: no X with XᵀGX = G and det X = 1 satisfies
@@ -842,5 +849,21 @@ checks 2725 instances against minors computed by permutation expansion.
 Still missing for a general-n Phase 26: the Laplace identity, that the
 wedge pairing scales by det, and the Hodge star identity that follows
 from it.
+
+## 32 · Corrections after external review
+
+An external review of a5ee852 raised four findings. Each was reproduced
+here before any change was made ([PREREG-32](PREREG-32.md)).
+
+| Finding | Verdict | Action |
+|---|---|---|
+| The arithmetic bridge is conditional (`LocalData`, `SameTail`, Weil characters beyond the identity) | Agreed | No claim changed; already stated under "Not claimed" |
+| `idealLabel` not multiplicative on mixed ideals | Confirmed | `idealLabel_mul` proves it on ideals coprime to M; §23 corrected |
+| "Fixes every self-dual vector" overclaims over rings | Confirmed over ℤ/4 | `fixesSelfDual_iff` proves the reading when 2 is a unit; §26 and docstrings corrected |
+| "Recover the GL conjugacy class" overclaims | Confirmed as wording | §25 corrected. A Lean proof needs Jordan normal form and remains open |
+
+[review_control.py](review_control.py) keeps both counterexamples as
+regressions. `not_SO_conjugate` and every earlier theorem are unchanged.
+None used the overclaimed readings.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

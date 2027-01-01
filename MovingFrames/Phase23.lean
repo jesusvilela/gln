@@ -48,7 +48,8 @@ theorem ray_unit (x : GaussianInt) (u : GaussianIntˣ) (hx : IsUnit (mk M x))
 variable (M) in
 open Classical in
 /-- The ray label of an ideal: that of a generator when it is invertible
-modulo M. Ideals not prime to M receive 1 by convention. -/
+modulo M. Ideals not prime to M receive 1 by convention. This is not
+multiplicative on mixed products (Phase 32 states what is). -/
 noncomputable def idealLabel (I : Ideal GaussianInt) : Ray M :=
   if h : IsUnit (mk M (Submodule.IsPrincipal.generator I)) then ray _ h else 1
 
