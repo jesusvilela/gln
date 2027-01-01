@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–89, including these two files.
+The combined check.sh now covers phases 01–90, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All eighty-nine phases can be checked together with
+degrees at ramified places. All ninety phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–89 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–90 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2070,5 +2070,28 @@ With the fourth-power bit added (`index_dist.py 2000000 quartic`), every
 k ≤ 12 fits, with |z| ≤ 2.3. That is a fit of one bit chosen after seeing
 the data, so it is not yet a confirmed law. §90 tests it on held-out
 data.
+
+## 90 · The quartic law on held-out data (measured)
+
+[Pre-registered](PREREG-90.md). Both held-out predictions held:
+
+* **P154:** [quartic_law.py](quartic_law.py) finds no exception to
+  "r(p) | B/4 iff p ≡ ±1 mod 80" among the 140,184 primes in
+  [2·10⁶, 2·10⁷) with 4 | B and p ≡ ±1 mod 5.
+* **P155:** on [2·10⁶, 6·10⁶] the two-bit index model fits every
+  k ≤ 12, with |z| ≤ 2.3.
+
+**Q1 (ℓ = 13, g = 2+3i):** the fourth-power bit is again a function of
+(p mod 16, p mod 13). For p ≡ 1 mod 16, z is a fourth power iff
+p mod 13 ∈ {1, 3, 9}, which are the fourth powers mod 13. For
+p ≡ 15 mod 16, it is iff −p mod 13 is. For ℓ = 5 the only fourth power
+mod 5 is 1, which gives the mod-80 law. This suggests, for every split ℓ:
+
+> if 4 | B and (ℓ/p) = 1, then r_ℓ(p) | B/4 iff εp is a fourth power
+> mod ℓ, where p ≡ ε mod 4.
+
+This has the shape of a rational quartic reciprocity law
+(Burde-type), since z = g²/ℓ. It is very likely classical in substance,
+and no novelty is claimed. §91 tests it on held-out ℓ.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

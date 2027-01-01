@@ -13,3 +13,12 @@ p < 2·10⁶. No prime above 2·10⁶ has been examined for it.
 
 Kill: any exception to P154, or any k outside 4 sd in P155.
 Code: `quartic_law.py` (new), and `index_dist.py` with a lower bound.
+
+## Outcome (recorded after the run)
+
+* **P154 held:** 0 exceptions in 140,184 primes.
+* **P155 held:** max |z| = 2.29 (k = 5).
+* **Q1:** yes. For ℓ = 13 the bit is deterministic in all 12 classes
+  (p mod 16, p mod 13): a fourth power iff εp mod 13 ∈ {1, 3, 9}. This
+  gives the general conjecture in README §90, tested separately (§91).
+* Deviation: `index_dist.py` gained a lower-bound argument.

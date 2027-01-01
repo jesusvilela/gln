@@ -7,6 +7,7 @@ import sys, math
 N = int(sys.argv[1]) if len(sys.argv) > 1 else 2000000
 K = 12
 QUART = len(sys.argv) > 2 and sys.argv[2] == 'quartic'
+LO = int(sys.argv[3]) if len(sys.argv) > 3 else 3
 sv = bytearray([1]) * (N + 1); sv[0] = sv[1] = 0
 for i in range(2, int(N ** .5) + 1):
     if sv[i]: sv[i*i::i] = bytearray(len(sv[i*i::i]))
@@ -33,7 +34,7 @@ def phi(n, f):  # n divides B, f = factorisation of B
         if n % q == 0: r = r // q * (q - 1)
     return r
 obs = [0] * (K + 1); mu = [0.0] * (K + 1); var = [0.0] * (K + 1); bad = 0
-for p in range(3, N + 1):
+for p in range(LO, N + 1):
     if not sv[p] or p == 5: continue
     B = (p + 1) // 4 if p % 4 == 3 else (p - 1) // 4
     f = pf(B); r = B
@@ -54,7 +55,7 @@ for p in range(3, N + 1):
         else: P = 0.0
         mu[j] += P; var[j] += P * (1 - P)
 ok = bad == 0
-print(f'primes below {N}; square-law parity violations: {bad}')
+print(f'primes in [{LO}, {N}]; square-law parity violations: {bad}')
 for j in range(1, K + 1):
     z = (obs[j] - mu[j]) / math.sqrt(var[j]) if var[j] else 0.0
     ok = ok and abs(z) < 4
