@@ -1,6 +1,6 @@
 # Reading guide
 
-Sixty-eight short cycles are hard to review in order. This page says what
+Sixty-nine short cycles are hard to review in order. This page says what
 the programme proves, which files carry it, and where to be sceptical.
 The [README](README.md) is the full chronological record.
 
@@ -27,6 +27,7 @@ and Quot.sound.
 | Ray depth at primes | r(p) divides (p+1)/4 for p ≡ 3 mod 4 and (p−1)/4 for p ≡ 1 mod 4, p ≠ 5 | [`prime_collision`](Phase65.lean), [`prime_collision_one`](Phase67.lean) |
 | Depth is an order | collisions happen exactly at multiples of orderOf(label(2+i)/label(2−i)) | [`collide_order`, `order_dvd_prime`](Phase66.lean) |
 | Depth over coprime moduli | lcm(r(M), r(N)) divides r(MN), which divides 4·lcm | [`order_mul`](Phase68.lean) |
+| Prime powers | r(p) ∣ r(p^(k+1)) ∣ p^k r(p); equality fails at 463, where r(463) = r(463²) = 116 | [`order_prime_pow`, `exceptional_463`](Phase69.lean) |
 | Recovery at 2+i | *if* the twisted tails agree for every ray character mod M, for local data of bounded degree, the chain counts at 2+i agree | [`rayChar_count`](Phase53.lean) |
 
 The last row is conditional. Its hypotheses, `LocalData` and the `SameTail`
@@ -47,8 +48,8 @@ global Langlands for GLₙ, and it does not touch `Challenge.lean`.
 * **Arithmetic:** 18 to 24, then 53, which replaces the label convention
   of 23, and 63–66, which show the depth bound is sharp, say
   exactly when, identify the depth as a group order, and bound it from
-  above at every prime other than 2 and 5 (65–67), and relate it across
-  coprime moduli (68). These build on the recovery machinery of 07 to 17.
+  above at every prime other than 2 and 5 (65–67), relate it across
+  coprime moduli (68), and at prime powers (69), where 463 is exceptional. These build on the recovery machinery of 07 to 17.
 
 ## Superseded as results
 

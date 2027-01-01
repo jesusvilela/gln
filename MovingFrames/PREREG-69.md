@@ -24,3 +24,16 @@ nothing on U(4, 5) or on 463. I claim no novelty: such searches over
 Control: `power_control.py` reruns the search to 10⁶ with an
 independent check by plain iteration for p < 2000. Kill: P118's kernel
 check fails, or a second exception below 10⁶ appears.
+
+## Outcome (recorded after the run)
+
+* **P117 held:** `order_prime_pow`. **P118 held:** `exceptional_463`,
+  by `decide +kernel`, standard axioms only.
+* **P119 measured:** `power_control.py` finds 463 as the only exception
+  among 78496 odd primes up to 10⁶, p ≠ 5. Plain iteration agrees for
+  p < 2000. Kill not triggered.
+* The control ran in the same command as this file's commit, just
+  before it; the predictions were already written.
+* Failed compiles: three. First a missing import, side goals from
+  rewriting without naming the coprimality proof, and an over-eager case
+  split; then two rounds of exponent rewrites in the lifting lemma.

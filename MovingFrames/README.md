@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–68, including these two files.
+The combined check.sh now covers phases 01–69, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All sixty-eight phases can be checked together with
+degrees at ramified places. All sixty-nine phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–68 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–69 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -1571,5 +1571,29 @@ direct iteration for the 3661 coprime pairs with MN < 3000. It finds
 L | r(MN) | 4L every time, with r(MN)/L = 1 for 1819 pairs, 2 for 876 and 4
 for 966 (*measured*). The pattern had been seen on pairs with MN < 400
 before pre-registration.
+
+## 69 · Prime powers, and the exceptional prime 463
+
+[Pre-registered](PREREG-69.md). [Phase69](Phase69.lean):
+
+* `order_prime_pow`: for a prime p ≠ 5 and k ≥ 0,
+  r(p) | r(p^(k+1)) | p^k·r(p). A collision mod p at depth j lifts to one
+  mod p^(k+1) at depth j·p^k, by Mathlib's `dvd_sub_pow_of_dvd_sub`.
+* `exceptional_463`: r(463) = r(463²) = 116. This is certified by kernel
+  computation (`decide +kernel`, no `native_decide`): 463² divides a − b,
+  where (2+i)^116 = a + bi, while the criterion fails mod 463 at depths
+  58 and 4.
+
+So the upper divisibility is not always equality. *Measured:*
+[power_control.py](power_control.py) tests every odd prime p ≤ 10⁶ other
+than 5 (78496 primes). Only 463 has r(p²) = r(p); every other has
+r(p²) = p·r(p). For p < 2000 the script recomputes both depths by plain
+iteration. An earlier search found no other exception up to 3·10⁶.
+
+Equivalently, 463² divides U₄₆₄ for the Lucas sequence U(4, 5), whose
+roots are 2 ± i. This is a Wall–Sun–Sun-type condition for that sequence.
+463 is not a Wieferich prime to base 5, nor to base 2+i in ℤ[i]. A web
+search found the k-Wall–Sun–Sun literature (Q = −1) but nothing on U(4, 5)
+or on 463. I claim no novelty; such searches over (P, Q) may exist.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
