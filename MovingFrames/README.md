@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–71, including these two files.
+The combined check.sh now covers phases 01–72, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All seventy-one phases can be checked together with
+degrees at ramified places. All seventy-two phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–71 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–72 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -1640,5 +1640,33 @@ p < 200 other than 5, with p^(k+1) < 10⁷. The factor is p every time
 (*measured*). Only the part below 20000, computed by plain iteration, is
 independent of this theorem; above that the script uses the step law to
 choose between r and p·r.
+
+## 72 · After one factor p, every step is p
+
+[Pre-registered](PREREG-72.md). [Phase72](Phase72.lean):
+
+* `step_exact`: for an odd prime p ≠ 5 and k ≥ 1, if
+  r(p^(k+1)) = p·r(p^k) then r(p^(k+2)) = p·r(p^(k+1)).
+* `all_steps`: if r(p²) = p·r(p), then r(p^(k+1)) = p^k·r(p) for all k.
+* `depth_463`: r(463^(k+2)) = 463^k·116 for all k. The base case
+  r(463³) = 463·116 is a kernel computation.
+
+So the whole tower r(p), r(p²), r(p³), … is fixed by its first step. With
+§70 and the search, every odd prime p < 4·10⁹ other than 5 and 463 has
+r(p^(k+1)) = p^k·r(p) for all k. That rests on the proofs plus the C
+program. Only 463 stalls, and only once.
+
+The proof does not use primality of p in ℤ[i], which fails for
+p ≡ 1 mod 4. Two lemmas replace it.
+
+* `not_dvd_lift` uses Mathlib's `odd_sq_dvd_geom_sum₂_sub`. If p^k
+  divides x − y exactly, with y invertible mod p up to a factor 5^n, then
+  p^(k+2) does not divide x^p − y^p.
+* `units_eq_of_dvd`: two units of ℤ[i] that are congruent mod an odd
+  p ≥ 3 are equal.
+
+Before the proof, an exploratory exact run (exact given §71) checked the
+9590 odd primes ≤ 10⁵ other than 5, up to p⁵. Its only factor-1 step was
+463 → 463².
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

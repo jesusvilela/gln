@@ -1,6 +1,6 @@
 # The collision depth of Gaussian ray labels
 
-A standalone summary of phases 21–24 and 63–71. Every statement marked
+A standalone summary of phases 21–24 and 63–72. Every statement marked
 **proved** is a Lean theorem checked with only the standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`). Statements marked
 **measured** are computations, not proofs.
@@ -29,15 +29,18 @@ Write (2+i)^j = a_j + b_j·i throughout.
 | **Coprime moduli.** lcm(r(M), r(N)) divides r(MN), which divides 4·lcm(r(M), r(N)) | [`order_mul`](Phase68.lean) |
 | **Prime powers.** r(p) divides r(p^(k+1)), which divides p^k·r(p) | [`order_prime_pow`](Phase69.lean) |
 | **Step law.** r(p^k) divides r(p^(k+1)), which divides p·r(p^k), for k ≥ 1 | [`order_step`](Phase71.lean) |
+| **Exact steps.** For odd p ≠ 5, if r(p²) = p·r(p) then r(p^(k+1)) = p^k·r(p) for all k | [`all_steps`](Phase72.lean) |
+| r(463^(k+2)) = 463^k·116 for all k | [`depth_463`](Phase72.lean) |
 | r(463) = r(463²) = 116 (kernel computation) | [`exceptional_463`](Phase69.lean) |
 | r(p²) = r(p) iff p² divides 2a, 2b, a+b or a−b at depth (p ∓ 1)/4 | [`exceptional_iff_three`, `exceptional_iff_one`](Phase70.lean) |
 
 Together: r is determined by its values at prime powers, up to a factor
 of 1, 2 or 4 for each pair of coprime factors. At a prime power, each step
-from p^k to p^(k+1) multiplies r by 1 or by p (proved, Phase 71). In the
-data the factor is p, except that r(463²) = r(463). This is measured for
-the first step at all primes below 4·10⁹, and for later steps only at
-primes below 200. At
+from p^k to p^(k+1) multiplies r by 1 or by p (proved, Phase 71). After
+the first factor p, every later factor is p (proved, Phase 72). So the
+tower is fixed by r(p) and whether r(p²) = r(p). Below 4·10⁹ that happens
+only at 463, whose tower is 116, 116, 463·116, 463²·116, … (proved). The
+first-step data rests on the C search. At
 a prime p, the depth lies between about log₅ p and (p ∓ 1)/4 (proved).
 
 ## What is measured
@@ -65,8 +68,8 @@ a prime p, the depth lies between about log₅ p and (p ∓ 1)/4 (proved).
 * Not explained: why 463 is exceptional. Heuristically such primes up to
   x number about log log x, so they should be rare but infinite. Nothing
   here proves that.
-* Not proved: any formula for r(p) itself, or which primes attain the
-  upper bound.
+* Not proved: any formula for r(p) itself, which primes attain the
+  upper bound, or whether there are infinitely many primes like 463.
 
 Pre-registrations with outcomes and failed attempts:
-[PREREG-63](PREREG-63.md) … [PREREG-71](PREREG-71.md).
+[PREREG-63](PREREG-63.md) … [PREREG-72](PREREG-72.md).

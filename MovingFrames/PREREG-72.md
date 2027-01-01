@@ -19,3 +19,17 @@ p^k → p^(k+1) multiplies r by 1 or p. Measured (exact given §71): among
 Kill: P124 needs more hypotheses, or the kernel check at 463³ fails.
 No new control: `step_control.py` and the exploratory run above are the
 measured side.
+
+## Outcome (recorded after the run)
+
+* **P124 held:** `step_exact`, via the pre-registered route
+  (`not_dvd_lift`, `units_eq_of_dvd`). No hypotheses beyond the
+  pre-registered ones: p odd and p ≠ 5.
+* **P125 held:** `all_steps`, `steps_after`, `depth_463`. The kernel
+  checks are at j = 116 modulo 463, 463² and 463³. For 463³ it checks
+  non-collision and then uses the step law, not the depth-53708 power.
+* Failed compiles: five. The unit bounds needed r² + i² = 1 restated for
+  nlinarith. A `change` at a shifted index failed; an intermediate draft
+  also had `sorry` placeholders, all removed. Then a coercion of `u ^ p`,
+  and a missing coprimality argument plus a missing NormNum.Prime import.
+  The final file has no `sorry` and uses standard axioms only.
