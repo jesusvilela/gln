@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–61, including these two files.
+The combined check.sh now covers phases 01–62, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All sixty-one phases can be checked together with
+degrees at ramified places. All sixty-two phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–61 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–62 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -1398,5 +1398,23 @@ closed and the form need not be split, so this generalizes `splits_iff`.
 
 [split_control.py](split_control.py) computes every O- and SO-orbit for
 three forms over 𝔽₃. Only the orbit of type [2,2] for I₄ splits, into 8 + 8.
+
+## 62 · Alternating matrices
+
+[Pre-registered](PREREG-62.md). Call A alternating when Aᵀ = −A and its
+diagonal is zero. [Phase62](Phase62.lean) imports only Mathlib:
+
+* `det_eq_zero_of_odd`: over any commutative ring, an alternating matrix
+  of odd size has determinant 0. The terms of σ and σ⁻¹ cancel, and a
+  self-inverse σ has a fixed point, where the diagonal is zero.
+* `even_rank`: over any field, characteristic 2 included, an alternating
+  matrix has even rank. This extends `even_rank_of_skew` of §57.
+
+A text search of the pinned Mathlib did not find either. The file is
+written so that it could be offered upstream; that has not been done.
+
+[alternating_control.py](alternating_control.py) lists 1859 alternating
+matrices over 𝔽₂ and 𝔽₃, all of even rank. Over 𝔽₂ the matrix [1] is skew
+with rank 1, so the diagonal condition is needed.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

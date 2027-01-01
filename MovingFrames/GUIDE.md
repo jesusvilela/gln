@@ -1,6 +1,6 @@
 # Reading guide
 
-Sixty-one short cycles are hard to review in order. This page says what
+Sixty-two short cycles are hard to review in order. This page says what
 the programme proves, which files carry it, and where to be sceptical.
 The [README](README.md) is the full chronological record.
 
@@ -20,6 +20,7 @@ and Quot.sound.
 | The same, for any form | for G symmetric and invertible and 2 ≠ 0, every isometry commuting with N has determinant 1 iff N has no odd Jordan block, written as an identity of kernel dimensions | [`centralizer_det_one_iff`](Phase55.lean) |
 | Block multiplicities | for 2 ≠ 0, a nilpotent has an even number of Jordan blocks of each even size (G symmetric) or of each odd size (G alternating) | [`orthogonal_multiplicity`, `symplectic_multiplicity`](Phase57.lean) |
 | Which Jordan types occur | those parities are the only restriction: for every form if K is algebraically closed, otherwise for a form chosen to fit | [`orthogonal_types`, `symplectic_types`](Phase59.lean), [`orthogonal_type_iff`, `symplectic_type_iff`](Phase58.lean) |
+| Alternating matrices | odd size gives determinant 0 over any commutative ring; the rank is even over any field, characteristic 2 included | [`det_eq_zero_of_odd`, `even_rank`](Phase62.lean) |
 | Star operator | C_n(X) S = det X · S C_n(X) for isometries X of a form G with G² = 1, over any commutative ring | [`star_commute`](Phase33.lean) |
 | Recovery at 2+i | *if* the twisted tails agree for every ray character mod M, for local data of bounded degree, the chain counts at 2+i agree | [`rayChar_count`](Phase53.lean) |
 
@@ -36,7 +37,7 @@ global Langlands for GLₙ, and it does not touch `Challenge.lean`.
   51 (`isometry_of_conj`), 52 (`splits_iff`) and 55, which restates 52 for
   every form. Phase 54 is a variant of 51. Phases 57 to 59 say
   which Jordan types occur, 60 puts the orbit theorem in one statement,
-  and 61 says which orbits split.
+  and 61 says which orbits split. Phase 62 stands alone.
 * **Lagrangian L(N), used by 52:** 39 and 40.
 * **Arithmetic:** 18 to 24, then 53, which replaces the label convention
   of 23. These build on the recovery machinery of 07 to 17.
