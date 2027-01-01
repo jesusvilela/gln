@@ -195,7 +195,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–48, including these two files.
+The combined check.sh now covers phases 01–49, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -367,7 +367,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All forty-eight phases can be checked together with
+degrees at ramified places. All forty-nine phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -444,7 +444,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–48 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–49 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -1124,5 +1124,17 @@ each chain. It proves that operators with Jordan bases of the same shape
 are conjugate (`conj_of_jordan`) and gives the action of powers
 (`pow_jordan`). **Open:** existence of a Jordan basis for every nilpotent
 (P78), and that the kernel profile determines the shape (P79).
+
+## 49 · Every nilpotent has a Jordan basis
+
+[Pre-registered](PREREG-49.md). [Phase49](Phase49.lean): `exists_jordan`.
+For N nilpotent on a finite-dimensional space over any field, there is a
+basis of chains vᵢ, Nvᵢ, …, N^(ℓᵢ)vᵢ with N^(ℓᵢ+1)vᵢ = 0. The proof
+(`chains_step`) lifts the chains of N(W) by one preimage each and
+completes with a complement of the chain tails inside W ∩ ker N.
+[jordan_control.py](jordan_control.py) runs the same construction on 60
+random conjugated Jordan matrices over 𝔽₁₃₇ (a construction check, not an
+independent witness). **Open:** that the kernel profile determines the
+chain lengths (P79), which with §48 gives conjugacy from equal profiles.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
