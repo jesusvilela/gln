@@ -195,7 +195,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–32, including these two files.
+The combined check.sh now covers phases 01–33, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -367,7 +367,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All thirty-two phases can be checked together with
+degrees at ramified places. All thirty-three phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -444,7 +444,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–32 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–33 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -865,5 +865,29 @@ here before any change was made ([PREREG-32](PREREG-32.md)).
 [review_control.py](review_control.py) keeps both counterexamples as
 regressions. `not_SO_conjugate` and every earlier theorem are unchanged.
 None used the overclaimed readings.
+
+## 33 · Laplace and the star in every size
+
+[Pre-registered](PREREG-33.md). [Phase33](Phase33.lean) builds on the
+Phase 31 compounds. Every statement below is over any commutative ring
+and for every n:
+
+* `laplace`: (C_n X)ᵀ H C_k X = det X · H. Here H is the wedge pairing
+  ⋀ⁿ × ⋀ᵏ → ⋀ⁿ⁺ᵏ in subset bases. It comes from Mathlib's
+  `ιMulti_family_mul_of_disjoint`, and the top power is acted on by det.
+* `star_commute`: for any G with G G = 1 and S = C_n(G) H on ⋀ⁿ R²ⁿ,
+  every X with Xᵀ G X = G satisfies C_n(X) S = det X · S C_n(X).
+  `star_split` specializes it to the split form.
+* `rank_invariant`: the rank r₊ of (C_n(1+N) − 1)(1 + S) is unchanged
+  by conjugating N with any X of determinant 1 preserving G.
+
+So the star identity that Phase 30 sampled 200 times at SO(8) is now a
+theorem in every dimension. The r₊ used to separate [4,4] and [2,2,2,2]
+is a proved SO-invariant for the very block forms the census used.
+[laplace_control.py](laplace_control.py) checks B B = 1 for all 18 of
+them. **What remains measured** is that r₊ takes different values on the
+two SO-orbits at 2n = 8: 25 against 29, and 14 against 20. A proof of
+separation in general would need to compute r₊ on both orbits for every
+very even partition. S² = 1 in every size is also not proved.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

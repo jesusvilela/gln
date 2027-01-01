@@ -33,3 +33,25 @@ inversion counts. It is independent of the exterior algebra.
 
 If the top-degree coefficient extraction fails, stop at P36 with the
 failure recorded. P37 is then not claimed.
+
+## Outcome (recorded after the run)
+
+* **P36 held.** `laplace` over any commutative ring, for every n and k.
+  Standard axioms only.
+* **P37 held, more generally than predicted.** `star_commute` needs only
+  G G = 1 and Xᵀ G X = G. It does not need Gᵀ = G. `star_split`
+  instantiates it at the split form of dimension 2n.
+* **Beyond the prediction.** `rank_invariant` proves that the Phase 30
+  rank r₊ is invariant under the special orthogonal group of any form with
+  G G = 1. `laplace_control.py` checks that the 18 block forms of the
+  census, at 2n = 4, 6, 8, satisfy B B = 1, so the measured SO(8)
+  separation 25/29 and 14/20 now rests on a proved invariance.
+  **The separating values themselves remain measured.**
+* **P38 was not attempted** (S² = 1 in every size). It is measured at
+  2n = 8 and proved at 2n = 4. It is not needed for the above.
+* Control: Laplace held on 12 random integer matrices with inversion-count
+  signs. The negative control, unsigned H, fails on 5 of 5. Lean's
+  `permOfDisjoint` sign convention is not compared numerically with the
+  script's. Both are internally consistent, and agreement is not claimed.
+* Failed compiles along the way: notation precedence, missing implicit R,
+  argument order. No mathematical obstruction.
