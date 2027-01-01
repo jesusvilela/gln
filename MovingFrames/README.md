@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–67, including these two files.
+The combined check.sh now covers phases 01–68, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All sixty-seven phases can be checked together with
+degrees at ramified places. All sixty-eight phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–67 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–68 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -1550,5 +1550,26 @@ The proof avoids ℤ[i]/p ≅ F_p × F_p.
 
 §65's control already covers this statement (1124 primes below 20000), so
 no new control was added.
+
+## 68 · The depth across coprime moduli
+
+[Pre-registered](PREREG-68.md). For M and N coprime to each other and to
+5, let L = lcm(r(M), r(N)). [Phase68](Phase68.lean):
+
+* `order_mul`: L | r(MN) | 4L.
+
+The lower bound holds because a collision mod MN is also one mod M and mod
+N. For the upper bound, the collisions at depth L mod M and mod N may use
+different units of ℤ[i]. Every unit has fourth power 1 (`unit_pow_four`),
+so (2+i)^(4L) ≡ (2−i)^(4L) exactly, both mod M and mod N
+(`collides_four`). Coprimality then gives the same mod MN
+(`collides_mul`).
+
+So r is determined by its values at prime powers, up to a factor dividing
+4. The factor really varies. [lcm_control.py](lcm_control.py) computes r by
+direct iteration for the 3661 coprime pairs with MN < 3000. It finds
+L | r(MN) | 4L every time, with r(MN)/L = 1 for 1819 pairs, 2 for 876 and 4
+for 966 (*measured*). The pattern had been seen on pairs with MN < 400
+before pre-registration.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

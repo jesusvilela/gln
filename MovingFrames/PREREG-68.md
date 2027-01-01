@@ -19,3 +19,12 @@ Kill: a pair where it fails.
 
 Scope: this reduces r to prime powers up to a factor of 4; it does not
 compute r at prime powers.
+
+## Outcome (recorded after the run)
+
+* **P115 held:** `order_mul`. Standard axioms only. Compiled on the first
+  attempt.
+* **P116 measured:** among the 3661 coprime pairs with MN < 3000 the
+  ratio r(MN)/L was 1 (1819), 2 (876) and 4 (966). Kill not triggered.
+* The control ran in the same command as this file's commit, just
+  before it; the predictions were already written.
