@@ -21,3 +21,19 @@ uniform witness; that is a later cycle.
 
 Kill: if the index bookkeeping behind P66 or P68 exceeds two sessions,
 record the obstruction and ship what compiles.
+
+## Outcome (recorded after the run)
+
+* **P66 held:** `conj_glue`.
+* **P67 held:** `canon_glue`, via `mem_range_M₀`, a coordinate description
+  of low.
+* **P68 held:** `glue_split`, by `τ_pairing`. Also `lie_glue` and
+  `glue_obstruction`. Standard axioms only.
+* The kill was not triggered; one session sufficed.
+* Honest scope. Phase 44 already covers every very even class with parts
+  in {2, 4}, so gluing adds no new class yet. Its value is as the
+  assembly step once uniform witnesses for [2s, 2s] with s ≥ 3 exist.
+* Failed compiles: simp rewriting `natAdd` into `addNat` before the
+  finSumFinEquiv lemmas fired (fixed with `simp only`), unused simp
+  arguments, a rewrite motive on a decidable `if` (fixed by
+  parametrizing indices through τ.symm), and `eq_comm` orientation.

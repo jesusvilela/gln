@@ -195,7 +195,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–44, including these two files.
+The combined check.sh now covers phases 01–45, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -367,7 +367,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All forty-four phases can be checked together with
+degrees at ramified places. All forty-five phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -444,7 +444,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–44 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–45 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -1063,5 +1063,19 @@ coordinates, and proves, over any field with 2 ≠ 0:
 of SO(12) and SO(16) with two part sizes have proved SO-splittings for
 these representatives. The Jordan type of the witness is measured, not
 proved. Classes with three part sizes, and the general class, remain open.
+
+## 45 · Gluing witnesses
+
+[Pre-registered](PREREG-45.md). [Phase45](Phase45.lean) defines the
+split-coordinate direct sum `glue N₁ N₂`, using a reindexing τ that sends
+low to low, and proves:
+
+* `canon_glue`: L(N₁) = low₁ and L(N₂) = low₂ imply L(glue) = low;
+* `glue_split` and `lie_glue`: glue preserves the split form and so(split);
+* `glue_obstruction`: every glue of such witnesses splits under SO.
+
+Phase 44 already covers every very even class with parts in {2, 4}, so no
+new class follows yet. Gluing is the assembly step for when uniform
+witnesses [2s, 2s] with s ≥ 3 exist.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
