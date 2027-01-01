@@ -40,6 +40,7 @@ python3 MovingFrames/step_control.py
 python3 MovingFrames/bound_density.py 200000
 python3 MovingFrames/density_constant.py 1000000
 python3 MovingFrames/factor_control.py
+python3 MovingFrames/split_primes.py 200000
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
 mkdir -p "$out/MovingFrames"

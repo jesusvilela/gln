@@ -1,6 +1,6 @@
 # The collision depth of Gaussian ray labels
 
-A standalone summary of phases 21–24 and 63–76. Every statement marked
+A standalone summary of phases 21–24 and 63–77. Every statement marked
 **proved** is a Lean theorem checked with only the standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`). Statements marked
 **measured** are computations, not proofs.
@@ -58,6 +58,9 @@ a prime p, the depth lies between about log₅ p and (p ∓ 1)/4 (proved).
   should be (29/19)·A ≈ 0.570775, where A is Artin's constant
   (*conjectural*). Below 5·10⁶ it is 0.570866
   ([density_constant.py](density_constant.py)).
+* The same square law and density formula hold for 5 replaced by other
+  split primes ℓ = 13, 17, 29, 37 (*measured*, §77):
+  C_ℓ = A·(1 + ℓ(ℓ−1)/(2(ℓ² − ℓ − 1))), which tends to 1.5·A.
 * Across coprime moduli all three factors occur: r(MN)/lcm is 1, 2 or 4
   for 1819, 876 and 966 of the 3661 pairs with MN < 3000
   ([lcm_control.py](lcm_control.py)).
@@ -86,4 +89,4 @@ a prime p, the depth lies between about log₅ p and (p ∓ 1)/4 (proved).
   upper bound, or whether there are infinitely many primes like 463.
 
 Pre-registrations with outcomes and failed attempts:
-[PREREG-63](PREREG-63.md) … [PREREG-76](PREREG-76.md).
+[PREREG-63](PREREG-63.md) … [PREREG-77](PREREG-77.md).

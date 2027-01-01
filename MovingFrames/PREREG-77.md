@@ -18,3 +18,16 @@ The §74 argument only used gḡ = 5 and Frobenius, so it predicts:
 
 Kill: any exception to P134, or a gap above 0.5% for any ℓ.
 Control: `split_primes.py`.
+
+## Outcome (recorded after the run)
+
+* **Deviation:** the numeric C_ℓ values above were computed by hand
+  before commit and are wrong. They even increase, contradicting the
+  stated limit. The pre-registered formula gives C₁₃ = 0.562140,
+  C₁₇ = 0.561624, C₂₉ = 0.561164 and C₃₇ = 0.561074. The comparison used
+  the formula, as pre-registered.
+* **P134 held:** no exception for any ℓ (about 39,220 primes each).
+* **P135 held:** gaps −0.047% (ℓ = 5), +0.058%, +0.326%, −0.058% and
+  −0.064%, all within 0.5%. Sampling s.d. is about 0.23%.
+* The r_ℓ(p) | B bound was asserted for every prime in range but is not
+  proved for ℓ ≠ 5.
