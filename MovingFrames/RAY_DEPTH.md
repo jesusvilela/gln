@@ -32,10 +32,12 @@ Write (2+i)^j = a_j + b_j·i throughout.
 | r(p²) = r(p) iff p² divides 2a, 2b, a+b or a−b at depth (p ∓ 1)/4 | [`exceptional_iff_three`, `exceptional_iff_one`](Phase70.lean) |
 
 Together: r is determined by its values at prime powers, up to a factor
-of 1, 2 or 4 for each pair of coprime factors. At a prime power, each step
-from p^k to p^(k+1) multiplies r by 1 or by p (proved). In the data the
-factor is p, except at the first step for 463 (measured; checked for
-k = 1 at all primes below 4·10⁹, and for k ≤ 3 only at small primes). At
+of 1, 2 or 4 for each pair of coprime factors. At a prime power,
+r(p^(k+1)) lies between r(p) and p^k·r(p) in the divisibility order
+(proved); for k = 1 that means r(p²) is r(p) or p·r(p). In the data
+r(p^(k+1)) = p^k·r(p), except that r(463²) = r(463) (measured: k = 1 at
+all primes below 4·10⁹, k ≤ 3 only at small primes). A step-by-step law
+r(p^k) | r(p^(k+1)) | p·r(p^k) is not formalized. At
 a prime p, the depth lies between about log₅ p and (p ∓ 1)/4 (proved).
 
 ## What is measured
