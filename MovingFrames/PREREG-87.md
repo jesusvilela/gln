@@ -14,3 +14,12 @@ exactly r_ℓ(p²) = r_ℓ(p). Only the C program is unverified, and P149
 checks it.
 Kill: P149 failing, or P150 above 8. The interval starts at 0, so no
 count is too low.
+
+## Outcome (recorded after the run)
+
+* **P149 held:** the C program reproduced all eleven lists below 10⁷
+  exactly, and 463 for 2+i.
+* **P150 held:** 3 new primes (12021953, 74284513, 256205471) against
+  λ = 2.76. Each was confirmed by the independent Lucas-sequence
+  computation (U_{p−ε} ≡ 0 mod p²).
+* Runtime: about 1 minute per ℓ on one core.

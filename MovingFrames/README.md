@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–86, including these two files.
+The combined check.sh now covers phases 01–87, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All eighty-six phases can be checked together with
+degrees at ramified places. All eighty-seven phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–86 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–87 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2005,5 +2005,26 @@ entanglement shows up, including for ℓ ≡ 1 mod 3 (61, 73, 97) and
 ℓ ≡ 1 mod 5 (61, 101). Five of the six gaps are positive, but the six
 runs share the same primes, so this is not evidence of a bias. The
 square law held at every p < 10⁶ tested.
+
+## 87 · Lucas–Wieferich primes to 10⁹ for eleven ℓ (measured)
+
+[Pre-registered](PREREG-87.md). [wss_search.c](wss_search.c) now takes
+g = a+bi as optional arguments (`./wss lo hi a b`). As a control, it
+reproduces every §80/§82 list below 10⁷, and 463 for the default 2+i.
+Over [10⁷, 10⁹) (50,182,955 primes per ℓ) there are three new exceptional
+primes:
+
+| ℓ | g | new p in [10⁷, 10⁹) |
+|---|---|---|
+| 13 | 2+3i | 12021953 |
+| 53 | 2+7i | 74284513 |
+| 89 | 5+8i | 256205471 |
+
+None for ℓ = 17, 29, 37, 41, 61, 73, 97 or 101. Three against
+λ = 2.76 expected (99% interval [0, 8]). Each of the three was
+rechecked independently: U_{p−ε}(2a, ℓ) ≡ 0 mod p², computed by the
+matrix power in [lucas_wieferich.py](lucas_wieferich.py). ℓ = 89, which had
+none below 10⁷, now has one. The 1/p heuristic keeps fitting: 27 found
+across eleven ℓ up to these bounds, against 30.4 expected.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

@@ -1,6 +1,6 @@
 # The collision depth of Gaussian ray labels
 
-A standalone summary of phases 21–24 and 63–86. Every statement marked
+A standalone summary of phases 21–24 and 63–87. Every statement marked
 **proved** is a Lean theorem checked with only the standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`). Statements marked
 **measured** are computations, not proofs, and **conjectural** marks a
@@ -73,7 +73,9 @@ about log₅ p and B, and the square law says exactly when r(p) | B/2.
   ℓ = 17, none for ℓ = 29, 41, 223919 and 4242247 for ℓ = 37, and 3, 7, 11
   and 31247 for ℓ = 41. That is 9 in total against 12.5 expected under the
   1/p heuristic. On six held-out ℓ (53 to 101) there were 15 against
-  15.2 expected (§82).
+  15.2 expected (§82). Between 10⁷ and 10⁹ there are three more: 12021953
+  (ℓ = 13), 74284513 (ℓ = 53) and 256205471 (ℓ = 89), against 2.8
+  expected (§87).
 * **How often the upper bound is attained.** A random-element model
   undercounts by 1.7%. The square law accounts for the gap: with it, the
   model fits to 0.1% ([bound_density.py](bound_density.py)).
@@ -118,4 +120,4 @@ about log₅ p and B, and the square law says exactly when r(p) | B/2.
   * whether there are infinitely many primes like 463.
 
 Pre-registrations with outcomes and failed attempts:
-[PREREG-63](PREREG-63.md) … [PREREG-86](PREREG-86.md).
+[PREREG-63](PREREG-63.md) … [PREREG-87](PREREG-87.md).
