@@ -17,3 +17,8 @@ a square mod p, this holds iff (g mod π / p)₂ = (ℓ/p)₄, where
   reciprocity statement, and it stays unproved here.
 
 Kill: any disagreement (the derivation would be wrong).
+
+## Outcome (recorded after the run)
+
+* **P157 held:** 0 disagreements in 111,140 cases.
+* Not done: matching to Burde's law, and the inert branch p ≡ 15 mod 16.

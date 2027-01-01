@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–91, including these two files.
+The combined check.sh now covers phases 01–92, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All ninety-one phases can be checked together with
+degrees at ramified places. All ninety-two phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–91 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–92 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2115,5 +2115,29 @@ not have. The shape matches Burde's rational quartic reciprocity law
 [arXiv 2002.02236](https://arxiv.org/pdf/2002.02236), which states Burde's
 law. I have not checked that the law above follows from those statements;
 it very likely does, since z = g²/ℓ. No novelty is claimed.
+
+## 92 · Reducing the quartic law to reciprocity (derived, checked)
+
+[Pre-registered](PREREG-92.md). On the branch p ≡ 1 mod 16,
+(ℓ/p) = 1, work modulo a prime π = a+bi above p. A collision at depth B/4
+means z is a fourth power in F_p, and z = g²/ℓ. So it holds iff
+
+> (g mod π / p)₂ = (ℓ/p)₄, where (ℓ/p)₄ = ℓ^{(p−1)/4} mod p.
+
+[quartic_reduce.py](quartic_reduce.py) confirms this against the collision
+test in all 111,140 cases with p < 2·10⁶, across the twelve ℓ, with no
+disagreement. The step from π to p is taken as in §74/§78 and not
+re-proved here.
+
+On this branch, the measured law of §91 is therefore equivalent to
+
+> (g mod π / p)₂ · (ℓ/p)₄ = (p/ℓ)₄,
+
+a product of quartic symbols equal to a quadratic symbol. That is the form
+of Burde's rational quartic reciprocity law. What remains is matching
+the signs and symbols to Burde's statement, or to the Williams–Hardy–Friesen
+generalisation in Lemmermeyer's paper. I have not done that. The branch
+p ≡ 15 mod 16 (p inert) needs the analogous argument in F_{p²} and was not
+attempted.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
