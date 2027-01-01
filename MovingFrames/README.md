@@ -195,7 +195,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–39, including these two files.
+The combined check.sh now covers phases 01–40, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -367,7 +367,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All thirty-nine phases can be checked together with
+degrees at ramified places. All forty phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -444,7 +444,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–39 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–40 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -1001,5 +1001,13 @@ three ingredients of §38 over any commutative ring, with no Jordan chains:
 
 Still measured: dim L(N) = n for very even N, which makes L(N)
 Lagrangian, and the intersection-parity criterion for the two families.
+
+## 40 · At most half
+
+[Pre-registered](PREREG-40.md). [Phase40](Phase40.lean), `canon_half`:
+over a field, with B nondegenerate and N skew, 2 · dim L(N) ≤ dim V. The
+isotropy of §39 gives L ≤ L^⊥, and the orthogonal-complement dimension
+formula does the rest. The measured Lagrangian property of §38 thus
+reduces to the single lower bound dim L(N) ≥ n for very even N.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
