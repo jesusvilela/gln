@@ -13,3 +13,10 @@ Control, over F₃ for I₃, I₄ and diag(1,1,1,−1): compute O- and SO-orbits
 of every nilpotent. Predicted: an O-orbit splits, into two equal halves,
 exactly for type [2,2] with G = I₄.
 Kill: any other splitting.
+
+## Outcome (recorded after the run)
+
+* **P103 held:** `orbit_splits_iff`. Standard axioms only.
+* Control `split_control.py`, exhaustive over 𝔽₃: nine O-orbits in all.
+  Only type [2,2] for I₄ splits, 16 = 8 + 8. Kill not triggered.
+* Failed compiles: two, both on the kernel dimensions of the zero matrix.

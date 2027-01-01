@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–60, including these two files.
+The combined check.sh now covers phases 01–61, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All sixty phases can be checked together with
+degrees at ramified places. All sixty-one phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–60 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–61 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -1382,11 +1382,21 @@ N has type p when dim ker Nᵐ = Σ min(m, q) over the parts q of p, for all m.
   every isometry commuting with N has determinant 1 iff all parts of its
   type are even. This is when the O-orbit splits under SO.
 
-The last sentence, that the determinant condition is the splitting, is the
-usual orbit argument. It is proved in Lean only for the split form
-(`splits_iff`).
+The last sentence, that the determinant condition is the splitting, is
+proved in §61.
 
 [partition_control.py](partition_control.py) checks that all 272
 partitions of n ≤ 12 are told apart by these kernel dimensions.
+
+## 61 · Orbit splitting for every form
+
+[Pre-registered](PREREG-61.md). [Phase61](Phase61.lean),
+`orbit_splits_iff`: let 2 ≠ 0, n ≥ 1, G invertible and symmetric, and N a
+nilpotent of type p with NᵀG + GN = 0. Some O(G)-conjugate of N is not
+SO(G)-conjugate to N iff all parts of p are even. The field need not be
+closed and the form need not be split, so this generalizes `splits_iff`.
+
+[split_control.py](split_control.py) computes every O- and SO-orbit for
+three forms over 𝔽₃. Only the orbit of type [2,2] for I₄ splits, into 8 + 8.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
