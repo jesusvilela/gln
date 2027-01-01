@@ -195,7 +195,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–35, including these two files.
+The combined check.sh now covers phases 01–36, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -367,7 +367,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All thirty-five phases can be checked together with
+degrees at ramified places. All thirty-six phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -444,7 +444,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–35 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–36 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -924,8 +924,29 @@ subspaces.
 
 The very even class [2,…,2] is therefore proved to split in every SO(4m).
 [lagrangian_control.py](lagrangian_control.py) confirms the signs on
-random conjugates at 2n = 4 and 8. **Still measured only:** other very
-even classes such as [4,4], where N² ≠ 0 and C_n(N) is no longer rank
-one. That N₁ has rank n is also measured rather than stated in Lean.
+random conjugates at 2n = 4 and 8. Other very even classes, where
+C_n(N) is no longer rank one, are treated in §36 or remain measured. That N₁ has rank n is also measured rather than stated in Lean.
+
+## 36 · The [4,…,4] obstruction in every SO(8k)
+
+[Pre-registered](PREREG-36.md). Polynomials in N conjugate with N: if
+X N X⁻¹ = P N P, then X N² X⁻¹ = P N² P. So when N² has the Phase 35
+form N₁(a), the Lagrangian sign of N² separates N from its reflection
+(`not_SO_conjugate_of_sq`).
+
+[Phase36](Phase36.lean) builds N = [[A, B], [0, −Aᵀ]]. `lie_Nb` puts it in
+so(G) when B is skew. `sq_Nb` gives N² = N₁(AB − BAᵀ) when A² = 0.
+The choice A = [[0, I], [0, 0]], B = [[0, 0], [0, J]] gives
+AB − BAᵀ = [[0, J], [−J, 0]], whose determinant is a unit (`aq_det`).
+`very_even_four_obstruction` then splits this class in SO(8k) for every k,
+over any commutative ring with 2 ≠ 0. [square_control.py](square_control.py)
+measures the Jordan type [4,4] at SO(8) and [4,4,4,4] at SO(16). The
+Jordan type is not stated in Lean.
+
+So both very even classes of SO(8), [4,4] and [2,2,2,2], now have proved
+SO-splittings, for the representatives built here. The rank values
+25/29 and 14/20 of §30 are no longer needed for the conclusion, though
+they remain measured facts about the census representatives. Mixed
+classes such as [4,4,2,2] in SO(12) are not covered.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

@@ -32,3 +32,19 @@ If P45's determinant resists, stop at P44 with the failure recorded.
 Jordan type [4,…,4] is not claimed in Lean, only measured. Very even
 classes that mix part sizes, such as [4,4,2,2], are out of scope. They
 need a different polynomial, or no single one may work.
+
+## Outcome (recorded after the run)
+
+* **P43 held:** `lie_Nb` for skew B, and `sq_Nb` giving
+  N² = N₁(AB − BAᵀ) when A² = 0.
+* **P44 held:** `not_SO_conjugate_of_sq`.
+* **P45 held:** `aq_det` shows the determinant of [[0, J], [−J, 0]] is a
+  unit. `very_even_four_obstruction` gives the split in SO(8k) for every k
+  whenever 2 ≠ 0. Standard axioms only.
+* Control: `square_control.py` over 𝔽₁₀₇ with a fresh seed. Jordan type
+  [4,4] at 2n = 8 and [4,4,4,4] at 2n = 16. The N² sign is +1 on 100
+  SO-conjugates and −1 on 100 determinant −1 conjugates.
+* Not claimed in Lean: the Jordan type of the construction, which is
+  measured. Mixed very even classes are not covered.
+* Failed compiles: one unused simp argument, and a missing
+  `fromBlocks_sub` lemma. The workaround was `sub_eq_add_neg`.
