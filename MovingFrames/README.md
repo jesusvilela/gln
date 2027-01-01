@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–78, including these two files.
+The combined check.sh now covers phases 01–79, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All seventy-eight phases can be checked together with
+degrees at ramified places. All seventy-nine phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–78 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–79 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -1842,5 +1842,20 @@ replaces the unit lemmas specific to 5.
 
 So the square law holds for every split prime ℓ in both residue classes
 where 2 | B.
+
+## 79 · The depth bound for every split prime
+
+[Pre-registered](PREREG-79.md). [Phase79](Phase79.lean):
+
+* `gen_bound_three`: for a prime p ≡ 3 mod 4 and **any** g ∈ ℤ[i], some
+  unit u has p | g^B·u − ḡ^B at B = (p+1)/4.
+* `gen_bound_one`: for a prime p ≡ 1 mod 4, with g·ḡ = ℓ a prime
+  different from p, the same holds at B = (p−1)/4.
+
+So r_ℓ(p) | (p ∓ 1)/4, which §77 only asserted, is proved for every split
+ℓ. Both proofs go through `fourth_reach`: in a domain where I² = −1,
+b⁴ = a⁴ forces b = a·u for a unit u. For p ≡ 3, `frob_three` gives
+x^(p+1) = xy = y^(p+1). For p ≡ 1, Fermat modulo π gives
+X^(p−1) = 1 = Y^(p−1), and `lift_pi_gen` lifts the result to p.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

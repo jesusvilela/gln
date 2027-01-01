@@ -12,3 +12,9 @@ not prove, r_ℓ(p) | (p ∓ 1)/4 for ℓ ≠ 5.
   mod π, then `lift_pi_gen`.
 
 Kill: extra hypotheses needed.
+
+## Outcome (recorded after the run)
+
+* **P138 held, with fewer hypotheses than stated:** `gen_bound_three`
+  needs no condition on g. `gen_bound_one` needs g·ḡ = ℓ prime and
+  ℓ ≠ p. ℓ ≡ 1 mod 4 was not needed: ℓ = 2 (g = 1 + i) is covered too. Compiled on the first attempt, standard axioms only.
