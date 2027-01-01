@@ -1,6 +1,6 @@
 # The collision depth of Gaussian ray labels
 
-A standalone summary of phases 21–24 and 63–70. Every statement marked
+A standalone summary of phases 21–24 and 63–71. Every statement marked
 **proved** is a Lean theorem checked with only the standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`). Statements marked
 **measured** are computations, not proofs.
@@ -28,16 +28,16 @@ Write (2+i)^j = a_j + b_j·i throughout.
 | r(p) divides (p−1)/4 if p ≡ 1 mod 4 and p ≠ 5 | [`order_dvd_prime_one`](Phase67.lean) |
 | **Coprime moduli.** lcm(r(M), r(N)) divides r(MN), which divides 4·lcm(r(M), r(N)) | [`order_mul`](Phase68.lean) |
 | **Prime powers.** r(p) divides r(p^(k+1)), which divides p^k·r(p) | [`order_prime_pow`](Phase69.lean) |
+| **Step law.** r(p^k) divides r(p^(k+1)), which divides p·r(p^k), for k ≥ 1 | [`order_step`](Phase71.lean) |
 | r(463) = r(463²) = 116 (kernel computation) | [`exceptional_463`](Phase69.lean) |
 | r(p²) = r(p) iff p² divides 2a, 2b, a+b or a−b at depth (p ∓ 1)/4 | [`exceptional_iff_three`, `exceptional_iff_one`](Phase70.lean) |
 
 Together: r is determined by its values at prime powers, up to a factor
-of 1, 2 or 4 for each pair of coprime factors. At a prime power,
-r(p^(k+1)) lies between r(p) and p^k·r(p) in the divisibility order
-(proved); for k = 1 that means r(p²) is r(p) or p·r(p). In the data
-r(p^(k+1)) = p^k·r(p), except that r(463²) = r(463) (measured: k = 1 at
-all primes below 4·10⁹, k ≤ 3 only at small primes). A step-by-step law
-r(p^k) | r(p^(k+1)) | p·r(p^k) is not formalized. At
+of 1, 2 or 4 for each pair of coprime factors. At a prime power, each step
+from p^k to p^(k+1) multiplies r by 1 or by p (proved, Phase 71). In the
+data the factor is p, except that r(463²) = r(463). This is measured for
+the first step at all primes below 4·10⁹, and for later steps only at
+primes below 200. At
 a prime p, the depth lies between about log₅ p and (p ∓ 1)/4 (proved).
 
 ## What is measured
@@ -69,4 +69,4 @@ a prime p, the depth lies between about log₅ p and (p ∓ 1)/4 (proved).
   upper bound.
 
 Pre-registrations with outcomes and failed attempts:
-[PREREG-63](PREREG-63.md) … [PREREG-70](PREREG-70.md).
+[PREREG-63](PREREG-63.md) … [PREREG-71](PREREG-71.md).

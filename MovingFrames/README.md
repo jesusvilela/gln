@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–70, including these two files.
+The combined check.sh now covers phases 01–71, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All seventy phases can be checked together with
+degrees at ramified places. All seventy-one phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–70 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–71 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -1623,5 +1623,22 @@ argument into theorems.
 This is exactly what [wss_search.c](wss_search.c) computes. So the claim
 that 463 is the only such prime below 4·10⁹ now rests on proved
 mathematics plus one unverified C program.
+
+## 71 · The step law at prime powers
+
+[Pre-registered](PREREG-71.md). [Phase71](Phase71.lean):
+
+* `order_step`: for a prime p ≠ 5 and k ≥ 1,
+  r(p^k) | r(p^(k+1)) | p·r(p^k). So each step multiplies r by 1 or by p.
+
+The proof uses `lift_step`. If p^k divides x − y with k ≥ 1, then p
+divides x − y, so p divides the geometric sum Σ x^i y^(p−1−i) (Mathlib's
+`dvd_geom_sum₂_self`). Hence p^(k+1) divides (x − y)·Σ = x^p − y^p.
+
+[step_control.py](step_control.py) follows 123 steps for the odd primes
+p < 200 other than 5, with p^(k+1) < 10⁷. The factor is p every time
+(*measured*). Only the part below 20000, computed by plain iteration, is
+independent of this theorem; above that the script uses the step law to
+choose between r and p·r.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
