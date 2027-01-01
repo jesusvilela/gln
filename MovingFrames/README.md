@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–54, including these two files.
+The combined check.sh now covers phases 01–55, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All fifty-four phases can be checked together with
+degrees at ramified places. All fifty-five phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–54 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–55 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -1255,5 +1255,23 @@ kernel profiles agree.
 [sp4_control.py](sp4_control.py) enumerates 𝔰𝔭(4) over 𝔽₃: 6561
 nilpotents in four profile classes, which split into 1, 2, 2 and 2 orbits.
 So closure is needed here too. The two [2,2] classes fuse over 𝔽₉.
+
+## 55 · The splitting theorem without our definitions
+
+[Pre-registered](PREREG-55.md). `splits_iff` is stated with `split`, `Pm`
+and `IsJordan`. [Phase55](Phase55.lean) removes all three.
+
+* `centralizer_det_one_iff`: let 2 ≠ 0, G symmetric and invertible, and N
+  nilpotent with NᵀG + GN = 0. Every X with XᵀGX = G and XN = NX has
+  det X = 1 if and only if
+  2·dim ker N^(2c+1) = dim ker N^(2c) + dim ker N^(2c+2) for every c. The
+  identity says N has no Jordan block of odd size. The form need not be
+  split and n need not be even.
+* `split_eq_JD`: the split form of this programme is Mathlib's
+  `LieAlgebra.Orthogonal.JD`, reindexed.
+
+[forms_control.py](forms_control.py) tests every nilpotent over 𝔽₃ against
+all of O(G) for G = I₃, I₄ and diag(1,1,1,−1), the last not split. The two
+sides agree on all 171.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

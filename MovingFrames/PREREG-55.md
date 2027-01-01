@@ -16,3 +16,11 @@ Control, exhaustive over F₃: G = I₃, I₄ and diag(1,1,1,−1), the last not
 split. For every nilpotent, search all of O(G). Predicted: the two sides
 agree for all, and the left side holds for some nilpotent only when G = I₄.
 Kill: one disagreement.
+
+## Outcome (recorded after the run)
+
+* **P91 held:** `centralizer_det_one_iff`. **P92 held:** `split_eq_JD`.
+  Standard axioms only; no failed compiles.
+* Control `forms_control.py`, exhaustive over 𝔽₃: |O| = 48, 1152, 1440;
+  9, 81 and 81 nilpotents. The two sides agree on all of them, and hold
+  for 0, 16 and 0. Kill not triggered.

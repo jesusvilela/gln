@@ -1,6 +1,6 @@
 # Reading guide
 
-Fifty-four short cycles are hard to review in order. This page says what
+Fifty-five short cycles are hard to review in order. This page says what
 the programme proves, which files carry it, and where to be sceptical.
 The [README](README.md) is the full chronological record.
 
@@ -15,6 +15,7 @@ and Quot.sound.
 | Jordan bases | every nilpotent has one | [`exists_jordan`](Phase49.lean) |
 | Nilpotents up to O(G), Sp(G) | the same criterion, for K algebraically closed with 2 ≠ 0 | [`isometry_classification`](Phase51.lean), [`symplectic_classification`](Phase54.lean) |
 | Splitting under SO(2n) | for the split form and 2 ≠ 0, N is not SO-conjugate to its reflection iff all its Jordan chains have even length | [`splits_iff`](Phase52.lean) |
+| The same, for any form | for G symmetric and invertible and 2 ≠ 0, every isometry commuting with N has determinant 1 iff N has no odd Jordan block, written as an identity of kernel dimensions | [`centralizer_det_one_iff`](Phase55.lean) |
 | Star operator | C_n(X) S = det X · S C_n(X) for isometries X of a form G with G² = 1, over any commutative ring | [`star_commute`](Phase33.lean) |
 | Recovery at 2+i | *if* the twisted tails agree for every ray character mod M, for local data of bounded degree, the chain counts at 2+i agree | [`rayChar_count`](Phase53.lean) |
 
@@ -25,7 +26,8 @@ global Langlands for GLₙ, and it does not touch `Challenge.lean`.
 ## Shortest path through the code
 
 * **Linear algebra:** 48, 49, 50 (Jordan bases, then classification), then
-  51 (`isometry_of_conj`) and 52 (`splits_iff`). Phase 54 is a variant of 51.
+  51 (`isometry_of_conj`), 52 (`splits_iff`) and 55, which restates 52 for
+  every form. Phase 54 is a variant of 51.
 * **Lagrangian L(N), used by 52:** 39 and 40.
 * **Arithmetic:** 18 to 24, then 53, which replaces the label convention
   of 23. These build on the recovery machinery of 07 to 17.
@@ -41,9 +43,13 @@ family parity is used nowhere).
 
 ## Where to be sceptical
 
-* **Statements, not proofs.** Lean checks the proofs. Whether `split`,
-  `IsJordan`, `LocalData` and `SameTail` mean what they should is a human
-  check. Start there.
+* **Statements, not proofs.** Lean checks the proofs. Whether the
+  statements mean what they should is a human check. Three of them use
+  only Mathlib's vocabulary, so start there: `nilpotent_classification`,
+  `isometry_classification` and `centralizer_det_one_iff`. `splits_iff`
+  also uses `split`, `Pm` and `IsJordan`; `split_eq_JD` identifies `split`
+  with Mathlib's type D form. The arithmetic row depends on `LocalData` and
+  `SameTail`, which have no such check.
 * **Controls are not proofs.** Most use a method independent of the Lean
   argument. `jordan_control.py` does not: it runs the same construction.
 * **Novelty.** The classification and splitting theorems are classical.
