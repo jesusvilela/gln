@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–57, including these two files.
+The combined check.sh now covers phases 01–58, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All fifty-seven phases can be checked together with
+degrees at ramified places. All fifty-eight phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–57 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–58 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -1319,6 +1319,32 @@ forms of so(4), so(5) and sp(4) over 𝔽₃. No forbidden type occurs, and
 every allowed type does, except [2,2] for the non-split form.
 
 **Scope.** The converse, that every allowed partition occurs for a
-suitable form, is not proved.
+suitable form, is proved in §58.
+
+## 58 · Every allowed partition occurs
+
+[Pre-registered](PREREG-58.md). [Phase58](Phase58.lean) proves the
+converse of §57. Let 2 ≠ 0 and let len be a list of block sizes with sum n.
+
+* `orthogonal_type_iff`: some invertible symmetric n × n matrix G has a
+  nilpotent N with NᵀG + GN = 0 and blocks len, if and only if each
+  nonzero even size occurs an even number of times.
+* `symplectic_type_iff`: the same for alternating G and odd sizes.
+
+The construction (`exists_form`) holds over every field. Blocks are paired
+by an involution τ preserving size, with signs s, and
+G(e_{i,a}, e_{τi,b}) = s_i(−1)^a when a + b + 1 is the block size. Then
+G Gᵀ = 1. Blocks of a restricted size are paired in twos, which is where
+the parity is used.
+
+[construct_control.py](construct_control.py) checks these formulas for all
+74 allowed cases with n ≤ 9. It follows the proof, so it is not
+independent evidence. §57's enumeration is, for n ≤ 5.
+
+**Scope.** G is chosen to fit len. Over a field that is not algebraically
+closed a given G may miss some allowed types: the non-split so(4) over 𝔽₃
+has no [2,2]. Transferring the result to every G over an algebraically
+closed field needs that all such forms are equivalent, which is not
+formalized here.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

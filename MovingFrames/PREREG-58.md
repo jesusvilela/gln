@@ -19,3 +19,12 @@ the Jordan type over F₁₀₁. Predicted: all pass.
 Not claimed: which partitions occur for a *given* G. The form is chosen to
 fit, and over a field that is not closed this matters, as §57 shows.
 Kill: an allowed partition where the construction fails.
+
+## Outcome (recorded after the run)
+
+* **P97 held:** `orthogonal_type_iff`. **P98 held:** `symplectic_type_iff`.
+  Standard axioms only.
+* Control `construct_control.py`: 46 orthogonal and 28 symplectic
+  partitions of n ≤ 9 realized, all that parity allows. Kill not triggered.
+* Failed compiles: two, all mechanical
+  (dependent rewrites, deprecated `if_pos`, an unused hypothesis).
