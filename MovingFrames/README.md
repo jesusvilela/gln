@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–88, including these two files.
+The combined check.sh now covers phases 01–89, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All eighty-eight phases can be checked together with
+degrees at ramified places. All eighty-nine phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–88 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–89 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2038,5 +2038,37 @@ by the Lucas-sequence computation. Two against λ = 0.71 (99% interval
 Totals for the eleven ℓ ≠ 5, all searched below 4·10⁹: 29 exceptional
 primes against 31.1 expected. ℓ = 53 now has four (3, 157, 74284513,
 1760321471). ℓ = 17, 29, 37, 61, 73, 97 and 101 have none above 10⁷.
+
+## 89 · The index distribution: a failed prediction and a quartic law (measured)
+
+[Pre-registered](PREREG-89.md). [index_dist.py](index_dist.py) computes
+the exact index k = B/r(p) for g = 2+i and every prime below 2·10⁶.
+It compares the counts with a random-element model that fixes only the
+square-law bit.
+
+**The prediction failed.** k = 1, 3, 5, 7, 9 and 11 fit (|z| < 1.4), but
+the model is off at k = 2 (z = +9.4), 4 (−7.8), 8 (−5.9), 10 (−16.7)
+and 12 (−4.5).
+
+**Diagnosis (post hoc)**, in [quartic_diag.py](quartic_diag.py) and
+[octic_diag.py](octic_diag.py). When 4 | B and p ≡ ±1 mod 5, so that z is a
+square, whether z is a **fourth power is deterministic**:
+
+| p mod 16 | p mod 5 | primes | z a fourth power |
+|---|---|---|---|
+| 1 | 1 | 4623 | all |
+| 1 | 4 | 4652 | none |
+| 15 | 1 | 4640 | none |
+| 15 | 4 | 4640 | all |
+
+That is, r(p) | B/4 iff p ≡ ±1 mod 80 (*observed*, not proved). The next
+bit is not fixed: given a fourth power, z is an eighth power about half
+the time (0.504, 0.504 below 4·10⁶), and likewise for sixteenth powers.
+The 5-part of k fits the model (0.200 and 0.202 against 1/5).
+
+With the fourth-power bit added (`index_dist.py 2000000 quartic`), every
+k ≤ 12 fits, with |z| ≤ 2.3. That is a fit of one bit chosen after seeing
+the data, so it is not yet a confirmed law. §90 tests it on held-out
+data.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
