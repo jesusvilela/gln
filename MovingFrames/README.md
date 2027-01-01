@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–75, including these two files.
+The combined check.sh now covers phases 01–76, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All seventy-five phases can be checked together with
+degrees at ramified places. All seventy-six phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–75 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–76 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -1782,5 +1782,23 @@ Their conductors 20 and 5 divide the relevant n exactly when p's class
 mod 40 makes z a square. That is the square law, as a special case of a
 known lemma. That paper's densities are for d | rank. The part that was
 read says nothing about maximal rank or a constant like (29/19)·A.
+
+## 76 · The exact factor for coprime moduli
+
+[Pre-registered](PREREG-76.md). [Phase76](Phase76.lean):
+
+* `order_mul_exact`: take M, N ≥ 3, prime to 5 and to each other, and let
+  L = lcm(r(M), r(N)). Let u_M and u_N be units with (2+i)^L·u ≡ (2−i)^L
+  modulo M and modulo N respectively. Then r(MN) = L · ord(u_M·u_N⁻¹).
+
+So §68's unexplained factor 1, 2 or 4 is the order of the mismatch
+between the two local units. A collision mod MN at depth L·k forces the
+common unit to be u_M^k and u_N^k at once: units are distinct mod K ≥ 3
+(`units_eq_of_dvd_int`), and 2+i can be cancelled (`cancel_v0`).
+
+[factor_control.py](factor_control.py) recomputes r(MN) by plain
+iteration for the 3062 coprime pairs 3 ≤ M < N with MN < 3000, both prime
+to 5, and finds the formula exact. The factors come out
+1 : 2 : 4 = 1418 : 678 : 966 (*measured*).
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

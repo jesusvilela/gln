@@ -1,6 +1,6 @@
 # The collision depth of Gaussian ray labels
 
-A standalone summary of phases 21–24 and 63–75. Every statement marked
+A standalone summary of phases 21–24 and 63–76. Every statement marked
 **proved** is a Lean theorem checked with only the standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`). Statements marked
 **measured** are computations, not proofs.
@@ -27,6 +27,7 @@ Write (2+i)^j = a_j + b_j·i throughout.
 | **Upper bound at primes.** r(p) divides (p+1)/4 if p ≡ 3 mod 4 | [`order_dvd_prime`](Phase66.lean) |
 | r(p) divides (p−1)/4 if p ≡ 1 mod 4 and p ≠ 5 | [`order_dvd_prime_one`](Phase67.lean) |
 | **Coprime moduli.** lcm(r(M), r(N)) divides r(MN), which divides 4·lcm(r(M), r(N)) | [`order_mul`](Phase68.lean) |
+| **Exact factor.** For M, N ≥ 3 coprime: r(MN) = lcm · ord(u_M/u_N), the mismatch of the local units | [`order_mul_exact`](Phase76.lean) |
 | **Prime powers.** r(p) divides r(p^(k+1)), which divides p^k·r(p) | [`order_prime_pow`](Phase69.lean) |
 | **Step law.** r(p^k) divides r(p^(k+1)), which divides p·r(p^k), for k ≥ 1 | [`order_step`](Phase71.lean) |
 | **Exact steps.** For odd p ≠ 5, if r(p²) = p·r(p) then r(p^(k+1)) = p^k·r(p) for all k | [`all_steps`](Phase72.lean) |
@@ -35,8 +36,9 @@ Write (2+i)^j = a_j + b_j·i throughout.
 | r(463) = r(463²) = 116 (kernel computation) | [`exceptional_463`](Phase69.lean) |
 | r(p²) = r(p) iff p² divides 2a, 2b, a+b or a−b at depth (p ∓ 1)/4 | [`exceptional_iff_three`, `exceptional_iff_one`](Phase70.lean) |
 
-Together: r is determined by its values at prime powers, up to a factor
-of 1, 2 or 4 for each pair of coprime factors. At a prime power, each step
+Together: r is determined by its values at prime powers and by the local
+units, which fix the factor of 1, 2 or 4 for each pair of coprime factors
+(Phase 76). At a prime power, each step
 from p^k to p^(k+1) multiplies r by 1 or by p (proved, Phase 71). After
 the first factor p, every later factor is p (proved, Phase 72). So the
 tower is fixed by r(p) and whether r(p²) = r(p). Below 4·10⁹ that happens
@@ -80,4 +82,4 @@ a prime p, the depth lies between about log₅ p and (p ∓ 1)/4 (proved).
   upper bound, or whether there are infinitely many primes like 463.
 
 Pre-registrations with outcomes and failed attempts:
-[PREREG-63](PREREG-63.md) … [PREREG-75](PREREG-75.md).
+[PREREG-63](PREREG-63.md) … [PREREG-76](PREREG-76.md).

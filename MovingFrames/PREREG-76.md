@@ -16,3 +16,13 @@ Phase 68 proved lcm | r(MN) | 4·lcm; the ratio was measured as 1, 2 or 4
   iteration for all coprime pairs 3 ≤ M < N with MN < 3000, both prime
   to 5, and checks the formula with u_M, u_N found by search. Kill: any
   mismatch.
+
+## Outcome (recorded after the run)
+
+* **P132 held:** `order_mul_exact`, by the pre-registered route.
+  Helpers: `units_eq_of_dvd_int`, `cancel_v0`, `unit_power`. Standard
+  axioms only.
+* **P133 held:** the formula is exact on all 3062 pairs (factors
+  1418 : 678 : 966). The control ran before the Lean proof.
+* Failed compiles: two. An `IsCoprime.map` cast, and a rewrite through an
+  unfolded `set` variable.
