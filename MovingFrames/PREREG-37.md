@@ -23,3 +23,18 @@ these types. They are not re-run for this cycle.
 
 If P48's concavity step does not go through, state the profile for m ≥ 2
 only, and record the failure.
+
+## Outcome (recorded after the run)
+
+* **P46 held:** `rank_N₁`. It goes through `rank_corner`, which factors the
+  corner block as E · b · C with Eᵀ E = 1 and C Cᵀ = 1.
+* **P47 held:** `profile_N₁`, for det a ≠ 0 over any field.
+* **P48 held:** `profile_four`, by the route pre-registered. The ranks of
+  N² and N³ are 4k and 2k, and N⁴ = 0. dim ker N = 2k is forced by the
+  Phase 08 increments together with `layer_succ_le`; rank N is never
+  computed.
+* So the Jordan types of the Phase 35–36 witnesses, previously measured,
+  are now proved as kernel profiles over any field. This is the sense in
+  which Phase 08 recovers the partition.
+* Failed compiles: a wrong lemma namespace (`Module.End.mul_eq_comp`),
+  `0 + 1` numerals that blocked omega, and one unused simp argument.

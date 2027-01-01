@@ -195,7 +195,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–36, including these two files.
+The combined check.sh now covers phases 01–37, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -367,7 +367,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All thirty-six phases can be checked together with
+degrees at ramified places. All thirty-seven phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -444,7 +444,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–36 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–37 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -948,5 +948,22 @@ SO-splittings, for the representatives built here. The rank values
 25/29 and 14/20 of §30 are no longer needed for the conclusion, though
 they remain measured facts about the census representatives. Mixed
 classes such as [4,4,2,2] in SO(12) are not covered.
+
+## 37 · The Jordan types of the witnesses
+
+[Pre-registered](PREREG-37.md). §35 and §36 measured the Jordan types of
+their witnesses. [Phase37](Phase37.lean) proves them over any field, as
+kernel profiles in the sense of Phase 08: dim ker Nᵐ = `profile sizes m`.
+
+* `rank_N₁`: rank N₁(b) = rank b.
+* `profile_N₁`: for det a ≠ 0, N₁(a) has profile [2,…,2].
+* `profile_four`: the Phase 36 witness in dimension 8k has profile
+  [4,…,4]. The ranks of N² and N³ are 4k and 2k, and N⁴ = 0. The value
+  dim ker N = 2k is then forced by the Phase 08 increments with
+  `layer_succ_le`, without computing rank N.
+
+So over a field with 2 ≠ 0, Phases 35–37 together prove the following:
+each of the classes [2,…,2] in SO(4m) and [4,…,4] in SO(8k) contains two
+nilpotents with the same layers that are not SO-conjugate.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
