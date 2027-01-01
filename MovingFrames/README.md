@@ -1590,6 +1590,19 @@ than 5 (78496 primes). Only 463 has r(p²) = r(p); every other has
 r(p²) = p·r(p). For p < 2000 the script recomputes both depths by plain
 iteration. An earlier search found no other exception up to 3·10⁶.
 
+*Exploratory extension, after pre-registration:*
+[wss_search.c](wss_search.c) tests all 189,961,810 odd primes below 4·10⁹
+other than 5, and again finds only 463. Given the proved results, one
+modular power per prime decides the question exactly:
+* r(p) | B = (p ∓ 1)/4 (§65, §67);
+* r(p²) ∈ {r(p), p·r(p)} (this section);
+* p·r(p) does not divide B, since B < p.
+
+So p is exceptional iff the collision holds mod p² at depth B. Only the C
+code itself is unverified. It reproduces the Python result below 10⁷.
+Heuristically such primes up to x should number about log log x, so a
+single one in this range is unsurprising.
+
 Equivalently, 463² divides U₄₆₄ for the Lucas sequence U(4, 5), whose
 roots are 2 ± i. This is a Wall–Sun–Sun-type condition for that sequence.
 463 is not a Wieferich prime to base 5, nor to base 2+i in ℤ[i]. A web

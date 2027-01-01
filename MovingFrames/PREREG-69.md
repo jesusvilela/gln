@@ -34,6 +34,10 @@ check fails, or a second exception below 10⁶ appears.
   p < 2000. Kill not triggered.
 * The control ran in the same command as this file's commit, just
   before it; the predictions were already written.
+* Exploratory extension (after the outcome above, not pre-registered):
+  `wss_search.c` tested all 189,961,810 odd primes below 4·10⁹, p ≠ 5,
+  and found only 463. The test is exact given P117 and §65/§67; only the
+  C code is unverified, and it agrees with the Python search below 10⁷.
 * Failed compiles: three. First a missing import, side goals from
   rewriting without naming the coprimality proof, and an over-eager case
   split; then two rounds of exponent rewrites in the lifting lemma.
