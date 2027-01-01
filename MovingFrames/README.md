@@ -1945,8 +1945,15 @@ So 463 is a Lucas–Wieferich prime for (P, Q) = (4, 5), and
 the names in this programme map onto an existing term. The definition was
 seen only in a search-result summary of the google-deepmind
 formal-conjectures page `WallSunSunPrimes`, which returned 404 when
-fetched. I have found no published table for these (P, Q), so the lists are
-not known to be new or known.
+fetched. A targeted search after §85 ("Lucas–Wieferich" tables; small-P
+Wall–Sun–Sun searches) found the term attributed to McIntosh and
+Roettger (2007), per [arXiv 2101.04901](https://arxiv.org/pdf/2101.04901),
+and searches for the Fibonacci case (none below 9.7·10¹⁴,
+[Wikipedia](https://en.wikipedia.org/wiki/Wall%E2%80%93Sun%E2%80%93Sun_prime)).
+It found no table for (P, Q) = (4, 5) or the other pairs here. These are
+search-result summaries, not papers read in full. So the lists are
+not known to be new or known; they are cheap to compute, and likely
+appear in unpublished searches.
 
 ## 84 · The Lucas link in Lean
 
