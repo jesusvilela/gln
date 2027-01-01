@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–87, including these two files.
+The combined check.sh now covers phases 01–88, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All eighty-seven phases can be checked together with
+degrees at ramified places. All eighty-eight phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–87 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–88 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2026,5 +2026,17 @@ rechecked independently: U_{p−ε}(2a, ℓ) ≡ 0 mod p², computed by the
 matrix power in [lucas_wieferich.py](lucas_wieferich.py). ℓ = 89, which had
 none below 10⁷, now has one. The 1/p heuristic keeps fitting: 27 found
 across eleven ℓ up to these bounds, against 30.4 expected.
+
+## 88 · The search to 4·10⁹ (measured)
+
+[Pre-registered](PREREG-88.md). The same search over [10⁹, 4·10⁹)
+(139,114,278 primes per ℓ) found two more: **1585544039** for ℓ = 41
+(g = 4+5i) and **1760321471** for ℓ = 53 (g = 2+7i). Both were confirmed
+by the Lucas-sequence computation. Two against λ = 0.71 (99% interval
+[0, 4]; P(X ≥ 2) ≈ 0.16).
+
+Totals for the eleven ℓ ≠ 5, all searched below 4·10⁹: 29 exceptional
+primes against 31.1 expected. ℓ = 53 now has four (3, 157, 74284513,
+1760321471). ℓ = 17, 29, 37, 61, 97 and 101 have none above 10⁷.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
