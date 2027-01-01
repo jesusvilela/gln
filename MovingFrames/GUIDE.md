@@ -57,11 +57,31 @@ family parity is used nowhere).
 * **Controls are not proofs.** Most use a method independent of the Lean
   argument. `jordan_control.py` does not: it runs the same construction.
 * **Novelty.** The classification and splitting theorems are classical.
-  What is new here is at most the formalization. No systematic search of
-  other Lean developments was made.
+  What is new here is at most the formalization. See the next section.
 * **Authorship.** Proofs, controls and text were written by an AI
   assistant working in pre-registered cycles. One external review was
   received, at a5ee852, before Phase 32. Nothing later has been reviewed.
+
+## Related formalizations
+
+From a text search of the pinned Mathlib (d13f23b7) and four web searches
+on 2027-01-01. This is not a systematic survey. The entries below were
+read as search summaries, not checked in their sources.
+
+* **Jordan form.** Formalized before, in other systems.
+  [Isabelle's AFP](https://www.isa-afp.org/entries/Jordan_Normal_Form.html)
+  has existence over the complex numbers and uniqueness, and a
+  [Coq/MathComp paper](https://core.ac.uk/download/49826065.pdf) treats
+  Frobenius and Jordan forms. The pinned Mathlib has no Jordan form: its
+  undergraduate list links to Wikipedia for it. It is also posed as a
+  [Lean evaluation problem](https://lean-lang.org/eval/problems/jordan_normal_form/).
+  `exists_jordan` covers only the nilpotent case, over any field.
+* **Cauchy–Binet.** Already in Lean 4 outside Mathlib, in the
+  [algebraic combinatorics project](https://faabian.github.io/algebraic-combinatorics/docs/AlgebraicCombinatorics/CauchyBinet.html).
+  Phase 31 proves it by another route, through exterior powers.
+* **Nilpotents under O, Sp and SO.** One search found no formalization
+  of the orthogonal or symplectic classification, or of the very even
+  splitting. That is weak evidence of absence.
 
 ## Checking it
 
