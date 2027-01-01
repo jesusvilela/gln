@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–82, including these two files.
+The combined check.sh now covers phases 01–83, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All eighty-two phases can be checked together with
+degrees at ramified places. All eighty-three phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–82 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–83 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -1923,5 +1923,29 @@ That is 15 against λ = 15.17 (99% interval [6, 26]). Pooled over the
 eleven ℓ of §80 and §82: 24 against 27.66 (interval [15, 42];
 P(X ≤ 24) = 0.28). The 1/p heuristic survives a held-out test. Most hits
 are small primes, as it predicts, and none lies above 4.3·10⁶.
+
+## 83 · These are Lucas–Wieferich primes (literature link, measured)
+
+No pre-registration: a literature check after §82, not a prediction.
+The exceptional primes of §80 and §82 are the **Lucas–Wieferich primes**
+of the sequence U(2a, ℓ), whose roots are g = a+bi and ḡ. Such a prime is
+an odd p ∤ D with U_{p−ε} ≡ 0 mod p², where D = −4b² and ε = (D/p).
+[lucas_wieferich.py](lucas_wieferich.py) computes them directly by a 2×2
+matrix power. Below 3·10⁵ they agree with the §80/§82 lists for all
+twelve ℓ, except for one prime: p = 3 for ℓ = 97 (g = 4+9i), where
+p | b. There g ≡ ḡ mod 9 outright, so the collision is at depth 1, and
+the Lucas definition excludes p because p | D.
+
+Why they agree, in outline, not formalised: U_n ≡ 0 mod m iff
+g^n ≡ ḡ^n mod m when g − ḡ = 2bi is invertible mod m. So the rank of
+apparition ρ is the order of z = g/ḡ, and r | ρ | 4r. For odd p the
+p-parts of ρ and r coincide, so ρ(p²) = ρ(p) iff r(p²) = r(p).
+
+So 463 is a Lucas–Wieferich prime for (P, Q) = (4, 5), and
+the names in this programme map onto an existing term. The definition was
+seen only in a search-result summary of the google-deepmind
+formal-conjectures page `WallSunSunPrimes`, which returned 404 when
+fetched. I have found no published table for these (P, Q), so the lists are
+not known to be new or known.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
