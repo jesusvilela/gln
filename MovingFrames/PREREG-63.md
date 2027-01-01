@@ -27,3 +27,15 @@ Kill: r(M_j) ≠ j for some j.
 
 Scope: this is sharpness of one bound on one family. It says nothing about
 typical M, whose depth the control shows is usually far larger.
+
+## Outcome (recorded after the run)
+
+* **P106 held:** `bound_sharp`, `depth_exact`. **P107 held:**
+  `sharp_unbounded`. Standard axioms only.
+* Control `sharp_control.py`: r(M_j) = j for j = 1 … 12. Measured: 25 of
+  1599 moduli up to 2000 are tight, 8 of them in the family. Kill not
+  triggered.
+* The README sentence calling the bound very loose for large M was
+  corrected.
+* Failed compiles: two. A numeral cast, and an unboundedness step that
+  used depth N where 2N was needed.

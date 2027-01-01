@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–62, including these two files.
+The combined check.sh now covers phases 01–63, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All sixty-two phases can be checked together with
+degrees at ramified places. All sixty-three phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–62 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–63 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -610,9 +610,13 @@ The Lean statements concern the finite group and its characters.
 [ray_control.py](ray_control.py) computes the true collision depth r(M)
 for every M ≤ 400 prime to 5, by direct iteration. The pre-registered
 prediction was that the bound never fails. It held in all 319 cases. The
-bound is attained for small moduli, for example M = 3, 4, 6, 7, 8, 11,
-13 and 22. For larger M it is very loose: r(101) = 25 where the proof
-guarantees 5, and r(363) = 132 where it guarantees 7.
+bound is attained for M = 3, 4, 6, 7, 8, 11, 13 and 22, among others.
+For most larger M it is loose: r(101) = 25 where the proof guarantees 5,
+and r(363) = 132 where it guarantees 7.
+
+*Correction (§63).* An earlier version said the bound is attained only for
+small moduli. That rested on a list the script truncated to its first
+eight entries. §63 proves the bound is attained for moduli of every size.
 
 | M | proved lower bound | computed r(M) |
 |---:|---:|---:|
@@ -1416,5 +1420,36 @@ written so that it could be offered upstream; that has not been done.
 [alternating_control.py](alternating_control.py) lists 1859 alternating
 matrices over 𝔽₂ and 𝔽₃, all of even rank. Over 𝔽₂ the matrix [1] is skew
 with rank 1, so the diagonal condition is needed.
+
+## 63 · The ray depth bound is sharp infinitely often
+
+[Pre-registered](PREREG-63.md). §21 and §24 prove that for M prime to 5
+with 4·5^B < M², the ray labels mod M separate (2+i)^k from every other
+ideal of norm 5^k when k ≤ B. [Phase63](Phase63.lean) shows this cannot be
+improved in general.
+
+Write (2+i)^j = a + bi, and let M be 2a or 2b, whichever is larger in
+absolute value.
+
+* `bound_sharp`: M is prime to 5, the bound allows depth j − 1 but not j,
+  and the labels of (2+i)^j and (2−i)^j mod M are equal. The reason is
+  that (2+i)^j + (2−i)^j = 2a and (2+i)^j − (2−i)^j = 2bi, so M divides
+  one of them, and a² + b² = 5^j makes M² > 4·5^(j−1).
+* `depth_exact`: with Phase 24, the collision depth of this M is exactly j.
+* `sharp_unbounded`: such moduli exist of every size.
+
+The first ones are 4, 8, 22, 48, 82, 234, 556, 1054, 2398, 6232, 12938,
+23506 (j = 1 … 12).
+
+[sharp_control.py](sharp_control.py) recomputes r(M) for these twelve
+moduli and finds r = j each time. Among the 1599 moduli up to 2000 prime to
+5, 25 are tight (1.6%), eight of them from this family. *Measured, not
+proved:* the other tight moduli, such as 3, 7, 13 and 31, come from other
+small elements; no formula for them is claimed.
+
+**What this means.** The proved bound is logarithmic in M, while typical
+collision depths measured here are far larger. No better bound can hold
+for all M, since this family attains it. A better bound for typical M would
+need different input, such as the order of (2−i)/(2+i) modulo M.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
