@@ -19,3 +19,11 @@ Control: none new. These restate §51, 52, 54, 55, 57, 58 and 59, whose
 controls apply. A small script checks that the type formula and the
 partition determine each other for n ≤ 12.
 Kill: two partitions of n with the same sums Σ min(m, q).
+
+## Outcome (recorded after the run)
+
+* **P101 held:** `orthogonal_orbits`, `symplectic_orbits`. **P102 held:**
+  `det_one_iff_even_parts`. Standard axioms only.
+* Control `partition_control.py`: 272 partitions of n ≤ 12 are
+  distinguished. Kill not triggered.
+* Failed compile: one, from missing lemma names and a dependent rewrite.

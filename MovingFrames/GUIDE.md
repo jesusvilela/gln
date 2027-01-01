@@ -1,6 +1,6 @@
 # Reading guide
 
-Fifty-nine short cycles are hard to review in order. This page says what
+Sixty short cycles are hard to review in order. This page says what
 the programme proves, which files carry it, and where to be sceptical.
 The [README](README.md) is the full chronological record.
 
@@ -11,6 +11,7 @@ and Quot.sound.
 
 | Result | Statement | Lean |
 |---|---|---|
+| **Orbits and partitions (start here)** | K algebraically closed, 2 ≠ 0: nilpotent orbits of O(G), respectively Sp(G), correspond to partitions of n whose even, respectively odd, parts have even multiplicity | [`orthogonal_orbits`, `symplectic_orbits`](Phase60.lean) |
 | Nilpotents up to GL | N, N′ nilpotent on a finite-dimensional space are conjugate iff dim ker Nᵐ = dim ker N′ᵐ for all m | [`nilpotent_classification`](Phase50.lean) |
 | Jordan bases | every nilpotent has one | [`exists_jordan`](Phase49.lean) |
 | Nilpotents up to O(G), Sp(G) | the same criterion, for K algebraically closed with 2 ≠ 0 | [`isometry_classification`](Phase51.lean), [`symplectic_classification`](Phase54.lean) |
@@ -33,7 +34,7 @@ global Langlands for GLₙ, and it does not touch `Challenge.lean`.
 * **Linear algebra:** 48, 49, 50 (Jordan bases, then classification), then
   51 (`isometry_of_conj`), 52 (`splits_iff`) and 55, which restates 52 for
   every form. Phase 54 is a variant of 51. Phases 57 to 59 say
-  which Jordan types occur.
+  which Jordan types occur, and 60 puts the orbit theorem in one statement.
 * **Lagrangian L(N), used by 52:** 39 and 40.
 * **Arithmetic:** 18 to 24, then 53, which replaces the label convention
   of 23. These build on the recovery machinery of 07 to 17.
@@ -50,9 +51,10 @@ family parity is used nowhere).
 ## Where to be sceptical
 
 * **Statements, not proofs.** Lean checks the proofs. Whether the
-  statements mean what they should is a human check. Three of them use
-  only Mathlib's vocabulary, so start there: `nilpotent_classification`,
-  `isometry_classification` and `centralizer_det_one_iff`. `splits_iff`
+  statements mean what they should is a human check. The theorems of
+  Phase 60 use only Mathlib's vocabulary, so start there. So do
+  `nilpotent_classification`, `isometry_classification` and
+  `centralizer_det_one_iff`. `splits_iff`
   also uses `split`, `Pm` and `IsJordan`; `split_eq_JD` identifies `split`
   with Mathlib's type D form. The arithmetic row depends on `LocalData` and
   `SameTail`. Phase 56 tests these for consistency, with weights built by

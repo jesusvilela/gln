@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–59, including these two files.
+The combined check.sh now covers phases 01–60, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All fifty-nine phases can be checked together with
+degrees at ramified places. All sixty phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–59 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–60 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -1361,11 +1361,32 @@ closed field needs that all such forms are equivalent, which is §59.
 With §51 and §54 this describes the nilpotent orbits of O(G) and Sp(G)
 over such a field: they correspond to the partitions of n in which even
 sizes (odd sizes for Sp) have even multiplicity. §52 and §55 say which
-O-orbits split under SO. The correspondence is assembled here in words,
-from separate Lean theorems, not stated as one bijection.
+O-orbits split under SO. §60 states the correspondence in Lean.
 
 [congruence_control.py](congruence_control.py) checks the formula over
 𝔽₁₀₁ on 540 random pairs, and that diag(1,1) and diag(1,−1) are not
 congruent over 𝔽₃.
+
+## 60 · The orbit theorem in one statement
+
+[Pre-registered](PREREG-60.md). [Phase60](Phase60.lean) collects §51 to §59
+using Mathlib's `Nat.Partition` and none of this programme's definitions.
+N has type p when dim ker Nᵐ = Σ min(m, q) over the parts q of p, for all m.
+
+* `orthogonal_orbits`: K algebraically closed, 2 ≠ 0, G invertible and
+  symmetric. Every nilpotent N with NᵀG + GN = 0 has exactly one type, and
+  its even parts have even multiplicity. Every such partition is the type
+  of some N. Two such N are O(G)-conjugate iff their types are equal.
+* `symplectic_orbits`: the same for alternating G, with odd parts.
+* `det_one_iff_even_parts`: over any field with 2 ≠ 0 and for symmetric G,
+  every isometry commuting with N has determinant 1 iff all parts of its
+  type are even. This is when the O-orbit splits under SO.
+
+The last sentence, that the determinant condition is the splitting, is the
+usual orbit argument. It is proved in Lean only for the split form
+(`splits_iff`).
+
+[partition_control.py](partition_control.py) checks that all 272
+partitions of n ≤ 12 are told apart by these kernel dimensions.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
