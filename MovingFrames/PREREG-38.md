@@ -38,3 +38,19 @@ programme's own construction, not claimed as new.
 If any very even class gives dim L ≠ n, or a non-isotropic L, or a parity
 that does not track det Y, then L(N) is retired as the invariant and the
 failing class is recorded.
+
+## Outcome (recorded after the run)
+
+* **P49 held** for all 11 very even classes of 2n ∈ {8, 12, 16},
+  including the mixed classes [4,4,2,2], [6,6,2,2] and [4,4,2,2,2,2].
+* **P50 held:** 40/40 per class. The parity of dim(L(YNY⁻¹) ∩ L(N)) − n
+  equals det Y every time. An incorrect intersection routine would agree
+  only about half the time.
+* **P51 held:** every orthogonal class of 8 and 12 with an odd part, or
+  with an even part of odd multiplicity, gives dim L < n.
+* Status: MEASURED over 𝔽₁₁₃ at one seed. Not proved. The Lean route
+  would be: (i) L(N) is transported by conjugation, which is formal;
+  (ii) L(N) is Lagrangian for very even N, which needs Jordan chains,
+  absent from Mathlib; (iii) the intersection-parity criterion for the two
+  families, also absent. (ii) is the expensive part.
+* Kill not triggered. L(N) stays as the candidate invariant.

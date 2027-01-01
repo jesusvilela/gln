@@ -13,6 +13,7 @@ python3 MovingFrames/review_control.py
 python3 MovingFrames/laplace_control.py
 python3 MovingFrames/lagrangian_control.py
 python3 MovingFrames/square_control.py
+python3 MovingFrames/lagrangian_census.py
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
 mkdir -p "$out/MovingFrames"

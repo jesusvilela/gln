@@ -966,4 +966,26 @@ So over a field with 2 ≠ 0, Phases 35–37 together prove the following:
 each of the classes [2,…,2] in SO(4m) and [4,…,4] in SO(8k) contains two
 nilpotents with the same layers that are not SO-conjugate.
 
+## 38 · A canonical Lagrangian for every very even class (measured)
+
+[Pre-registered](PREREG-38.md). No polynomial in N has a Lagrangian image
+when the part sizes differ: each chain loses the same number of
+dimensions, not half of itself. The candidate replacement is
+L(N) = Σᵢ (im Nⁱ ∩ ker Nⁱ), built from N by lattice operations alone, so
+conjugation carries L(N) to L(X N X⁻¹).
+[lagrangian_census.py](lagrangian_census.py) works over 𝔽₁₁₃:
+
+* for all 11 very even classes of SO(8), SO(12) and SO(16), including
+  [4,4,2,2] and [6,6,2,2], L(N) is Lagrangian;
+* for 40 random orthogonal Y per class, the family of L(YNY⁻¹), read by
+  intersection parity, tracks det Y exactly;
+* for every orthogonal class with an odd part, or with an even part of
+  odd multiplicity, in dimensions 8 and 12, dim L(N) < n (negative
+  control).
+
+This is the classical splitting of very even classes, measured for this
+programme's construction. **Not proved in Lean:** the Lagrangian property
+needs Jordan chains, and the parity criterion for the two families is also
+missing from Mathlib.
+
 Run `lake env bash MovingFrames/check.sh` from the repository root.
