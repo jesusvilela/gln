@@ -14,3 +14,14 @@ undercounts, so a chain-free count of the sum is needed and not attempted
 here.
 
 Kill: if P56 needs more than rank–nullity, record what.
+
+## Outcome (recorded after the run)
+
+* **P56 held:** `piece_dim`, by rank–nullity alone, following the Phase 08
+  `increment` pattern.
+* **P57 held:** `canon_lagrangian_uniform`. It compiled on the first
+  attempt.
+* So L(N) is proved Lagrangian for uniform classes [2s,…,2s]. The
+  hypotheses N^(2s) = 0 and 2 rank Nˢ = dim V are checkable; for the
+  Phase 35 and 36 witnesses they follow from Phase 37. Mixed classes
+  remain measured (§38).
