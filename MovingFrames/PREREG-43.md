@@ -19,3 +19,19 @@ Let M = N₁(1), whose range is the coordinate Lagrangian "low", and let
 
 Fallback: if the P61 bridge (Module.End against matrices) is too costly,
 ship P60 alone and record the gap.
+
+## Outcome (recorded after the run)
+
+* **P60 held:** `no_SO_low`, over any commutative ring with 2 ≠ 0. It
+  reduces to the single compound entry (low, high), as planned.
+* **P61 held:** `not_SO_of_canon`, over a field with 2 ≠ 0. For any N in
+  split coordinates with L(N) = range N₁(1), N and PNP are not
+  SO-conjugate. The fallback was not needed.
+* So the family criterion is no longer needed on this route. What
+  remains for a given very even class is to exhibit a representative N
+  with L(N) = low. For uniform witnesses that follows from §41 (the
+  s-piece is im Nˢ = low, with equality by dimension). For mixed
+  witnesses it needs the §42 product placed in split coordinates, which
+  is not done here.
+* Failed compiles: a deprecated `ofLinear`, a coercion mismatch (fixed
+  with `coe_ofInv`), `ext1` on `Fin`, and a `map_comp` direction.

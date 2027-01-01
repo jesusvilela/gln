@@ -195,7 +195,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–42, including these two files.
+The combined check.sh now covers phases 01–43, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -367,7 +367,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All forty-two phases can be checked together with
+degrees at ramified places. All forty-three phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -444,7 +444,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–42 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–43 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -1031,5 +1031,20 @@ sum of uniform classes, including mixed witnesses such as
 [4,4,2,2] = [4,4] ⊕ [2,2]. That every very even nilpotent is conjugate to
 such a sum is Jordan theory, not proved here. The family criterion is
 also still open.
+
+## 43 · The Lagrangian obstruction without the family criterion
+
+[Pre-registered](PREREG-43.md). [Phase43](Phase43.lean):
+
+* `no_SO_low`, over any commutative ring with 2 ≠ 0: no X with
+  Xᵀ G X = G and det X = 1 carries the coordinate Lagrangian "low" into
+  P·low. C_n(X·N₁(1)) would be a star eigenvector for both +ε and −ε.
+* `not_SO_of_canon`, over a field with 2 ≠ 0: if L(N) = low, then N is not
+  SO-conjugate to PNP. The bridge is `canon_conj` from §39.
+
+So any very even class with a representative satisfying L(N) = low splits
+under SO, and the family criterion is never used. The remaining step for
+mixed classes is to place the §42 direct sums in split coordinates and
+check L(N) = low there.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
