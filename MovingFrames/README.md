@@ -195,7 +195,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–50, including these two files.
+The combined check.sh now covers phases 01–51, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -367,7 +367,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All fifty phases can be checked together with
+degrees at ramified places. All fifty-one phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -444,7 +444,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–50 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–51 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -1098,8 +1098,8 @@ representative with a proved SO-splitting, one glue at a time.
 [uniform_control.py](uniform_control.py) measures the Jordan types,
 including a glued [6,6,2,2]. **Still not proved:** the Jordan type of
 the witnesses, and that every nilpotent of the class is conjugate to
-such a representative. The first is proved in §47. The second needs a
-form-preserving conjugation (see §50).
+such a representative. The first is proved in §47, the
+second in §51 over algebraically closed fields with 2 ≠ 0.
 
 ## 47 · The Jordan types, proved
 
@@ -1114,7 +1114,7 @@ So for every very even partition λ, the glued witness has proved Jordan
 type λ (as a kernel profile), proved L(N) = low, and a proved SO-splitting.
 Each glue step is a separate theorem application. The remaining
 classical gap is that every nilpotent of type λ is O-conjugate to this
-witness, which needs a form-preserving conjugation (see §50).
+witness. §51 proves it over algebraically closed fields with 2 ≠ 0.
 
 ## 48 · Jordan bases, the easy direction
 
@@ -1159,7 +1159,33 @@ classes.
 
 **What this does not give.** The very even statement concerns O(V), and
 e here need not preserve the form. That every nilpotent of so(V) with
-very even type is O-conjugate to the §46 witness is still open. It needs
-Jordan chains adapted to the bilinear form.
+very even type is O-conjugate to the §46 witness is proved in §51, over
+algebraically closed fields with 2 ≠ 0.
+
+## 51 · Every very even nilpotent splits
+
+[Pre-registered](PREREG-51.md). [Phase51](Phase51.lean) closes the gap
+left by §46–50, over an algebraically closed field with 2 ≠ 0:
+
+* `isometry_of_conj`: for an invertible symmetric G, two G-skew matrices
+  that are GL-conjugate are conjugate by an isometry of G. If gN = N′g,
+  then a = G⁻¹gᵀGg commutes with N and is self-adjoint. It has a square
+  root h that is a polynomial in a (`sqrt_poly`: interpolation, then
+  Newton), and gh⁻¹ is the isometry. No form-adapted chains are needed;
+* `isometry_classification`: with §50, G-skew nilpotents are O-conjugate
+  iff their kernel profiles agree;
+* `exists_witness`: one statement over all very even partitions, by
+  induction on the list of pairs, replacing the glue-by-glue reading of
+  §46–47. It holds over any field;
+* `very_even_splits`: every nilpotent N of 𝔰𝔬(2n) with very even Jordan
+  type fails to be SO-conjugate to its reflection PNP.
+
+[so4_control.py](so4_control.py) enumerates all of 𝔰𝔬(4) over 𝔽₃. Type
+[2,2] is one O-orbit and two SO-orbits. Type [3,1] is one GL-class but two
+O-orbits, so `isometry_of_conj` does fail without algebraic closure.
+
+**Not proved here:** the converse, that types which are not very even do
+not split; and the very even splitting over general fields, where it is
+expected but this argument does not apply.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
