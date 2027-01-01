@@ -50,7 +50,8 @@ global Langlands for GLₙ, and it does not touch `Challenge.lean`.
   of 23, and 63–66, which show the depth bound is sharp, say
   exactly when, identify the depth as a group order, and bound it from
   above at every prime other than 2 and 5 (65–67), relate it across
-  coprime moduli (68), and at prime powers (69–70), where 463 is exceptional. These build on the recovery machinery of 07 to 17.
+  coprime moduli (68), and at prime powers (69–70), where 463 is exceptional. [RAY_DEPTH.md](RAY_DEPTH.md)
+  summarises 63–70 in one page. These build on the recovery machinery of 07 to 17.
 
 ## Superseded as results
 
