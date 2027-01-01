@@ -19,3 +19,19 @@ nilpotents: q^(n² − n).
 Scope: this is GL conjugacy. It does not give O- or SO-conjugacy, so the
 very even class statement stays open after it.
 Kill: an orbit count that differs from the number of partitions.
+
+## Outcome (recorded after the run)
+
+* **P79a, P79b, P79c held:** `rank_pow_jordan`, `shape_unique`,
+  `nilpotent_classification`. Standard axioms only; no failed compiles.
+* `exists_jordan_pos` discards empty chains, which `exists_jordan` does
+  not exclude in its statement.
+* Control `orbit_control.py`, exhaustive: 64, 729 and 4096 nilpotents;
+  3, 3 and 5 orbits; orbits equal profile classes. Kill not triggered.
+* Finding 4 of the review is closed for nilpotents, which is how
+  PREREG-32 states it.
+* **Correction to earlier text.** §46–47, and PREREG-46 to 48, say the
+  remaining very even gap "needs Jordan theory". Jordan theory for GL is
+  now proved and does not close it: the conjugation must preserve the
+  form. The README wording is fixed; the PREREG files are left as
+  written.

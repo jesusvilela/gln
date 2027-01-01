@@ -195,7 +195,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–49, including these two files.
+The combined check.sh now covers phases 01–50, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -367,7 +367,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All forty-nine phases can be checked together with
+degrees at ramified places. All fifty phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -444,7 +444,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–49 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–50 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -699,7 +699,7 @@ treats fields with infinitely many units.
 
 For GLₙ, Phases 07–08 recover the Jordan partition of N from its kernel
 profile. That the partition determines the conjugacy class is classical
-Jordan theory and is not formalized here. For another reductive dual group, probes through its standard
+Jordan theory, formalized later in §50. For another reductive dual group, probes through its standard
 representation see N only up to GL-conjugacy. Where does this first lose
 information? The cycle was [pre-registered](PREREG-25-27.md).
 
@@ -860,7 +860,7 @@ here before any change was made ([PREREG-32](PREREG-32.md)).
 | The arithmetic bridge is conditional (`LocalData`, `SameTail`, Weil characters beyond the identity) | Agreed | No claim changed; already stated under "Not claimed" |
 | `idealLabel` not multiplicative on mixed ideals | Confirmed | `idealLabel_mul` proves it on ideals coprime to M; §23 corrected |
 | "Fixes every self-dual vector" overclaims over rings | Confirmed over ℤ/4 | `fixesSelfDual_iff` proves the reading when 2 is a unit; §26 and docstrings corrected |
-| "Recover the GL conjugacy class" overclaims | Confirmed as wording | §25 corrected. A Lean proof needs Jordan normal form and remains open |
+| "Recover the GL conjugacy class" overclaims | Confirmed as wording | §25 corrected. The Lean proof followed in Phase 50 (`nilpotent_classification`) |
 
 [review_control.py](review_control.py) keeps both counterexamples as
 regressions. `not_SO_conjugate` and every earlier theorem are unchanged.
@@ -1098,7 +1098,8 @@ representative with a proved SO-splitting, one glue at a time.
 [uniform_control.py](uniform_control.py) measures the Jordan types,
 including a glued [6,6,2,2]. **Still not proved:** the Jordan type of
 the witnesses, and that every nilpotent of the class is conjugate to
-such a representative. Both need Jordan theory.
+such a representative. The first is proved in §47. The second needs a
+form-preserving conjugation (see §50).
 
 ## 47 · The Jordan types, proved
 
@@ -1113,7 +1114,7 @@ So for every very even partition λ, the glued witness has proved Jordan
 type λ (as a kernel profile), proved L(N) = low, and a proved SO-splitting.
 Each glue step is a separate theorem application. The remaining
 classical gap is that every nilpotent of type λ is O-conjugate to this
-witness, which needs Jordan theory.
+witness, which needs a form-preserving conjugation (see §50).
 
 ## 48 · Jordan bases, the easy direction
 
@@ -1122,7 +1123,7 @@ Jordan normal form, which Mathlib lacks. [Phase48](Phase48.lean) defines
 a Jordan basis: a basis indexed by Σ i, Fin (len i), with N stepping along
 each chain. It proves that operators with Jordan bases of the same shape
 are conjugate (`conj_of_jordan`) and gives the action of powers
-(`pow_jordan`). **Open:** existence of a Jordan basis for every nilpotent
+(`pow_jordan`). **Left to §49 and §50:** existence of a Jordan basis for every nilpotent
 (P78), and that the kernel profile determines the shape (P79).
 
 ## 49 · Every nilpotent has a Jordan basis
@@ -1134,7 +1135,31 @@ basis of chains vᵢ, Nvᵢ, …, N^(ℓᵢ)vᵢ with N^(ℓᵢ+1)vᵢ = 0. The 
 completes with a complement of the chain tails inside W ∩ ker N.
 [jordan_control.py](jordan_control.py) runs the same construction on 60
 random conjugated Jordan matrices over 𝔽₁₃₇ (a construction check, not an
-independent witness). **Open:** that the kernel profile determines the
+independent witness). **Left to §50:** that the kernel profile determines the
 chain lengths (P79), which with §48 gives conjugacy from equal profiles.
+
+## 50 · Kernel profiles classify nilpotents
+
+[Pre-registered](PREREG-50.md). [Phase50](Phase50.lean) proves
+`nilpotent_classification`. For nilpotent N, N′ on a finite-dimensional
+space over any field, N′ = e N e⁻¹ for some e ∈ GL(V) if and only if
+dim ker Nᵐ = dim ker N′ᵐ for every m. This closes Finding 4 of the
+review: a probe that recovers the kernel profile recovers the nilpotent
+GL-conjugacy class. The steps:
+
+* `rank_pow_jordan`: rank Nᵐ = Σᵢ (len i − m), truncated;
+* `shape_unique`: those sums determine the chain lengths up to
+  relabelling;
+* `exists_jordan` (§49) and `conj_of_jordan` (§48) finish.
+
+[orbit_control.py](orbit_control.py) uses neither Jordan bases nor the
+proof. It enumerates all nilpotents for (n, q) = (3, 2), (3, 3), (4, 2)
+and closes them into GL-orbits: 3, 3 and 5 orbits, equal to the profile
+classes.
+
+**What this does not give.** The very even statement concerns O(V), and
+e here need not preserve the form. That every nilpotent of so(V) with
+very even type is O-conjugate to the §46 witness is still open. It needs
+Jordan chains adapted to the bilinear form.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
