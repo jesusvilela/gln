@@ -195,7 +195,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–47, including these two files.
+The combined check.sh now covers phases 01–48, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -367,7 +367,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All forty-seven phases can be checked together with
+degrees at ramified places. All forty-eight phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -444,7 +444,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–47 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–48 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -1114,5 +1114,15 @@ type λ (as a kernel profile), proved L(N) = low, and a proved SO-splitting.
 Each glue step is a separate theorem application. The remaining
 classical gap is that every nilpotent of type λ is O-conjugate to this
 witness, which needs Jordan theory.
+
+## 48 · Jordan bases, the easy direction
+
+[Pre-registered](PREREG-48.md). This is the first cycle toward nilpotent
+Jordan normal form, which Mathlib lacks. [Phase48](Phase48.lean) defines
+a Jordan basis: a basis indexed by Σ i, Fin (len i), with N stepping along
+each chain. It proves that operators with Jordan bases of the same shape
+are conjugate (`conj_of_jordan`) and gives the action of powers
+(`pow_jordan`). **Open:** existence of a Jordan basis for every nilpotent
+(P78), and that the kernel profile determines the shape (P79).
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

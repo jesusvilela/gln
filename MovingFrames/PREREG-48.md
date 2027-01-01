@@ -28,3 +28,10 @@ and 0 otherwise.
 
 Fallback, if P78 stalls across two sessions: record the obstruction and
 keep P76–P77 as the usable interface.
+
+## Outcome (recorded after the run)
+
+* **P76 held:** `conj_of_jordan`. The equivalence b.equiv b′ conjugates N to N′.
+* **P77 held:** `pow_jordan`.
+* Standard axioms only. One failed compile: the deprecated `dif_pos`.
+* P78 and P79 remain open; they are the next cycles.
