@@ -29,7 +29,8 @@ def poisson_interval(lam, lo=0.005, hi=0.995):
         if c >= hi: return a, k
         k += 1; t *= lam / k
 res, lam = {}, 0.0
-for l in (5, 13, 17, 29, 37, 41):
+LS = tuple(int(x) for x in sys.argv[2].split(',')) if len(sys.argv) > 2 else (5, 13, 17, 29, 37, 41)
+for l in LS:
     a = next(x for x in range(1, l) if math.isqrt(l - x*x) ** 2 == l - x*x); g = (a, math.isqrt(l - a*a))
     hits = []
     for p in range(3, N + 1):
@@ -47,6 +48,6 @@ for l in (5, 13, 17, 29, 37, 41):
 tot = sum(len(res[l]) for l in res if l != 5)
 lo, hi = poisson_interval(lam)
 print(f'total for l != 5: {tot}; lambda = {lam:.2f}; 99% Poisson interval [{lo}, {hi}]')
-ok = lo <= tot <= hi and res[5] == [463]
-if N >= 10**7: print('P139 and P140 hold' if ok else 'KILL: a prediction failed')
+ok = lo <= tot <= hi and res.get(5, [463]) == [463]
+if N >= 10**7: print('count inside the 99% interval' + (' and l = 5 gives [463]' if 5 in res else '') if ok else 'KILL: a prediction failed')
 else: print('criterion checked below 3000; counts not judged below N = 1e7')

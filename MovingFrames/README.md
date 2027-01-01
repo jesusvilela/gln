@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–81, including these two files.
+The combined check.sh now covers phases 01–82, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All eighty-one phases can be checked together with
+degrees at ramified places. All eighty-two phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–81 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–82 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -1903,5 +1903,25 @@ Phase 79 supplies B = (p ∓ 1)/4. The proof: a collision at depth j mod p
 lifts to depth p·j mod p² (Phase 71's `lift_step`). Since p ∤ B, the gcd
 closure then gives gcd(B, p·j) = gcd(B, j), and hence j itself. So the
 lists of §80 rest on proved mathematics plus the Python search.
+
+## 82 · Held-out split primes (measured)
+
+[Pre-registered](PREREG-82.md). No Lean. The same search as §80
+(`wss_split.py 10000000 53,61,73,89,97,101`), run on six split primes ℓ
+that had not been looked at:
+
+| ℓ | g | exceptional primes p < 10⁷ |
+|---|---|---|
+| 53 | 2+7i | 3, 157 |
+| 61 | 5+6i | 7, 101089 |
+| 73 | 3+8i | 13, 19, 33119 |
+| 89 | 5+8i | none |
+| 97 | 4+9i | 3, 127, 947, 4049, 18553 |
+| 101 | 1+10i | 3, 89, 1597 |
+
+That is 15 against λ = 15.17 (99% interval [6, 26]). Pooled over the
+eleven ℓ of §80 and §82: 24 against 27.66 (interval [15, 42];
+P(X ≤ 24) = 0.28). The 1/p heuristic survives a held-out test. Most hits
+are small primes, as it predicts, and none lies above 4.3·10⁶.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

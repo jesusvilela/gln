@@ -14,3 +14,10 @@ were not looked at.
 Test: the §81 criterion (proved), with the direct check below 3000.
 Kill: either count outside its interval.
 Code: `wss_split.py N l1,l2,…`, run unchanged except for the list of ℓ.
+
+## Outcome (recorded after the run)
+
+* **P142 held:** 15 against λ = 15.17, interval [6, 26].
+* **P143 held:** pooled 24 against λ = 27.66, interval [15, 42].
+* Deviation: the script gained an ℓ-list argument and a neutral final
+  message; the test itself is unchanged.
