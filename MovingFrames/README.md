@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–66, including these two files.
+The combined check.sh now covers phases 01–67, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All sixty-six phases can be checked together with
+degrees at ramified places. All sixty-seven phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–66 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–67 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -1500,12 +1500,12 @@ through the §64 criterion, for every prime below 20000 other than 2 and 5:
 | primes | claim | result |
 |---|---|---|
 | 1136 with p ≡ 3 mod 4 | r(p) divides (p+1)/4 (proved: r(p) ≤ (p+1)/4) | all |
-| 1124 with p ≡ 1 mod 4 | r(p) divides (p−1)/4 (*measured, not proved*) | all |
+| 1124 with p ≡ 1 mod 4 | r(p) divides (p−1)/4 (measured here; proved in §67) | all |
 
 r(p) equals the bound for 1304 of the 2260 primes. So for primes the depth
 is usually linear in p, far above the logarithmic guarantee. The proof does
-not cover p ≡ 1 mod 4, which would need ℤ[i]/p ≅ F_p × F_p. §66 upgrades
-the inequality to divisibility.
+not cover p ≡ 1 mod 4; §67 does. §66 upgrades the inequality to
+divisibility.
 
 ## 66 · The collision depth is a group order
 
@@ -1525,5 +1525,30 @@ a+b or a−b, and every later collision depth is a multiple of it.
 [order_control.py](order_control.py) confirms, for the 479 moduli up to 600
 prime to 5, that the collision depths up to 3·r(M) are exactly r(M),
 2r(M), 3r(M).
+
+## 67 · The prime upper bound for p ≡ 1 mod 4
+
+[Pre-registered](PREREG-67.md). [Phase67](Phase67.lean) proves the case
+§65 left measured only.
+
+* `prime_collision_one`: for a prime p ≡ 1 mod 4 with p ≠ 5, the labels of
+  (2+i)^m and (2−i)^m mod p agree at m = (p−1)/4.
+* `order_dvd_prime_one`: with §66, r(p) divides (p−1)/4.
+
+So for every prime p other than 2 and 5, r(p) divides (p − χ(p))/4, where
+χ(p) = ±1 according as p ≡ ±1 mod 4.
+
+The proof avoids ℤ[i]/p ≅ F_p × F_p.
+1. Write p = a² + b² (Mathlib) and π = a + bi, which is prime because its
+   norm is (`prime_of_norm_prime`).
+2. In ℤ[i]/π, a domain of characteristic p, Frobenius fixes every element
+   because i^p = i (`frob_fix`). So x^(p−1) = 1 for x ≠ 0.
+3. This makes (2−i)^m ≡ u(2+i)^m mod π for a unit u (`cong_mod_pi`).
+4. Conjugating and using u ū = 1 gives the same congruence mod π̄.
+5. π and π̄ are not associate, because p is neither 2a² nor a square. So
+   p = ππ̄ divides the difference.
+
+§65's control already covers this statement (1124 primes below 20000), so
+no new control was added.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

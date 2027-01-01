@@ -20,3 +20,14 @@ square), so p = π π̄ | D.
 Kill: the proof needs an extra hypothesis beyond p ≡ 1 mod 4, p ≠ 5.
 The data for this were measured in §65 (prime_control.py), so no new
 control is needed; §65's control already covers this claim.
+
+## Outcome (recorded after the run)
+
+* **P114 held:** `prime_collision_one`, `order_dvd_prime_one`, with no
+  hypothesis beyond p ≡ 1 mod 4 and p ≠ 5. Standard axioms only. Kill not
+  triggered.
+* The route was as registered: `prime_of_norm_prime`, `frob_fix`,
+  `cong_mod_pi`, then conjugation and non-associateness of π and π̄.
+* Failed compiles: two. A bound step that needed a cast and no
+  `interval_cases`, together with a Nat arithmetic rewrite; then a
+  malformed final rewrite.
