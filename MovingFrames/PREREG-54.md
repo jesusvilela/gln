@@ -15,3 +15,12 @@ diag(1,−1) become congruent over F₉.
 
 Not claimed: which partitions occur in 𝔰𝔭, or the count over finite fields.
 Kill: an orbit meeting two profile classes, or no congruence over F₉.
+
+## Outcome (recorded after the run)
+
+* **P90 held:** `isometry_of_conj_eps`, `symplectic_classification`.
+  Standard axioms only; no failed compiles.
+* Control `sp4_control.py`, exhaustive over 𝔽₃: orbit sizes [1],
+  [40, 40], [240, 480], [2880, 2880]. No orbit meets two classes, and the
+  [2,2] blocks are congruent over 𝔽₉ but not 𝔽₃. Kill not triggered.
+* Added alongside, outside the registration: `GUIDE.md`, a reading guide.

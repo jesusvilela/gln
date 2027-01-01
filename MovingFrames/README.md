@@ -1,5 +1,8 @@
 # How much history can an endpoint carry?
 
+New here? The [reading guide](GUIDE.md) lists the results and the shortest
+path through the files.
+
 For a nilpotent operator N, follow a vector until its next step is zero.
 Looking only at that final vector, can we recover how far back its chain extends?
 The fork asks precisely this local question inside a much larger arithmetic statement.
@@ -195,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–53, including these two files.
+The combined check.sh now covers phases 01–54, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -367,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All fifty-three phases can be checked together with
+degrees at ramified places. All fifty-four phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -444,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–53 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–54 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -1240,5 +1243,17 @@ for every nontrivial χ.
 itself, SameTail for each twisted series, is still an input that nothing
 here derives. No idele-class character or Hecke L-function result is
 proved.
+
+## 54 · The symplectic case
+
+[Pre-registered](PREREG-54.md). [Phase54](Phase54.lean): the square-root
+argument of §51 uses only Gᵀ = εG with ε² = 1 (`isometry_of_conj_eps`).
+Taking ε = −1 gives `symplectic_classification`: over an algebraically
+closed field with 2 ≠ 0, nilpotents of 𝔰𝔭(G) are Sp-conjugate iff their
+kernel profiles agree.
+
+[sp4_control.py](sp4_control.py) enumerates 𝔰𝔭(4) over 𝔽₃: 6561
+nilpotents in four profile classes, which split into 1, 2, 2 and 2 orbits.
+So closure is needed here too. The two [2,2] classes fuse over 𝔽₉.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
