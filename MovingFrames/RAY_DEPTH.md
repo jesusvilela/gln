@@ -31,11 +31,12 @@ Write (2+i)^j = a_j + b_j·i throughout.
 | r(463) = r(463²) = 116 (kernel computation) | [`exceptional_463`](Phase69.lean) |
 | r(p²) = r(p) iff p² divides 2a, 2b, a+b or a−b at depth (p ∓ 1)/4 | [`exceptional_iff_three`, `exceptional_iff_one`](Phase70.lean) |
 
-Together: r is determined, up to a factor of 1, 2 or 4 for each pair of
-coprime factors, by its values at prime powers. At a prime power p^k,
-r(p^k) = p^(k−1)·r(p), except at primes like 463 where the first step
-does not multiply by p. At a prime p, the depth lies between about log₅ p
-and (p ∓ 1)/4.
+Together: r is determined by its values at prime powers, up to a factor
+of 1, 2 or 4 for each pair of coprime factors. At a prime power, each step
+from p^k to p^(k+1) multiplies r by 1 or by p (proved). In the data the
+factor is p, except at the first step for 463 (measured; checked for
+k = 1 at all primes below 4·10⁹, and for k ≤ 3 only at small primes). At
+a prime p, the depth lies between about log₅ p and (p ∓ 1)/4 (proved).
 
 ## What is measured
 
