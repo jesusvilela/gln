@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–84, including these two files.
+The combined check.sh now covers phases 01–85, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All eighty-four phases can be checked together with
+degrees at ramified places. All eighty-five phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–84 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–85 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -1959,7 +1959,22 @@ not known to be new or known.
 * `lucas_coll`: so p² | U_n gives a collision mod p² at depth n.
 * `lucas_463`: 463² | U₄₆₄(4, 5), by kernel computation.
 
-The converse is not formalised: a collision with a unit other than 1
-gives a Lucas divisibility only at a multiple of the depth.
+The converse, and the full equivalence, are §85.
+
+## 85 · The Lucas–Wieferich equivalence
+
+[Pre-registered](PREREG-85.md). [Phase85](Phase85.lean):
+
+* `coll_four`: a collision at depth n, with any unit, gives
+  K | g^(4n) − ḡ^(4n), because u⁴ = 1.
+* `lucas_wieferich_iff`: take g·ḡ = ℓ prime, p an odd prime other than ℓ
+  with p ∤ b, and p colliding at depth B. Then p² | U_{4B}(2a, ℓ) iff
+  there is a collision mod p² at depth B.
+
+With B = (p ∓ 1)/4 from Phase 79, 4B = p − ε. Combined with §81, this
+proves what §83 only checked numerically: among primes p ∤ 2bℓ, the
+exceptional primes (r_ℓ(p²) = r_ℓ(p)) are exactly the Lucas–Wieferich
+primes of U(2a, ℓ). The proof of (⇒): 4B and p·B are both collision depths
+mod p², and gcd(4B, pB) = B for any odd p. No bound on B is needed.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

@@ -13,3 +13,9 @@ and the full equivalence.
   collision depths mod p², and gcd(4B, pB) = B.
 
 Kill: extra hypotheses needed.
+
+## Outcome (recorded after the run)
+
+* **P146 held, with fewer hypotheses:** the bounds 0 < B < p were
+  unused (gcd(4B, pB) = B for every B when p is odd) and were removed.
+* Failed compiles: one, the unused-variable linter. Standard axioms only.
