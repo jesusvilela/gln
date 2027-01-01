@@ -51,3 +51,30 @@ of 8, build a standard nilpotent N on an orthogonal sum of Jordan blocks.
 * Out of scope: a Lean proof for general n of the Λⁿ₊ separation, half-spin
   representations, rational splitting over non-closed fields, exceptional
   groups, global functoriality.
+
+## Outcome of P30 (recorded after the run, before P31)
+
+* Held: all 10 orthogonal partitions of 8 and all 5 of 6 have a
+  determinant −1 stabilizer element, so their O-orbits are single
+  SO-orbits. The very even ones are exactly [4,4] and [2,2,2,2]. S² = 1,
+  and C(X) S = det X · S C(X) held for 200 random orthogonal X at 2n = 8
+  and 100 at 2n = 4. The count p(k) held for k ≤ 6.
+* **Failed:** the pre-registered test "C(1+N) fixes every vector of Λ⁴₊"
+  is false for both N and P N P, for [4,4] and for [2,2,2,2]. It does not
+  separate at 2n = 8. At 2n = 4 it reproduces Phase 26.
+* Observed, not predicted: the rank of (C(1+N) − 1)(1 + S) differs,
+  25 against 29 for [4,4] and 14 against 20 for [2,2,2,2]. It was found
+  after the fact, so it is not evidence yet. It is tested below as P31.
+
+## Amendment · P31, written before its run
+
+Rank is preserved by conjugation with an invertible matrix commuting with
+S. So if C(X) S = S C(X) for X in SO, the rank r₊(N) of
+(C(1+N) − 1)(1 + S) is an SO-invariant. Prediction, over 𝔽₁₀₉, fresh seed,
+2n = 8:
+* for each very even λ and 100 random X in SO(B), r₊(X N X⁻¹) = r₊(N);
+* for 100 random X in O(B) with det X = −1, r₊(X N X⁻¹) = r₊(P N P);
+* the two values differ, reproducing 25/29 and 14/20;
+* as a control, for every non-very-even λ, r₊ takes one value on both
+  components.
+A single mismatch kills P31.
