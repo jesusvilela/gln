@@ -1,6 +1,6 @@
 # The collision depth of Gaussian ray labels
 
-A standalone summary of phases 21–24 and 63–83. Every statement marked
+A standalone summary of phases 21–24 and 63–84. Every statement marked
 **proved** is a Lean theorem checked with only the standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`). Statements marked
 **measured** are computations, not proofs, and **conjectural** marks a
@@ -91,7 +91,8 @@ about log₅ p and B, and the square law says exactly when r(p) | B/2.
 
 * 463² divides U₄₆₄ for U(4, 5): 463 is a **Lucas–Wieferich prime** for
   (4, 5). For other ℓ the §80/§82 lists agree with the Lucas–Wieferich
-  primes of U(2a, ℓ), except where p | b (§83). 463 is not
+  primes of U(2a, ℓ), except where p | b (§83). One direction is
+  proved: p² | U_n gives a collision mod p² ([`lucas_coll`](Phase84.lean)). 463 is not
   a Wieferich prime to base 5 or to base 2+i.
 * **Heuristic count.** Each prime is exceptional with probability about
   1/p, since r(p²) = r(p) is one condition mod p², given that it holds
@@ -116,4 +117,4 @@ about log₅ p and B, and the square law says exactly when r(p) | B/2.
   * whether there are infinitely many primes like 463.
 
 Pre-registrations with outcomes and failed attempts:
-[PREREG-63](PREREG-63.md) … [PREREG-82](PREREG-82.md).
+[PREREG-63](PREREG-63.md) … [PREREG-84](PREREG-84.md).

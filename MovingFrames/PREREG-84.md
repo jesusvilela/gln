@@ -12,3 +12,12 @@ exceptional primes to Lucas–Wieferich primes by an unformalised argument.
 Scope: the converse (a collision with a unit u ≠ 1 implies a
 Lucas condition at some multiple of n) is not attempted.
 Kill: P144 needs more than p ∤ 2b.
+
+## Outcome (recorded after the run)
+
+* **P144 held** with p odd and p ∤ b, as stated.
+* **P145 held:** `lucas_coll`, plus the check `lucas_463`.
+* Failed compiles: two. The norm identity needed `sq`, the recursion
+  step needed an explicit `show` before rewriting, and an over-built
+  coprimality term was replaced by `Irreducible.coprime_iff_not_dvd`.
+  Then one linter complaint about `<;>`.
