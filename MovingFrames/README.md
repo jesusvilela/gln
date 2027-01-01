@@ -195,7 +195,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–24, including these two files.
+The combined check.sh now covers phases 01–27, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -367,7 +367,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All twenty-four phases can be checked together with
+degrees at ramified places. All twenty-seven phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -444,7 +444,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–24 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–27 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -690,5 +690,71 @@ is exact there.
 result derives them from the untwisted comparison. Continuity of the
 corresponding idele-class characters is not formalized. Nothing here
 treats fields with infinitely many units.
+
+## 25 · Beyond GLₙ: two histories that agree
+
+For GLₙ, Phases 07–08 recover the conjugacy class of N from its kernel
+profile. For another reductive dual group, probes through its standard
+representation see N only up to GL-conjugacy. Where does this first lose
+information? The cycle was [pre-registered](PREREG-25-27.md).
+
+[Phase25](Phase25.lean) uses R⁴ with the split form G pairing e₁ with e₃
+and e₂ with e₄. Two elements N₁, N₂ of so(G) have square zero and rank 2,
+so Jordan type [2,2]. The image of N₁ is span(e₁, e₂), the image of
+N₂ is span(e₁, e₄). The swap P of e₂ and e₄ preserves G, has
+determinant −1 and satisfies P N₁ = N₂ P. By Phase 02 it carries every
+layer of N₁ onto the corresponding layer of N₂. At every depth the
+standard representation sees the same history.
+
+## 26 · The second question separates them
+
+[Phase26](Phase26.lean) lets X act on Λ²R⁴ through its 2×2 minors C(X).
+Lean proves the Cauchy–Binet law C(AB) = C(A)C(B) and the Laplace identity
+C(X)ᵀ H C(X) = det X · H for the wedge pairing H. The Hodge star of G is
+S = C(G)H, and S² = 1. For **every** X with XᵀGX = G,
+
+$$C(X)\,S=\det X\cdot S\,C(X).$$
+
+Orthogonal maps of determinant 1 preserve the self-dual half Λ²₊.
+Reflections exchange the two halves. The test is whether C(1+N) fixes
+every vector of Λ²₊. It is invariant under conjugation by SO(G).
+It holds for N₂ and fails for N₁. Hence:
+
+> `not_SO_conjugate`: no X with XᵀGX = G and det X = 1 satisfies
+> X N₁ = N₂ X, over any commutative ring in which 2 ≠ 0.
+
+The hypothesis on 2 is needed. The entries that detect the failure for N₁
+are ±2, so over a ring with 2 = 0 this test is blind. The identity for S
+is proved for all orthogonal X, not only for generators. No fallback was
+used.
+
+This is the Phase 18 pattern at the level of groups. One family of probes,
+here the standard representation, merges two classes. A frame change
+fixing every invariant that family can see, here the reflection P, is
+responsible. A finer probe, the action on Λ²₊, separates them.
+
+## 27 · The census over finite fields
+
+[so4_census.py](so4_census.py) generates O(G) over 𝔽₃ and 𝔽₅ from all
+reflections. Its orders 1,152 and 28,800 agree with 2q²(q²−1)². It then
+enumerates all of so(G) and all square-zero elements of rank 2.
+
+| q | |SO(G)| | rank-2 square-zero nilpotents | SO-orbits | O-orbits |
+|---:|---:|---:|---:|---:|
+| 3 | 576 | 16 | 2 of size 8 | 1 |
+| 5 | 14,400 | 48 | 2 of size 24 | 1 |
+
+The Phase 26 test is constant on each SO-orbit and takes both values,
+while each O-orbit contains both. This is exactly the pre-registered
+prediction. Not pre-registered: no square-zero element of rank 1 exists,
+matching the rule that even parts of an orthogonal partition have even
+multiplicity.
+
+**Boundary.** This is the first very even case, SO(4) and partition
+[2,2]. The general statements are classical. Very even partitions of 2n
+split into two SO(2n)-orbits, the standard profile cannot separate them,
+and half-spin representations can. They are not formalized here. Nor are
+exceptional groups, Bala–Carter theory, or any transfer of a global
+parameter.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

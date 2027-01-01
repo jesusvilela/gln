@@ -47,3 +47,18 @@ is proved over ℚ.
 * If S² ≠ 1 with this normalization, S is rescaled and the change recorded.
 * Out of scope: the general very even classification, exceptional groups,
   Bala–Carter theory, global functoriality.
+
+## Outcome (recorded after the runs)
+
+* P25 held. `lie₁`, `lie₂`, `sq₁`, `sq₂`, `orth_P`, `det_P`, `swap` and
+  `same_layers` in Phase25.lean.
+* P26 held for all X in O(G), without the generator fallback.
+  `star_commute`, `S_sq`, `fixes_transport` and `not_SO_conjugate` in
+  Phase26.lean. **Amendment:** the setting was ℚ; the proofs run over any
+  commutative ring, and the final step needs 2 ≠ 0, since the separating
+  entries are ±2. Over a ring with 2 = 0 the claim is not made.
+* P27 held. Over 𝔽₃ and 𝔽₅: 2 SO-orbits each, test constant on each and
+  taking both values, 1 O-orbit. The count 2 was predicted and observed.
+* A first run of the census hung. A leftover loop over all 4×4 matrices
+  did nothing. It was removed and the run repeated. No result was changed.
+* Exploratory, not predicted: no square-zero element of rank 1 exists.
