@@ -25,3 +25,18 @@ Scope and novelty: this is a rank-of-apparition statement of classical
 Lucas-sequence type; I expect it is known and claim no novelty. It gives
 a lower bound ~ log₅ p and an upper bound (p+1)/4, and the data show the
 truth is usually near the upper end.
+
+## Outcome (recorded after the run)
+
+* **P110 held:** `prime_collision`, with `prime_divides` as the §64 form.
+  Standard axioms only.
+* **P111 measured only:** r(p) | (p−1)/4 for all 1124 primes p ≡ 1 mod 4
+  below 20000, p ≠ 5. Control `prime_control.py` also confirms
+  r(p) | (p+1)/4 for all 1136 primes p ≡ 3 mod 4 there. Kill not
+  triggered.
+* Deviation: the proof gives r(p) ≤ (p+1)/4, not divisibility. The two
+  are equivalent once collision depths are shown to be the multiples of
+  r(p), which was not formalized.
+* Failed compiles: two. First an unimported Mathlib file and a cast;
+  then `simp` making no progress on numerals, a `simpa` that reduced the
+  Fermat fact to True, and a wrong cancellation lemma.

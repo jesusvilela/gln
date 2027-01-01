@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–64, including these two files.
+The combined check.sh now covers phases 01–65, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All sixty-four phases can be checked together with
+degrees at ramified places. All sixty-five phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–64 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–65 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -1475,5 +1475,36 @@ compares labels of every ideal of norm 5^(B+1) by brute force for all 3998
 moduli from 3 to 5000 prime to 5, and matches the criterion on every one.
 It finds 29 tight moduli. The criterion had been checked informally before
 pre-registration, which the pre-registration records.
+
+## 65 · An upper bound on the ray depth at primes
+
+[Pre-registered](PREREG-65.md). Phases 21–64 bound the collision depth
+r(M) from below by about log₅ M. [Phase65](Phase65.lean) bounds it from
+above at primes p ≡ 3 mod 4.
+
+* `prime_collision`: the ray labels of (2+i)^m and (2−i)^m mod p agree at
+  m = (p+1)/4. So r(p) ≤ (p+1)/4.
+* `prime_divides`: equivalently, by §64, p divides 2a, 2b, a+b or a−b,
+  where (2+i)^((p+1)/4) = a + bi.
+
+The proof uses only Frobenius. ℤ[i]/p is a domain of characteristic p
+(Mathlib: p stays prime in ℤ[i]), and there (2+i)^p = 2−i. So
+t = (2+i)^((p−1)(p+1)/4) has t⁴ = (2+i)^(p²−1) = 1, and in a domain
+containing i the only fourth roots of 1 are ±1, ±i. This is a
+rank-of-apparition statement of classical Lucas-sequence type; I expect it
+is known and claim no novelty.
+
+[prime_control.py](prime_control.py) computes r(p) by direct iteration, not
+through the §64 criterion, for every prime below 20000 other than 2 and 5:
+
+| primes | claim | result |
+|---|---|---|
+| 1136 with p ≡ 3 mod 4 | r(p) divides (p+1)/4 (proved: r(p) ≤ (p+1)/4) | all |
+| 1124 with p ≡ 1 mod 4 | r(p) divides (p−1)/4 (*measured, not proved*) | all |
+
+r(p) equals the bound for 1304 of the 2260 primes. So for primes the depth
+is usually linear in p, far above the logarithmic guarantee. The proof does
+not cover p ≡ 1 mod 4, which would need ℤ[i]/p ≅ F_p × F_p, nor does it
+prove divisibility rather than the inequality.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
