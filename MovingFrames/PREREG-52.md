@@ -22,3 +22,19 @@ an element of determinant −1. Predicted: it has none exactly for [2,2].
 Not claimed: that even parts have even multiplicity in so(V). P86 does not
 need it, but the phrase "very even" presupposes it.
 Kill: any orbit where the centralizer test disagrees with parity.
+
+## Outcome (recorded after the run)
+
+* **P83 held:** `det_of_lagrangian`. **P84 held:** `canon_large`,
+  `canon_stable`, `det_of_even`. **P85 held:** `exists_anisotropic`,
+  `exists_det_neg`. **P86 held:** `splits_iff`. Standard axioms only.
+* P85's route to x: if B(x, Nᵈ⁻¹x) vanished on ker Nᵈ, polarization would
+  put the end of the odd chain in (ker Nᵈ)^⊥ = im Nᵈ, which its
+  coordinates rule out.
+* Control `centralizer_control.py`, exhaustive over 𝔽₅: |O| = 28800 and
+  625 nilpotents. Centralizers have an element of determinant −1 for
+  [3,1] (two O-orbits of 288) and [1,1,1,1], and none for [2,2] (48).
+  Kill not triggered.
+* Failed compiles: set-coercion mismatches in kernel membership, a
+  deprecated `isOrtho_def`, a missing decidability instance, and a
+  timeout removed by stating `isometry_mul` separately.

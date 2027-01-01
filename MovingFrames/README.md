@@ -195,7 +195,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–51, including these two files.
+The combined check.sh now covers phases 01–52, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -367,7 +367,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All fifty-one phases can be checked together with
+degrees at ramified places. All fifty-two phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -444,7 +444,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–51 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–52 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -1184,8 +1184,34 @@ left by §46–50, over an algebraically closed field with 2 ≠ 0:
 [2,2] is one O-orbit and two SO-orbits. Type [3,1] is one GL-class but two
 O-orbits, so `isometry_of_conj` does fail without algebraic closure.
 
-**Not proved here:** the converse, that types which are not very even do
-not split; and the very even splitting over general fields, where it is
-expected but this argument does not apply.
+**Left to §52:** the converse, that types which are not very even do not
+split, and the splitting over general fields.
+
+## 52 · A nilpotent splits iff all its parts are even
+
+[Pre-registered](PREREG-52.md). [Phase52](Phase52.lean) proves
+`splits_iff`. Over any field with 2 ≠ 0, let N ∈ 𝔰𝔬(2n) have a Jordan
+basis with chain lengths len (every nilpotent has one, §49). Then N is not
+SO-conjugate to its reflection PNP if and only if every len i is even.
+This contains §35, §36, §44–46 and `very_even_splits` of §51 as cases, and
+needs no algebraic closure. The two directions:
+
+* **All parts even.** L(N) = Σᵢ(im Nⁱ ∩ ker Nⁱ) has dimension n
+  (`canon_large`, with §40), and anything commuting with N preserves it.
+  An isometry preserving a Lagrangian has determinant 1
+  (`det_of_lagrangian`), so no isometry of determinant −1 commutes with N.
+* **An odd part d.** Some x has Nᵈx = 0 and B(x, Nᵈ⁻¹x) ≠ 0
+  (`exists_anisotropic`). With X = (x, Nx, …, Nᵈ⁻¹x) and g = XᵀGX, the
+  matrix Y = 1 − 2Xg⁻¹XᵀG is an isometry commuting with N, and
+  det Y = (−1)ᵈ = −1 (`exists_det_neg`).
+
+[centralizer_control.py](centralizer_control.py) enumerates 𝔰𝔬(4) and O(4)
+over 𝔽₅ and searches each centralizer directly. Determinant −1 is missing
+exactly for [2,2].
+
+**Scope.** The form is the split one, and the statement is about N and its
+reflection. The classical fact that even parts occur with even
+multiplicity in 𝔰𝔬(V), which is why such types are called very even, is
+neither used nor proved.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
