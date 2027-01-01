@@ -40,3 +40,17 @@ per norm and pairwise distinct q_11 labels against the target.
   reported, not hidden.
 * Out of scope: deriving any twisted comparison, continuity of idele-class
   characters, and fields with infinite unit groups.
+
+## Outcome (recorded after the runs)
+
+* P22 held. `fibre`, `norm_place` and `split` in Phase22.lean.
+* P23 held. `idealLabel_span` and `idealLabel_mono` in Phase23.lean.
+* P24 held. `ray_sep`, `ray_factor` and `ray_count` in Phase24.lean.
+  `eleven` checks the admissibility of M = 11 for B = 2.
+* Control: k+1 ideals of norm 5ᵏ for k ≤ 6, no collisions up to the
+  proved depth at M = 11, 13, 26 and 101. At M = 11 the first collision
+  is at depth 3, so the bound is attained there.
+* A first run of the control failed. The script reduced a generator
+  modulo 10⁹ before computing labels, a bug in the control and not in
+  the proof. The fixed script multiplies exactly. Both runs are recorded.
+* No fallback was used.

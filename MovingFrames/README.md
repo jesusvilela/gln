@@ -195,7 +195,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–21, including these two files.
+The combined check.sh now covers phases 01–24, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -367,7 +367,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All twenty-one phases can be checked together with
+degrees at ramified places. All twenty-four phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -444,7 +444,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–21 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–24 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -632,5 +632,63 @@ instance for ℤ[i], so the wiring into `finite_factor` is not formalized.
 The argument uses the finiteness of the units of ℤ[i]. In a field with
 infinitely many units, the statement that each fixed pair of places is
 separated by some modulus needs a different argument. It is not claimed.
+
+## 22 · The Gaussian fibre, as Phase 11 requires it
+
+This cycle was [pre-registered](PREREG-22-24.md). Phase 21 labelled
+generators. [Phase22](Phase22.lean) builds the structure the earlier
+phases actually consume. The coordinates (re, im) give a ℤ-linear
+equivalence with ℤ², so ℤ[i] is free and finite of rank 2 over ℤ.
+
+The ideals (2+i) and (2−i) are maximal because their generators have
+prime norm 5. They are distinct, since reduction modulo 2−i kills one
+generator and not the other. Every maximal ideal containing 5 contains
+one of the two factors of 5, so the list is complete. This gives a term
+`fibre : Fibre GaussianInt (Fin 2) 5`.
+
+Both places have absolute norm 5. The product of the two norms is the
+norm of (5), which is 5² because ℤ[i] has rank 2. Neither factor is 1.
+
+## 23 · A label for every ideal
+
+[Phase23](Phase23.lean) defines the ray label of an ideal as the label of
+its chosen generator, when that generator is invertible modulo M. Any
+other generator differs by a unit, and the ray group is taken modulo
+the units. Lean proves that the label of span{x} is the label of x,
+whichever generator was chosen. On the monomials of the fibre it is the
+monomial in the two place labels.
+
+**Convention.** Ideals not prime to M receive the label 1. The twisted
+series below therefore differ from genuine Hecke L-series at the Euler
+factors of the primes dividing M. This is the price of a total function,
+as with the zero ideal in Phase 16.
+
+## 24 · Recovery at 2+i
+
+[Phase24](Phase24.lean) proves that these labels satisfy the separation
+premise of Phase 18's `finite_factor` at every exponent k ≤ B, when M is
+prime to 5 and 4·5ᴮ < M². The proof goes through Phase 20's monomials
+and Phase 21's depth bound. Two consequences follow.
+
+* **ray_factor.** Equal ray-twisted tails at one depth identify the local
+  inverse polynomial at 2+i, if its degree is at most B.
+* **ray_count.** Equal ray-twisted tails at depths m, m+1 and m+2 give
+  the number of chains of length m+1, with profiles bounded by B.
+
+The label group is the same finite group at every exponent. For B = 2
+the smallest admissible modulus prime to 5 is 11.
+
+[fibre_control.py](fibre_control.py) lists the ideals of norm 5ᵏ directly
+from a²+b² = 5ᵏ, without Phase 20's monomial description. It finds k+1
+ideals for each k ≤ 6. For M = 11, 13, 26 and 101 it confirms that the
+label does not depend on the generator and that every competitor up to
+the proved depth has a different label. At M = 11 the first actual
+collision occurs at depth 3, just past the guaranteed 2. So the bound
+is exact there.
+
+**Boundary.** The ray-twisted SameTail hypotheses remain inputs. No
+result derives them from the untwisted comparison. Continuity of the
+corresponding idele-class characters is not formalized. Nothing here
+treats fields with infinitely many units.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
