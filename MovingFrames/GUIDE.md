@@ -1,6 +1,6 @@
 # Reading guide
 
-Fifty-six short cycles are hard to review in order. This page says what
+Fifty-seven short cycles are hard to review in order. This page says what
 the programme proves, which files carry it, and where to be sceptical.
 The [README](README.md) is the full chronological record.
 
@@ -16,6 +16,7 @@ and Quot.sound.
 | Nilpotents up to O(G), Sp(G) | the same criterion, for K algebraically closed with 2 ≠ 0 | [`isometry_classification`](Phase51.lean), [`symplectic_classification`](Phase54.lean) |
 | Splitting under SO(2n) | for the split form and 2 ≠ 0, N is not SO-conjugate to its reflection iff all its Jordan chains have even length | [`splits_iff`](Phase52.lean) |
 | The same, for any form | for G symmetric and invertible and 2 ≠ 0, every isometry commuting with N has determinant 1 iff N has no odd Jordan block, written as an identity of kernel dimensions | [`centralizer_det_one_iff`](Phase55.lean) |
+| Block multiplicities | for 2 ≠ 0, a nilpotent has an even number of Jordan blocks of each even size (G symmetric) or of each odd size (G alternating) | [`orthogonal_multiplicity`, `symplectic_multiplicity`](Phase57.lean) |
 | Star operator | C_n(X) S = det X · S C_n(X) for isometries X of a form G with G² = 1, over any commutative ring | [`star_commute`](Phase33.lean) |
 | Recovery at 2+i | *if* the twisted tails agree for every ray character mod M, for local data of bounded degree, the chain counts at 2+i agree | [`rayChar_count`](Phase53.lean) |
 
@@ -30,7 +31,8 @@ global Langlands for GLₙ, and it does not touch `Challenge.lean`.
 
 * **Linear algebra:** 48, 49, 50 (Jordan bases, then classification), then
   51 (`isometry_of_conj`), 52 (`splits_iff`) and 55, which restates 52 for
-  every form. Phase 54 is a variant of 51.
+  every form. Phase 54 is a variant of 51. Phase 57 gives the parity of
+  block multiplicities.
 * **Lagrangian L(N), used by 52:** 39 and 40.
 * **Arithmetic:** 18 to 24, then 53, which replaces the label convention
   of 23. These build on the recovery machinery of 07 to 17.

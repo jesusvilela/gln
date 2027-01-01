@@ -19,3 +19,12 @@ form, so(5) and sp(4). Predicted types: so(3) {[3],[1³]}; so(5)
 
 Not claimed: that every allowed partition occurs (the converse).
 Kill: a forbidden type.
+
+## Outcome (recorded after the run)
+
+* **P95 held:** `even_rank_of_skew`. **P96 held:** `even_rank_pow`,
+  `orthogonal_multiplicity`, `symplectic_multiplicity`. Standard axioms
+  only.
+* Control `types_control.py`, exhaustive over 𝔽₃: 9, 81, 81, 6561 and 6561
+  nilpotents, with exactly the predicted types. Kill not triggered.
+* Failed compile: one redundant rewrite.
