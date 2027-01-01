@@ -195,7 +195,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–37, including these two files.
+The combined check.sh now covers phases 01–39, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -367,7 +367,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All thirty-seven phases can be checked together with
+degrees at ramified places. All thirty-nine phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -444,7 +444,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–37 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–39 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -987,5 +987,19 @@ This is the classical splitting of very even classes, measured for this
 programme's construction. **Not proved in Lean:** the Lagrangian property
 needs Jordan chains, and the parity criterion for the two families is also
 missing from Mathlib.
+
+## 39 · The formal half of the canonical Lagrangian
+
+[Pre-registered](PREREG-39.md). [Phase39](Phase39.lean) proves two of the
+three ingredients of §38 over any commutative ring, with no Jordan chains:
+
+* `canon_conj`: L(e N e⁻¹) = e(L(N)) for every linear equivalence e, so
+  an orthogonal X conjugating N to N′ carries L(N) onto L(N′);
+* `canon_isotropic`: if B(Nx, y) = −B(x, Ny), then L(N) is isotropic for
+  B. For u ∈ im Nⁱ ∩ ker Nⁱ and w ∈ im Nʲ ∩ ker Nʲ, move the larger power
+  across.
+
+Still measured: dim L(N) = n for very even N, which makes L(N)
+Lagrangian, and the intersection-parity criterion for the two families.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
