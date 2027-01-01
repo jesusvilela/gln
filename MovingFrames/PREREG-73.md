@@ -24,3 +24,19 @@ q | B that there is no collision at depth B/q. It is independent of
 prime_control.py (which scans divisors). Its results agree with that
 script below 20000 (checked in the script).
 No Lean this phase.
+
+## Outcome (recorded after the run)
+
+* **P126: passed narrowly.** The total gap is +1.93%, under the 2% line.
+* **P127: failed for p ≡ 1 mod 4 (+2.15%)**, passed for p ≡ 3 mod 4
+  (+1.70%). The kill condition was triggered.
+* All gaps are positive and persist at larger ranges (+1.74% over 348,511
+  primes below 5·10⁶, about 12 s.d.), so the random model is wrong. The
+  pre-registered passes were luck of the threshold.
+* **Exploratory, after the run:** the per-prime q marginals and pairwise
+  correlations isolated the pair (2, 5), at 42 s.d. The mod-40 table then
+  showed the square law: when 2 | B, r(p) | B/2 exactly when p ≡ ±1 mod 5.
+  It holds without exception below 5·10⁶, and the corrected model fits
+  (|z| ≤ 0.7). None of this was pre-registered. The square law has an
+  informal proof (README §73) but no Lean proof; that is a candidate
+  next phase.

@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–72, including these two files.
+The combined check.sh now covers phases 01–73, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All seventy-two phases can be checked together with
+degrees at ramified places. All seventy-three phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–72 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–73 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -1668,5 +1668,39 @@ p ≡ 1 mod 4. Two lemmas replace it.
 Before the proof, an exploratory exact run (exact given §71) checked the
 9590 odd primes ≤ 10⁵ other than 5, up to p⁵. Its only factor-1 step was
 463 → 463².
+
+## 73 · How often the bound is attained: a square law (measured)
+
+[Pre-registered](PREREG-73.md). No Lean; [bound_density.py](bound_density.py).
+
+Modulo p, r(p) is the order of z = label(2+i)/label(2−i) in a cyclic group
+of order B = (p ∓ 1)/4. The naive guess treats z as random, so the
+expected number of primes with r(p) = B is Σ φ(B)/B.
+
+* **The naive model undercounts.** The pre-registered range, primes below
+  2·10⁵, gives +1.93% overall, +1.70% for p ≡ 3 mod 4, and +2.15% for
+  p ≡ 1 mod 4. The last is past the 2% kill line. Up to 5·10⁶ the gap
+  stays at +1.74%, about 12 standard deviations.
+* **The cause is a square law** (*measured*, exploratory). When 2 | B,
+  r(p) | B/2 exactly when p ≡ ±1 mod 5. It holds for all 174,166 such
+  primes below 5·10⁶. So whether z is a square is fixed by a congruence;
+  that is the only deviation found. Each prime q taken alone, and each
+  pair of small primes other than (2, 5), matches the random model.
+* **Corrected model.** Let the square law decide q = 2 and treat every
+  other q as random. The gap is then +0.07%, −0.11% and −0.05% at
+  2·10⁵, 2·10⁶ and 5·10⁶ (|z| ≤ 0.7).
+
+Why, informally (*derived*, not formalized). Since 5 = (2+i)(2−i),
+z = (2+i)²/5, so √z = (2+i)/√5 lies in ℚ(i, √5). Take p ≡ 3 mod 4 and
+j = B/2, so 8j = p + 1. Frobenius gives 2−i ≡ (2+i)^p. A collision at
+depth j then says that (2+i)^((p²−1)/8) is a unit ±1 or ±i. That holds
+iff 2+i is a square in F_{p²}. Since the norm map is onto F_p^×, it holds
+iff 5 = N(2+i) is a square mod p, i.e. p ≡ ±1 mod 5. For p ≡ 1 mod 4 the
+same argument works modulo a prime π above p.
+
+This is the same kind of correction as Hooley's for Artin's conjecture,
+when the base is related to a quadratic field inside a cyclotomic field.
+It is probably classical for Lucas sequences. I did not search the
+literature, and no novelty is claimed.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

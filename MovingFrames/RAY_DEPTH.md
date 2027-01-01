@@ -1,6 +1,6 @@
 # The collision depth of Gaussian ray labels
 
-A standalone summary of phases 21–24 and 63–72. Every statement marked
+A standalone summary of phases 21–24 and 63–73. Every statement marked
 **proved** is a Lean theorem checked with only the standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`). Statements marked
 **measured** are computations, not proofs.
@@ -48,6 +48,11 @@ a prime p, the depth lies between about log₅ p and (p ∓ 1)/4 (proved).
 * The prime upper bound is usually attained: r(p) = (p ∓ 1)/4 for 1304 of
   the 2260 primes below 20000 other than 2 and 5
   ([prime_control.py](prime_control.py)).
+* A square law: when 2 | (p ∓ 1)/4, r(p) divides (p ∓ 1)/8 exactly when
+  p ≡ ±1 mod 5 (all 174,166 such primes below 5·10⁶; informal proof in
+  README §73). With it, the count of primes attaining the bound matches a
+  random-element model to within 0.1%; without it the model is 1.7% low
+  ([bound_density.py](bound_density.py)).
 * Across coprime moduli all three factors occur: r(MN)/lcm is 1, 2 or 4
   for 1819, 876 and 966 of the 3661 pairs with MN < 3000
   ([lcm_control.py](lcm_control.py)).
@@ -72,4 +77,4 @@ a prime p, the depth lies between about log₅ p and (p ∓ 1)/4 (proved).
   upper bound, or whether there are infinitely many primes like 463.
 
 Pre-registrations with outcomes and failed attempts:
-[PREREG-63](PREREG-63.md) … [PREREG-72](PREREG-72.md).
+[PREREG-63](PREREG-63.md) … [PREREG-73](PREREG-73.md).
