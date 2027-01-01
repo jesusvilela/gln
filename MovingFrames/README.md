@@ -1772,4 +1772,15 @@ machinery: the square law is the q = 2 Kummer entanglement, since
 √z ∈ ℚ(ζ₂₀). They are recorded as likely known in principle and not
 located, with no novelty claimed.
 
+A later partial reading of Cera Da Conceição
+([HTML v3](https://arxiv.org/html/2604.20014v3); about 40% read verbatim,
+the rest summarised) found the general mechanism as its Lemma 4. For a
+norm-1 element γ = u + v√Δ_K, γ is a square in K(ζ_n) iff Δ₁ | n or
+Δ₂ | n, where K₁ = ℚ(√c), K₂ = ℚ(√(c/Δ_K)) and c = (u−1)/2. Here, with
+z = (3 + 4i)/5, c = −1/5, so the two fields are ℚ(√−5) and ℚ(√5).
+Their conductors 20 and 5 divide the relevant n exactly when p's class
+mod 40 makes z a square. That is the square law, as a special case of a
+known lemma. That paper's densities are for d | rank. The part that was
+read says nothing about maximal rank or a constant like (29/19)·A.
+
 Run `lake env bash MovingFrames/check.sh` from the repository root.
