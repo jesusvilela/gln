@@ -1808,7 +1808,7 @@ to 5, and finds the formula exact. The factors come out
 Replace 5 by any prime ℓ ≡ 1 mod 4 with ℓ = a² + b², and 2+i by
 g = a + bi. The §74 argument used only gḡ = 5 and Frobenius, so it
 predicts the following (*measured* for ℓ = 5, 13, 17, 29 and 37; the
-square law at p ≡ 7 mod 8 is proved for every ℓ in §78):
+square law is proved for every ℓ in §78):
 
 * **Square law:** if 2 | B, then r_ℓ(p) | B/2 iff (ℓ/p) = 1. It held
   with no exceptions at about 39,000 primes below 10⁶ for each ℓ.
@@ -1833,7 +1833,14 @@ remains.
 
 The proof is §74's with 2+i → g. Frobenius on a general element uses
 Fermat for its two integer coordinates. Cancellation of nonzero elements
-replaces the unit lemmas specific to 5. The p ≡ 1 mod 8 case for general
-ℓ (P137) is deferred: it needs Phase 74's `lift_pi` redone for general g.
+replaces the unit lemmas specific to 5.
+
+* `gen_square_law_one`: the same for p ≡ 1 mod 8 at j = (p−1)/8. It is
+  proved modulo a prime π above p. `lift_pi_gen` is Phase 74's lifting
+  step for any D with D = −u·D̄, and `conj_rel` supplies that relation
+  for D = g^j·u − ḡ^j.
+
+So the square law holds for every split prime ℓ in both residue classes
+where 2 | B.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

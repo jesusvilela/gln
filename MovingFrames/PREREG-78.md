@@ -23,3 +23,10 @@ Kill: P136 needs hypotheses beyond those listed.
 * **P137 deferred:** not attempted. It needs Phase 74's `lift_pi`
   (specific to 2 ± i) redone for general g. A non-result, as
   pre-registered.
+
+## Amendment (after the commit that recorded P137 as deferred)
+
+* **P137 held after all:** `gen_square_law_one`, via `lift_pi_gen` and
+  `conj_rel`. It compiled on the first attempt, standard axioms only.
+  It was attempted in the next cycle, after the deferral had been
+  committed (3e9b5d998).

@@ -33,7 +33,7 @@ Write (2+i)^j = a_j + b_j·i throughout.
 | **Exact steps.** For odd p ≠ 5, if r(p²) = p·r(p) then r(p^(k+1)) = p^k·r(p) for all k | [`all_steps`](Phase72.lean) |
 | r(463^(k+2)) = 463^k·116 for all k | [`depth_463`](Phase72.lean) |
 | **Square law.** If 8 divides p ∓ 1, then r(p) divides (p ∓ 1)/8 iff p ≡ ±1 mod 5 | [`square_law_seven`, `square_law_one`](Phase74.lean) |
-| Square law for every split ℓ (g ḡ = ℓ, p ≡ 7 mod 8) | [`gen_square_law_seven`](Phase78.lean) |
+| Square law for every split ℓ (g ḡ = ℓ, 8 ∣ p ∓ 1) | [`gen_square_law_seven`, `gen_square_law_one`](Phase78.lean) |
 | r(463) = r(463²) = 116 (kernel computation) | [`exceptional_463`](Phase69.lean) |
 | r(p²) = r(p) iff p² divides 2a, 2b, a+b or a−b at depth (p ∓ 1)/4 | [`exceptional_iff_three`, `exceptional_iff_one`](Phase70.lean) |
 
