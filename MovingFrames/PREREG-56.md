@@ -22,3 +22,14 @@ character mod 11 separates the sums at some k ≤ 2.
 Scope: these weights are built by hand, not from automorphic data. P93
 shows consistency, not that interesting instances exist.
 Kill: an untwisted disagreement.
+
+## Outcome (recorded after the run)
+
+* **P93 held:** `hypotheses_satisfiable`. **P94 held:**
+  `untwisted_insufficient`. Standard axioms only.
+* Control `swap_control.py`, seed 565656: untwisted sums agree for all 200
+  pairs, depths 0 to 4, k ≤ 6. All 170 cases with different profiles of
+  size at most 2 are separated by a character mod 11 at some k ≤ 2. The
+  size restriction was added when writing the script, before its first
+  run; it is the range where k ≤ 2 suffices. Kill not triggered.
+* Failed compile: one wrong lemma name.

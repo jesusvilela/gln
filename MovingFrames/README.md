@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–55, including these two files.
+The combined check.sh now covers phases 01–56, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All fifty-five phases can be checked together with
+degrees at ramified places. All fifty-six phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–55 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–56 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -1273,5 +1273,29 @@ and `IsJordan`. [Phase55](Phase55.lean) removes all three.
 [forms_control.py](forms_control.py) tests every nilpotent over 𝔽₃ against
 all of O(G) for G = I₃, I₄ and diag(1,1,1,−1), the last not split. The two
 sides agree on all 171.
+
+## 56 · Testing the arithmetic hypotheses
+
+[Pre-registered](PREREG-56.md). `rayChar_count` assumes local data and
+twisted comparisons. [Phase56](Phase56.lean) asks whether those
+assumptions are consistent and whether the twists are needed.
+
+* `hypotheses_satisfiable`: for every list s of chain lengths and every
+  M ≠ 0 there is local data at 2+i with profile s whose twisted series, for
+  every depth and ray character, satisfy SameTail with themselves. The
+  content is that the data exists and the series converge somewhere.
+* `untwisted_insufficient`: for *any* two lists s and t there are local
+  data with profiles s and t whose untwisted series agree at every depth.
+  The second is the first with 2+i and 2−i exchanged. So no theorem can
+  recover the chain counts from the untwisted comparison of such data.
+
+[swap_control.py](swap_control.py) lists the ideals of norm 5ᵏ directly.
+On 200 random pairs the untwisted sums always agree, and in all 170 cases
+with different profiles of size at most 2 a character mod 11 separates them.
+
+**Scope.** The weights are built by hand and are not automorphic. This
+shows the hypotheses are consistent, not that interesting data satisfy
+them. It says nothing about the global statement in `Challenge.lean`,
+whose hypotheses carry more structure.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

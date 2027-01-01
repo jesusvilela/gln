@@ -1,6 +1,6 @@
 # Reading guide
 
-Fifty-five short cycles are hard to review in order. This page says what
+Fifty-six short cycles are hard to review in order. This page says what
 the programme proves, which files carry it, and where to be sceptical.
 The [README](README.md) is the full chronological record.
 
@@ -20,7 +20,10 @@ and Quot.sound.
 | Recovery at 2+i | *if* the twisted tails agree for every ray character mod M, for local data of bounded degree, the chain counts at 2+i agree | [`rayChar_count`](Phase53.lean) |
 
 The last row is conditional. Its hypotheses, `LocalData` and the `SameTail`
-comparisons, are inputs that nothing here derives. It is not progress on
+comparisons, are inputs that nothing here derives. [Phase 56](Phase56.lean)
+shows that they can be satisfied for every chain list
+(`hypotheses_satisfiable`), and that the untwisted comparison alone would
+not be enough (`untwisted_insufficient`). The result is not progress on
 global Langlands for GLₙ, and it does not touch `Challenge.lean`.
 
 ## Shortest path through the code
@@ -49,7 +52,8 @@ family parity is used nowhere).
   `isometry_classification` and `centralizer_det_one_iff`. `splits_iff`
   also uses `split`, `Pm` and `IsJordan`; `split_eq_JD` identifies `split`
   with Mathlib's type D form. The arithmetic row depends on `LocalData` and
-  `SameTail`, which have no such check.
+  `SameTail`. Phase 56 tests these for consistency, with weights built by
+  hand. It does not show that automorphic data satisfy them.
 * **Controls are not proofs.** Most use a method independent of the Lean
   argument. `jordan_control.py` does not: it runs the same construction.
 * **Novelty.** The classification and splitting theorems are classical.
