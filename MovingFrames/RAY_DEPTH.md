@@ -1,6 +1,6 @@
 # The collision depth of Gaussian ray labels
 
-A standalone summary of phases 21–24 and 63–92. Every statement marked
+A standalone summary of phases 21–24 and 63–93. Every statement marked
 **proved** is a Lean theorem checked with only the standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`). Statements marked
 **measured** are computations, not proofs, and **conjectural** marks a
@@ -88,7 +88,9 @@ about log₅ p and B, and the square law says exactly when r(p) | B/2.
   ℓ = 13, 17, 29 and 37, and to 0.22% on six held-out ℓ from 53 to
   101 (§86); it tends to 1.5·A ([split_primes.py](split_primes.py)).
   No congruence forces z to be a q-th power for q = 3, 7 or 11.
-* **Quartic law** (*measured*, §89–§91). If 4 | B and (ℓ/p) = 1, then
+* **Quartic law** (*measured*, §89–§91; *derived on paper from Gauss's
+  quartic reciprocity*, [QUARTIC_LAW.md](QUARTIC_LAW.md), §93). If
+  4 | B (the hypothesis (ℓ/p) = 1 turns out unnecessary), then
   r_ℓ(p) | B/4 iff εp is a fourth power mod ℓ, where p ≡ ε mod 4. There
   were no exceptions in about 3.7·10⁵ cases across twelve ℓ. For ℓ = 5 this
   reads: iff p ≡ ±1 mod 80. It was found post hoc, after a pre-registered
@@ -130,4 +132,4 @@ about log₅ p and B, and the square law says exactly when r(p) | B/2.
   * whether there are infinitely many primes like 463.
 
 Pre-registrations with outcomes and failed attempts:
-[PREREG-63](PREREG-63.md) … [PREREG-92](PREREG-92.md).
+[PREREG-63](PREREG-63.md) … [PREREG-93](PREREG-93.md).

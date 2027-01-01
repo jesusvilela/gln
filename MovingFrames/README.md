@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–92, including these two files.
+The combined check.sh now covers phases 01–93, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All ninety-two phases can be checked together with
+degrees at ramified places. All ninety-three phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–92 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–93 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2139,5 +2139,26 @@ the signs and symbols to Burde's statement, or to the Williams–Hardy–Friesen
 generalisation in Lemmermeyer's paper. I have not done that. The branch
 p ≡ 15 mod 16 (p inert) needs the analogous argument in F_{p²} and was not
 attempted.
+
+## 93 · A paper proof of the quartic law
+
+[Pre-registered](PREREG-93.md). [QUARTIC_LAW.md](QUARTIC_LAW.md) derives
+the §91 law from Gauss's quartic reciprocity. For both branches the
+reciprocity sign is +1, because 16 | p ∓ 1.
+
+* **Split, p ≡ 1 mod 16:** z is a fourth power mod π iff
+  (π₀π̄₀/g₀)₄ = (p/g₀)₄ = 1.
+* **Inert, p ≡ 15 mod 16:** z = g^{1−p} is a fourth power in the norm-one
+  group iff g is a fourth power in F_{p²}. By reciprocity with the primary
+  prime −p, that is iff (−p/g₀)₄ = 1.
+
+The inert reduction (collision at B/4 iff g^{(p²−1)/4} = 1) was checked in
+all 111,429 cases below 2·10⁶, with no disagreement
+([quartic_reduce.py](quartic_reduce.py)). The proof also shows that the
+hypothesis (ℓ/p) = 1 is unnecessary; 124,414 unfiltered cases below
+5·10⁵ agree.
+
+Status: proved on paper modulo classical quartic reciprocity, not
+formalised. It is very likely known.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
