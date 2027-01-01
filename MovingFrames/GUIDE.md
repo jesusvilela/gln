@@ -72,7 +72,7 @@ family parity is used nowhere).
 
 ## Related formalizations
 
-From a text search of the pinned Mathlib (d13f23b7) and four web searches
+From a text search of the pinned Mathlib (d13f23b7) and six web searches
 on 2027-01-01. This is not a systematic survey. The entries below were
 read as search summaries, not checked in their sources.
 
@@ -87,6 +87,11 @@ read as search summaries, not checked in their sources.
 * **Cauchy–Binet.** Already in Lean 4 outside Mathlib, in the
   [algebraic combinatorics project](https://faabian.github.io/algebraic-combinatorics/docs/AlgebraicCombinatorics/CauchyBinet.html).
   Phase 31 proves it by another route, through exterior powers.
+* **Alternating matrices.** The same project appears to have the odd-size
+  determinant for skew matrices when 2 ≠ 0
+  ([Pfaffian page](https://faabian.github.io/algebraic-combinatorics/docs/AlgebraicCombinatorics/Extra/Pfaffian.html)).
+  No formalization of Phase 62's two statements in full generality was
+  found.
 * **Nilpotents under O, Sp and SO.** One search found no formalization
   of the orthogonal or symplectic classification, or of the very even
   splitting. That is weak evidence of absence.
