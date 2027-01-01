@@ -55,3 +55,17 @@ failure recorded. P37 is then not claimed.
   script's. Both are internally consistent, and agreement is not claimed.
 * Failed compiles along the way: notation precedence, missing implicit R,
   argument order. No mathematical obstruction.
+
+## Outcome of P38 (recorded after a later run, in Phase 34)
+
+* Held. `star_sq` proves S² = 1 for the split form in every size, over
+  any commutative ring. It rests on three lemmas:
+  * `H_mul_transpose`: H Hᵀ = 1, since each subset pairs only with its
+    complement;
+  * `H_transpose`: Hᵀ = (−1)^(n·n) H, by anticommutation;
+  * `det_split`: det G = (−1)^(n·n), by swapping the blocks of the top
+    wedge. No sign lemma for the block swap was available in Mathlib.
+* This file said P38 was "not attempted". It was then attempted and held.
+  The statement is kept as written at the time, and this section
+  supersedes it.
+* Control: `laplace_control.py` checks det and S² for 2n = 2, 4, 6, 8.

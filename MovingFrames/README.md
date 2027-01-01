@@ -195,7 +195,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–33, including these two files.
+The combined check.sh now covers phases 01–34, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -367,7 +367,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All thirty-three phases can be checked together with
+degrees at ramified places. All thirty-four phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -444,7 +444,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–33 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–34 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -888,6 +888,17 @@ is a proved SO-invariant for the very block forms the census used.
 them. **What remains measured** is that r₊ takes different values on the
 two SO-orbits at 2n = 8: 25 against 29, and 14 against 20. A proof of
 separation in general would need to compute r₊ on both orbits for every
-very even partition. S² = 1 in every size is also not proved.
+very even partition.
+
+## 34 · The star is an involution
+
+[Phase34](Phase34.lean) proves the stretch prediction P38: `star_sq`
+gives S² = 1 for the split form of dimension 2n, for every n. Laplace at
+X = G gives C(G) H C(G) = det G · H. Each n-subset pairs only with its
+complement, so H Hᵀ = 1. Anticommutation in the exterior algebra gives
+Hᵀ = (−1)^(n·n) H. Swapping the two blocks of the top wedge gives
+det G = (−1)^(n·n). The signs cancel. So ⋀ⁿ R²ⁿ splits into the ±1
+eigenspaces of S wherever 2 is a unit, in every dimension. That is the
+setting in which Phase 32's reading of the test applies.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

@@ -73,3 +73,18 @@ for m in (4, 6, 8):
         require(V.mm(B, B) == V.eye(m), f'B B = 1 fails for {lam}')
         forms += 1
 print(f'all {forms} census block forms (2n = 4, 6, 8) satisfy B B = 1')
+
+# Phase 34 control: the split form pairing i <-> i + n on Fin(2n).
+for n in (1, 2, 3, 4):
+    m = 2 * n
+    G = [[int(j == (i + n) % m) for j in range(m)] for i in range(m)]
+    require(det(G) == (-1) ** (n * n), f'det split at n={n}')
+    subs, CG = compound(G, n)
+    Hm = [[sign(list(s) + list(t)) if not set(s) & set(t) else 0 for t in subs] for s in subs]
+    S = [[sum(CG[i][k] * Hm[k][j] for k in range(len(subs))) for j in range(len(subs))]
+         for i in range(len(subs))]
+    SS = [[sum(S[i][k] * S[k][j] for k in range(len(subs))) for j in range(len(subs))]
+          for i in range(len(subs))]
+    require(SS == [[int(i == j) for j in range(len(subs))] for i in range(len(subs))],
+            f'S^2 = 1 at n={n}')
+print('split form: det = (-1)^(n n) and S^2 = 1 for 2n = 2, 4, 6, 8')
