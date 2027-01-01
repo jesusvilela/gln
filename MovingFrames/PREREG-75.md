@@ -23,3 +23,13 @@ Here F₄₀ is the mean over units mod 40 of [the 2-part allows order B] ×
 
 Kill: either fails. Control: `density_constant.py`. No Lean: the
 existence of such a density is a GRH-type statement, not provable here.
+
+## Outcome (recorded after the run)
+
+* C = 0.725 · 0.787275 = 0.570775, equal to (29/19)·A (the closed form
+  was noticed after the run).
+* **P130 held:** observed 0.570866, +0.016%.
+* **P131 held:** p-values 0.985, 0.475 and 0.065 for q = 3, 7 and 11.
+  Each has 8 classes mod 20q, because q | B already fixes p mod q up to
+  the class mod 4.
+* check.sh runs the control at 10⁶ (+0.072%, all p-values > 0.5).

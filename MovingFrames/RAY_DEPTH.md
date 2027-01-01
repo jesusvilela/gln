@@ -1,6 +1,6 @@
 # The collision depth of Gaussian ray labels
 
-A standalone summary of phases 21–24 and 63–74. Every statement marked
+A standalone summary of phases 21–24 and 63–75. Every statement marked
 **proved** is a Lean theorem checked with only the standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`). Statements marked
 **measured** are computations, not proofs.
@@ -52,6 +52,10 @@ a prime p, the depth lies between about log₅ p and (p ∓ 1)/4 (proved).
 * The square law (proved in Phase 74, see above) explains the density: With it, the count of primes attaining the bound matches a
   random-element model to within 0.1%; without it the model is 1.7% low
   ([bound_density.py](bound_density.py)).
+* With the square law, the proportion of primes attaining the bound
+  should be (29/19)·A ≈ 0.570775, where A is Artin's constant
+  (*conjectural*). Below 5·10⁶ it is 0.570866
+  ([density_constant.py](density_constant.py)).
 * Across coprime moduli all three factors occur: r(MN)/lcm is 1, 2 or 4
   for 1819, 876 and 966 of the 3661 pairs with MN < 3000
   ([lcm_control.py](lcm_control.py)).
@@ -76,4 +80,4 @@ a prime p, the depth lies between about log₅ p and (p ∓ 1)/4 (proved).
   upper bound, or whether there are infinitely many primes like 463.
 
 Pre-registrations with outcomes and failed attempts:
-[PREREG-63](PREREG-63.md) … [PREREG-74](PREREG-74.md).
+[PREREG-63](PREREG-63.md) … [PREREG-75](PREREG-75.md).

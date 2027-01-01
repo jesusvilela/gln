@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–74, including these two files.
+The combined check.sh now covers phases 01–75, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All seventy-four phases can be checked together with
+degrees at ramified places. All seventy-five phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–74 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–75 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -1726,5 +1726,32 @@ as a lemma, moves the collision from π back to p.
 
 With this, the corrected density model of §73 rests on a theorem for
 q = 2. The random-element assumption for odd q is still only measured.
+
+## 75 · The density constant (measured, conjectural)
+
+[Pre-registered](PREREG-75.md). No Lean; [density_constant.py](density_constant.py).
+
+Assume the square law (§74, proved) decides q = 2, and every odd q with
+q | B independently has a 1/q chance of making z a q-th power. Then the
+proportion of primes with r(p) = (p ∓ 1)/4 should tend to
+
+  C = (29/19)·A ≈ 0.570775,
+
+where A = Π_q (1 − 1/(q(q−1))) ≈ 0.3739558 is Artin's constant. The
+factor 29/19 replaces A's q = 2 and q = 5 factors, 1/2 and 19/20, by
+their joint average 0.725 over p mod 40. The 2-part and 5-part are
+entangled, because both the square law and 5 | B depend on p mod 5.
+
+* **P130 held:** below 5·10⁶ the observed proportion is 0.570866, which
+  is +0.016% from C. Below 10⁶ it is +0.072%.
+* **P131 held:** for q = 3, 7 and 11, the fraction of primes where z is a
+  q-th power shows no dependence on p mod 20q (chi-square p-values 0.985,
+  0.475 and 0.065). No odd-q entanglement is visible.
+
+Caveats. C is a conjecture. Its existence as a density is of Artin/Hooley
+type, and would need GRH-style input to prove. The observed proportion
+0.5709 was known before C was computed (PREREG-75 says so), but nothing
+was fitted. Constants of this shape are classical for Artin-type problems
+(Hooley, and Moree's survey); I did not search for this specific one.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
