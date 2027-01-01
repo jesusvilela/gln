@@ -14,3 +14,12 @@ for ℓ = 13, 17, 29, 37.
   as in §74. May be deferred; that is a non-result, not a kill.
 
 Kill: P136 needs hypotheses beyond those listed.
+
+## Outcome (recorded after the run)
+
+* **P136 held:** `gen_square_law_seven`, with exactly the listed
+  hypotheses. Standard axioms only. Failed compiles: one (a rewrite that
+  hit both g and ḡ, and an `euler_criterion` argument).
+* **P137 deferred:** not attempted. It needs Phase 74's `lift_pi`
+  (specific to 2 ± i) redone for general g. A non-result, as
+  pre-registered.

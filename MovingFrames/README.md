@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–77, including these two files.
+The combined check.sh now covers phases 01–78, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All seventy-seven phases can be checked together with
+degrees at ramified places. All seventy-eight phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–77 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–78 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -1807,8 +1807,8 @@ to 5, and finds the formula exact. The factors come out
 
 Replace 5 by any prime ℓ ≡ 1 mod 4 with ℓ = a² + b², and 2+i by
 g = a + bi. The §74 argument used only gḡ = 5 and Frobenius, so it
-predicts the following (*measured* for ℓ = 5, 13, 17, 29 and 37, proved
-only for ℓ = 5):
+predicts the following (*measured* for ℓ = 5, 13, 17, 29 and 37; the
+square law at p ≡ 7 mod 8 is proved for every ℓ in §78):
 
 * **Square law:** if 2 | B, then r_ℓ(p) | B/2 iff (ℓ/p) = 1. It held
   with no exceptions at about 39,000 primes below 10⁶ for each ℓ.
@@ -1821,5 +1821,19 @@ C_ℓ decreases from 29/19·A ≈ 0.5708 at ℓ = 5 to 1.5·A ≈ 0.5609 as
 ℓ → ∞. As ℓ grows, the entanglement between q = ℓ and the square law
 fades, and only the square law's fixed contribution, the factor 3/2,
 remains.
+
+## 78 · The square law for every split prime
+
+[Pre-registered](PREREG-78.md). [Phase78](Phase78.lean):
+
+* `gen_square_law_seven`: take primes p ≡ 7 mod 8 and ℓ ≡ 1 mod 4 with
+  p ≠ ℓ, and any g ∈ ℤ[i] with g·ḡ = ℓ. Then some unit u has
+  p | g^j·u − ḡ^j at j = (p+1)/8 iff ℓ is a square mod p.
+  `split_square_iff` restates this as p being a square mod ℓ.
+
+The proof is §74's with 2+i → g. Frobenius on a general element uses
+Fermat for its two integer coordinates. Cancellation of nonzero elements
+replaces the unit lemmas specific to 5. The p ≡ 1 mod 8 case for general
+ℓ (P137) is deferred: it needs Phase 74's `lift_pi` redone for general g.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

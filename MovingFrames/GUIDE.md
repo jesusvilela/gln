@@ -1,6 +1,6 @@
 # Reading guide
 
-Seventy-six short cycles are hard to review in order. This page says what
+Seventy-eight short cycles are hard to review in order. This page says what
 the programme proves, which files carry it, and where to be sceptical.
 The [README](README.md) is the full chronological record.
 
@@ -33,6 +33,7 @@ and Quot.sound.
 | Exact steps after the first | r(p²) = p·r(p) ⇒ r(p^(k+1)) = p^k·r(p); r(463^(k+2)) = 463^k·116 | [`all_steps`, `depth_463`](Phase72.lean) |
 | Square law | 8 ∣ p ∓ 1 ⇒ (r(p) ∣ (p ∓ 1)/8 ⟺ p ≡ ±1 mod 5) | [`square_law_seven`, `square_law_one`](Phase74.lean) |
 | Exact coprime factor | r(MN) = lcm(r(M), r(N)) · ord(u_M/u_N) | [`order_mul_exact`](Phase76.lean) |
+| Square law, any split ℓ | g ḡ = ℓ, p ≡ 7 mod 8: collision at (p+1)/8 ⟺ ℓ square mod p | [`gen_square_law_seven`](Phase78.lean) |
 | Recovery at 2+i | *if* the twisted tails agree for every ray character mod M, for local data of bounded degree, the chain counts at 2+i agree | [`rayChar_count`](Phase53.lean) |
 
 The last row is conditional. Its hypotheses, `LocalData` and the `SameTail`
@@ -56,7 +57,7 @@ global Langlands for GLₙ, and it does not touch `Challenge.lean`.
   above at every prime other than 2 and 5 (65–67), relate it across
   coprime moduli (68), and at prime powers (69–72), where 463 is exceptional; a square law (73–74)
   explains how often the prime bound is attained. [RAY_DEPTH.md](RAY_DEPTH.md)
-  summarises 63–76 in one page. These build on the recovery machinery of 07 to 17.
+  summarises 63–78 in one page. These build on the recovery machinery of 07 to 17.
 
 ## Superseded as results
 
