@@ -78,3 +78,13 @@ S. So if C(X) S = S C(X) for X in SO, the rank r₊(N) of
 * as a control, for every non-very-even λ, r₊ takes one value on both
   components.
 A single mismatch kills P31.
+
+## Outcome of P31 (recorded after its run)
+
+* Held. Over 𝔽₁₀₉ with a fresh seed: r₊ = 25 on 100 SO-conjugates of the
+  [4,4] nilpotent and 29 on 100 determinant −1 conjugates; 14 and 20 for
+  [2,2,2,2]. Every one of the 8 non-very-even classes takes a single value
+  on both components (10 + 10 samples each).
+* Status: measured, not proved. The invariance rests on the sampled
+  identity C(X) S = det X · S C(X) at 2n = 8. The Lean proof of that
+  identity exists only for 2n = 4 (Phase 26).

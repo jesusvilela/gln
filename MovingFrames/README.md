@@ -195,7 +195,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–27, including these two files.
+The combined check.sh now covers phases 01–30, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -367,7 +367,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All twenty-seven phases can be checked together with
+degrees at ramified places. All thirty phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -444,7 +444,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–27 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–30 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -756,5 +756,73 @@ split into two SO(2n)-orbits, the standard profile cannot separate them,
 and half-spin representations can. They are not formalized here. Nor are
 exceptional groups, Bala–Carter theory, or any transfer of a global
 parameter.
+
+## 28 · Blindness in every dimension
+
+Does the SO(4) phenomenon persist in higher rank? This cycle was
+[pre-registered](PREREG-28-30.md), including a prediction that failed.
+
+[Phase28](Phase28.lean) proves two statements for every n. For any form G,
+any invertible X with XᵀGX = G carries the Lie algebra of G to itself,
+and it carries every layer of N onto the corresponding layer of XNX⁻¹.
+For the split form of dimension 2(n+1), the swap of the first coordinate
+pair is such an X with determinant −1. So `blind` holds: for every N in
+split so(2n+2) there is an orthogonal reflection giving an element with
+identical history. The standard representation never sees the difference
+between the two components of O(2n).
+
+## 29 · Where the blindness can bite
+
+Whether XNX⁻¹ is also an SO-conjugate of N depends on the class. Very even
+partitions have all parts even, each with even multiplicity. Lean proves
+they have size divisible by 4. So the phenomenon can only appear in
+SO(4k). The census below confirms that very even partitions of 4k are
+counted by p(k) for k ≤ 6, as they should be, since each is a doubled
+partition of k, with parts doubled.
+
+## 30 · The census in SO(8), and a prediction that failed
+
+[very_even_census.py](very_even_census.py) works over 𝔽₁₀₁. There −1 is a
+square, so every block form it builds is split. For each orthogonal
+partition it builds a standard nilpotent from Jordan blocks and checks
+the partition by Phase 08's rank formula.
+
+* **Classes with an odd part.** This covers all 10 orthogonal partitions
+  of 8 except two, and all 5 of 6. The map −1 on one odd block and 1
+  elsewhere is orthogonal, of determinant −1, and commutes with N. So the
+  O-orbit is a single SO-orbit. The very even classes in SO(8) are exactly
+  [4,4] and [2,2,2,2].
+* **The star on Λ⁴.** This space has dimension 70. S² = 1 and
+  C(X) S = det X · S C(X) held for 200 random orthogonal X, built from
+  reflections. This is measured, not proved. The Lean proof covers only
+  dimension 4.
+* **The failed prediction.** Phase 26's test, whether C(1+N) fixes all of
+  Λ²₊, was predicted to separate at 2n = 8. It does not: it is false for
+  both components, for [4,4] and for [2,2,2,2]. At 2n = 4 it is true for
+  one component, which is why it worked there.
+
+### The repaired invariant, tested on fresh data
+
+The failed run showed a difference in the rank r₊ of
+(C(1+N) − 1)(1 + S). This is the dimension of the image of C(1+N) − 1
+on the self-dual half. It was then pre-registered separately and tested
+by [rank_invariant.py](rank_invariant.py), with a new prime 109 and a
+new seed.
+
+| class | r₊ on 100 SO-conjugates | r₊ on 100 det −1 conjugates |
+|---|---:|---:|
+| [4,4] | 25 | 29 |
+| [2,2,2,2] | 14 | 20 |
+
+All eight non-very-even classes take one value on both components.
+Rank is preserved by conjugation with an invertible matrix commuting with
+S, so this is an SO-invariant wherever the star identity holds.
+
+**Status.** For every n, the standard representation's blindness is
+proved. The restriction of very even classes to dimensions 4k is proved.
+The separation itself is proved for SO(4) only. At SO(8) it is measured
+and independently replicated, but it rests on a sampled identity. A Lean
+proof for all n would first need Cauchy–Binet, Laplace expansion and the
+Hodge star on exterior powers. Mathlib does not yet provide them.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
