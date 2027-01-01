@@ -75,9 +75,13 @@ a prime p, the depth lies between about log₅ p and (p ∓ 1)/4 (proved).
 * The prime bounds are of classical rank-of-apparition type and are
   probably known. A web search found nothing on U(4, 5) or on 463, but
   such searches over Lucas parameters may exist. No novelty is claimed.
-* Not explained: why 463 is exceptional. Heuristically such primes up to
-  x number about log log x, so they should be rare but infinite. Nothing
-  here proves that.
+* Not explained: why 463 is exceptional. Under the usual heuristic, p is
+  exceptional with probability about 1/p: r(p²) = r(p) is one condition
+  mod p², given it holds mod p. Then the expected number of exceptional
+  primes below 4·10⁹ (odd, not 5) is Σ 1/p ≈ 2.66, and finding at most
+  one has Poisson probability 0.26 (*derived*, computed after the search
+  was known). So one hit is unremarkable, and the heuristic predicts
+  infinitely many, growing like log log x. Nothing here proves that.
 * Not proved: any formula for r(p) itself, which primes attain the
   upper bound, or whether there are infinitely many primes like 463.
 
