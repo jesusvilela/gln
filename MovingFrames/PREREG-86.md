@@ -16,3 +16,11 @@ held-out test.
 Kill: any |gap| ≥ 0.5%, reported as a possible odd-q entanglement, to be
 checked by splitting on p mod q.
 Code: `split_primes.py N l1,l2,…`, unchanged except for the ℓ list.
+
+## Outcome (recorded after the run)
+
+* **P147 held:** gaps +0.138, +0.154, +0.219, +0.174, +0.128 and
+  −0.127%, all under 0.5%.
+* **P148 held:** square law at about 39,220 primes per ℓ.
+* Five of six gaps are positive. The runs share primes and are
+  correlated, so this is not read as a bias. It is not followed up.

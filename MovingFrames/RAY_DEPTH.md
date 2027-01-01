@@ -1,6 +1,6 @@
 # The collision depth of Gaussian ray labels
 
-A standalone summary of phases 21–24 and 63–85. Every statement marked
+A standalone summary of phases 21–24 and 63–86. Every statement marked
 **proved** is a Lean theorem checked with only the standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`). Statements marked
 **measured** are computations, not proofs, and **conjectural** marks a
@@ -82,7 +82,8 @@ about log₅ p and B, and the square law says exactly when r(p) | B/2.
   below 5·10⁶ it is 0.570866 ([density_constant.py](density_constant.py)).
   For a general split ℓ the formula is
   C_ℓ = A·(1 + ℓ(ℓ−1)/(2(ℓ² − ℓ − 1))). It matches to 0.33% for
-  ℓ = 13, 17, 29 and 37 and tends to 1.5·A ([split_primes.py](split_primes.py)).
+  ℓ = 13, 17, 29 and 37, and to 0.22% on six held-out ℓ from 53 to
+  101 (§86); it tends to 1.5·A ([split_primes.py](split_primes.py)).
   No congruence forces z to be a q-th power for q = 3, 7 or 11.
 * The coprime factor 1, 2 or 4 occurs 1418, 678 and 966 times over 3062
   pairs with MN < 3000 ([factor_control.py](factor_control.py)).
@@ -117,4 +118,4 @@ about log₅ p and B, and the square law says exactly when r(p) | B/2.
   * whether there are infinitely many primes like 463.
 
 Pre-registrations with outcomes and failed attempts:
-[PREREG-63](PREREG-63.md) … [PREREG-85](PREREG-85.md).
+[PREREG-63](PREREG-63.md) … [PREREG-86](PREREG-86.md).

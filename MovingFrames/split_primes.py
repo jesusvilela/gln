@@ -25,7 +25,8 @@ def pf(n):
     return f
 def legendre(a, p): return pow(a % p, (p - 1) // 2, p) == 1
 ok = True
-for l in (5, 13, 17, 29, 37):
+LS = tuple(int(x) for x in sys.argv[2].split(',')) if len(sys.argv) > 2 else (5, 13, 17, 29, 37)
+for l in LS:
     a = next(x for x in range(1, l) if int(math.isqrt(l - x*x)) ** 2 == l - x*x); b = math.isqrt(l - a*a)
     g, gb = (a, b), (a, -b)
     def coll(j, m):
@@ -45,5 +46,5 @@ for l in (5, 13, 17, 29, 37):
     ok = ok and abs(gap) < 0.005
     print(f'l = {l} = {a}^2+{b}^2: square law held at {sq} primes < 10^6; '
           f'proportion {att/n:.6f} over {n} primes, C_l = {C:.6f}, gap {100*gap:+.3f}%')
-if N >= 2000000: print('P134 and P135 hold' if ok else 'KILL: a prediction failed')
+if N >= 2000000: print('all gaps below 0.5%' if ok else 'KILL: a gap of 0.5% or more')
 else: print('square law checked; density not judged below N = 2e6 (sampling error ~0.7%)')

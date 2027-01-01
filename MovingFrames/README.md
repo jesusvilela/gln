@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–85, including these two files.
+The combined check.sh now covers phases 01–86, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All eighty-five phases can be checked together with
+degrees at ramified places. All eighty-six phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–85 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–86 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -1983,5 +1983,27 @@ proves what §83 only checked numerically: among primes p ∤ 2bℓ, the
 exceptional primes (r_ℓ(p²) = r_ℓ(p)) are exactly the Lucas–Wieferich
 primes of U(2a, ℓ). The proof of (⇒): 4B and p·B are both collision depths
 mod p², and gcd(4B, pB) = B for any odd p. No bound on B is needed.
+
+## 86 · Held-out test of the density formula (measured)
+
+[Pre-registered](PREREG-86.md). No Lean.
+`split_primes.py 2000000 53,61,73,89,97,101` ran on six split primes not
+used in §77. Over the 148,931 primes below 2·10⁶, the proportion with
+r_ℓ(p) = (p ∓ 1)/4, against C_ℓ:
+
+| ℓ | observed | C_ℓ | gap |
+|---|---|---|---|
+| 53 | 0.561777 | 0.561002 | +0.138% |
+| 61 | 0.561851 | 0.560985 | +0.154% |
+| 73 | 0.562200 | 0.560969 | +0.219% |
+| 89 | 0.561931 | 0.560958 | +0.174% |
+| 97 | 0.561669 | 0.560954 | +0.128% |
+| 101 | 0.560239 | 0.560952 | −0.127% |
+
+All gaps are under 0.5%, and each is within about 1 sd (0.22%). No odd-q
+entanglement shows up, including for ℓ ≡ 1 mod 3 (61, 73, 97) and
+ℓ ≡ 1 mod 5 (61, 101). Five of the six gaps are positive, but the six
+runs share the same primes, so this is not evidence of a bias. The
+square law held at every p < 10⁶ tested.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
