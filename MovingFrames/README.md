@@ -195,7 +195,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–45, including these two files.
+The combined check.sh now covers phases 01–46, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -367,7 +367,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All forty-five phases can be checked together with
+degrees at ramified places. All forty-six phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -444,7 +444,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–45 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–46 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -1077,5 +1077,27 @@ low to low, and proves:
 Phase 44 already covers every very even class with parts in {2, 4}, so no
 new class follows yet. Gluing is the assembly step for when uniform
 witnesses [2s, 2s] with s ≥ 3 exist.
+
+## 46 · Uniform witnesses [2s, 2s] for every s
+
+[Pre-registered](PREREG-46.md). [Phase46](Phase46.lean) takes the standard
+pair of 2s-chains and orders the coordinates so that low = im Nˢ. That is,
+N = [[A, B], [0, −Aᵀ]] with A = diag(S, −Sᵀ), S the shift, and
+B = [[0, X], [−Xᵀ, 0]] with X = E₀,ₛ₋₁. Over any field:
+
+* `pow_Nu` and `T_apply`: a closed form for every power. Nˢ = N₁(Q) with
+  Q = [[0, 1], [(−1)ˢ, 0]]; the lower block comes from `lie_pow` by
+  symmetry;
+* `canon_Nu`: L(N) = low;
+* `uniform_obstruction`: N and PNP are not SO-conjugate, for every s,
+  when 2 ≠ 0.
+
+Every very even partition is a union of pairs [2s, 2s], so iterating
+`glue` (§45) over these witnesses gives each very even class an explicit
+representative with a proved SO-splitting, one glue at a time.
+[uniform_control.py](uniform_control.py) measures the Jordan types,
+including a glued [6,6,2,2]. **Still not proved:** the Jordan type of
+the witnesses, and that every nilpotent of the class is conjugate to
+such a representative. Both need Jordan theory.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

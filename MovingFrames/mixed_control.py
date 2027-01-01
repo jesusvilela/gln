@@ -67,21 +67,25 @@ def witness(k, j):
     G = [[int(c == (r + n) % (2 * n)) for c in range(2 * n)] for r in range(2 * n)]
     return n, G, N
 
-for k, j in ((1, 1), (1, 2), (2, 1)):
-    n, G, N = witness(k, j)
-    V.require(V.is_lie(G, N), 'lie')
-    V.require(V.jordan(N) == tuple([4] * (2 * k) + [2] * (2 * j)), f'type {V.jordan(N)}')
-    low = rref([[int(c == r) for c in range(2 * n)] for r in range(n)])
-    V.require(L_of(N) == low, f'L(N) = low at {(k, j)}')
-    print(f'(k, j) = {(k, j)}: type {V.jordan(N)}, L(N) = low')
+def main():
+    for k, j in ((1, 1), (1, 2), (2, 1)):
+        n, G, N = witness(k, j)
+        V.require(V.is_lie(G, N), 'lie')
+        V.require(V.jordan(N) == tuple([4] * (2 * k) + [2] * (2 * j)), f'type {V.jordan(N)}')
+        low = rref([[int(c == r) for c in range(2 * n)] for r in range(n)])
+        V.require(L_of(N) == low, f'L(N) = low at {(k, j)}')
+        print(f'(k, j) = {(k, j)}: type {V.jordan(N)}, L(N) = low')
 
-n, G, N = witness(1, 1)
-low = L_of(N)
-ok = 0
-for _ in range(40):
-    Y = V.random_orthogonal(G, random.randrange(1, 9))
-    d = 1 if V.det(Y) == 1 else -1
-    par = 1 if (len(intersect(L_of(V.mm(V.mm(Y, N), V.inverse(Y))), low)) - n) % 2 == 0 else -1
-    ok += par == d
-V.require(ok == 40, f'parity {ok}/40')
-print('(1, 1): family parity = det Y on 40/40 random conjugates')
+    n, G, N = witness(1, 1)
+    low = L_of(N)
+    ok = 0
+    for _ in range(40):
+        Y = V.random_orthogonal(G, random.randrange(1, 9))
+        d = 1 if V.det(Y) == 1 else -1
+        par = 1 if (len(intersect(L_of(V.mm(V.mm(Y, N), V.inverse(Y))), low)) - n) % 2 == 0 else -1
+        ok += par == d
+    V.require(ok == 40, f'parity {ok}/40')
+    print('(1, 1): family parity = det Y on 40/40 random conjugates')
+
+if __name__ == '__main__':
+    main()
