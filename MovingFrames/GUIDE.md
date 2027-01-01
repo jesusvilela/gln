@@ -1,6 +1,6 @@
 # Reading guide
 
-Seventy-two short cycles are hard to review in order. This page says what
+Seventy-four short cycles are hard to review in order. This page says what
 the programme proves, which files carry it, and where to be sceptical.
 The [README](README.md) is the full chronological record.
 
@@ -31,6 +31,7 @@ and Quot.sound.
 | Exceptional-prime test | r(p²) = r(p) iff p² divides 2a, 2b, a+b or a−b at depth (p ∓ 1)/4 | [`exceptional_iff_three`, `exceptional_iff_one`](Phase70.lean) |
 | Step law at prime powers | r(p^k) ∣ r(p^(k+1)) ∣ p·r(p^k) for k ≥ 1 | [`order_step`](Phase71.lean) |
 | Exact steps after the first | r(p²) = p·r(p) ⇒ r(p^(k+1)) = p^k·r(p); r(463^(k+2)) = 463^k·116 | [`all_steps`, `depth_463`](Phase72.lean) |
+| Square law | 8 ∣ p ∓ 1 ⇒ (r(p) ∣ (p ∓ 1)/8 ⟺ p ≡ ±1 mod 5) | [`square_law_seven`, `square_law_one`](Phase74.lean) |
 | Recovery at 2+i | *if* the twisted tails agree for every ray character mod M, for local data of bounded degree, the chain counts at 2+i agree | [`rayChar_count`](Phase53.lean) |
 
 The last row is conditional. Its hypotheses, `LocalData` and the `SameTail`
@@ -52,8 +53,9 @@ global Langlands for GLₙ, and it does not touch `Challenge.lean`.
   of 23, and 63–66, which show the depth bound is sharp, say
   exactly when, identify the depth as a group order, and bound it from
   above at every prime other than 2 and 5 (65–67), relate it across
-  coprime moduli (68), and at prime powers (69–72), where 463 is exceptional. [RAY_DEPTH.md](RAY_DEPTH.md)
-  summarises 63–72 in one page. These build on the recovery machinery of 07 to 17.
+  coprime moduli (68), and at prime powers (69–72), where 463 is exceptional; a square law (73–74)
+  explains how often the prime bound is attained. [RAY_DEPTH.md](RAY_DEPTH.md)
+  summarises 63–74 in one page. These build on the recovery machinery of 07 to 17.
 
 ## Superseded as results
 

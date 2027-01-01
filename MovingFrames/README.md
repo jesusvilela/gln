@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–73, including these two files.
+The combined check.sh now covers phases 01–74, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All seventy-three phases can be checked together with
+degrees at ramified places. All seventy-four phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–73 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–74 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -1690,7 +1690,7 @@ expected number of primes with r(p) = B is Σ φ(B)/B.
   other q as random. The gap is then +0.07%, −0.11% and −0.05% at
   2·10⁵, 2·10⁶ and 5·10⁶ (|z| ≤ 0.7).
 
-Why, informally (*derived*, not formalized). Since 5 = (2+i)(2−i),
+Why, informally (*derived*; proved in §74). Since 5 = (2+i)(2−i),
 z = (2+i)²/5, so √z = (2+i)/√5 lies in ℚ(i, √5). Take p ≡ 3 mod 4 and
 j = B/2, so 8j = p + 1. Frobenius gives 2−i ≡ (2+i)^p. A collision at
 depth j then says that (2+i)^((p²−1)/8) is a unit ±1 or ±i. That holds
@@ -1702,5 +1702,29 @@ This is the same kind of correction as Hooley's for Artin's conjecture,
 when the base is related to a quadratic field inside a cyclotomic field.
 It is probably classical for Lucas sequences. I did not search the
 literature, and no novelty is claimed.
+
+## 74 · The square law, proved
+
+[Pre-registered](PREREG-74.md). [Phase74](Phase74.lean) proves §73's
+measured law, for both residue classes in which 2 | B:
+
+* `square_law_seven`, `square_law_seven'`: for a prime p ≡ 7 mod 8,
+  r(p) | (p+1)/8 iff p ≡ ±1 mod 5.
+* `square_law_one`, `square_law_one'`: for a prime p ≡ 1 mod 8,
+  r(p) | (p−1)/8 iff p ≡ ±1 mod 5.
+
+Route for p ≡ 7 mod 8. Work in the domain ℤ[i]/p with x = 2+i, y = 2−i
+and j = (p+1)/8. A collision is y^(4j) = x^(4j). Multiplying by x^(4j)
+and using x^p = y and xy = 5, this becomes 5^(p/2) = 1. Then Mathlib's
+`ZMod.euler_criterion` and quadratic reciprocity with 5
+(`ZMod.exists_sq_eq_prime_iff_of_mod_four_eq_one`) finish, through
+`five_square_iff`.
+
+For p ≡ 1 mod 8 the same computation runs in ℤ[i]/π for a prime π above
+p, where x^(p−1) = 1. `lift_pi`, the lifting step of Phase 67 now stated
+as a lemma, moves the collision from π back to p.
+
+With this, the corrected density model of §73 rests on a theorem for
+q = 2. The random-element assumption for odd q is still only measured.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

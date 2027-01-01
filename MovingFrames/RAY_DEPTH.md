@@ -1,6 +1,6 @@
 # The collision depth of Gaussian ray labels
 
-A standalone summary of phases 21–24 and 63–73. Every statement marked
+A standalone summary of phases 21–24 and 63–74. Every statement marked
 **proved** is a Lean theorem checked with only the standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`). Statements marked
 **measured** are computations, not proofs.
@@ -31,6 +31,7 @@ Write (2+i)^j = a_j + b_j·i throughout.
 | **Step law.** r(p^k) divides r(p^(k+1)), which divides p·r(p^k), for k ≥ 1 | [`order_step`](Phase71.lean) |
 | **Exact steps.** For odd p ≠ 5, if r(p²) = p·r(p) then r(p^(k+1)) = p^k·r(p) for all k | [`all_steps`](Phase72.lean) |
 | r(463^(k+2)) = 463^k·116 for all k | [`depth_463`](Phase72.lean) |
+| **Square law.** If 8 divides p ∓ 1, then r(p) divides (p ∓ 1)/8 iff p ≡ ±1 mod 5 | [`square_law_seven`, `square_law_one`](Phase74.lean) |
 | r(463) = r(463²) = 116 (kernel computation) | [`exceptional_463`](Phase69.lean) |
 | r(p²) = r(p) iff p² divides 2a, 2b, a+b or a−b at depth (p ∓ 1)/4 | [`exceptional_iff_three`, `exceptional_iff_one`](Phase70.lean) |
 
@@ -48,9 +49,7 @@ a prime p, the depth lies between about log₅ p and (p ∓ 1)/4 (proved).
 * The prime upper bound is usually attained: r(p) = (p ∓ 1)/4 for 1304 of
   the 2260 primes below 20000 other than 2 and 5
   ([prime_control.py](prime_control.py)).
-* A square law: when 2 | (p ∓ 1)/4, r(p) divides (p ∓ 1)/8 exactly when
-  p ≡ ±1 mod 5 (all 174,166 such primes below 5·10⁶; informal proof in
-  README §73). With it, the count of primes attaining the bound matches a
+* The square law (proved in Phase 74, see above) explains the density: With it, the count of primes attaining the bound matches a
   random-element model to within 0.1%; without it the model is 1.7% low
   ([bound_density.py](bound_density.py)).
 * Across coprime moduli all three factors occur: r(MN)/lcm is 1, 2 or 4
@@ -77,4 +76,4 @@ a prime p, the depth lies between about log₅ p and (p ∓ 1)/4 (proved).
   upper bound, or whether there are infinitely many primes like 463.
 
 Pre-registrations with outcomes and failed attempts:
-[PREREG-63](PREREG-63.md) … [PREREG-73](PREREG-73.md).
+[PREREG-63](PREREG-63.md) … [PREREG-74](PREREG-74.md).
