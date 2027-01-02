@@ -10,3 +10,10 @@ x^{3k} = 8^k·u (k = 2 for norm −1, η^6 = ε² = u; k = 1 for norm +1, with
   with standard axioms. Budget: at most 6 failed compiles.
 * **P242 (exact; run right after this file was written, before it was committed):** the hypotheses hold for the 17 index-3 d ≤ 200 with
   explicit x, k, σ ([cube_witness.py](cube_witness.py)): 17 of 17.
+
+## Outcome (recorded after the proof and the check)
+
+* **P241 held:** both theorems, standard axioms, 2 failed compiles (a rewrite
+  form, the unit lemma not imported, missing cancel instances; then the
+  form of 4 as a unit).
+* **P242 held:** 17 of 17 witnesses.

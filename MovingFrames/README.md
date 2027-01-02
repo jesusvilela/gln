@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–144, including these two files.
+The combined check.sh now covers phases 01–145, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and forty-four phases can be checked together with
+degrees at ramified places. All one hundred and forty-five phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–144 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–145 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -3091,5 +3091,18 @@ like a shortfall of the 1/p heuristic in general, not an index-3 effect.
 p −1.07 SE. The shortfall in §142–§143 was chance, together with selecting a
 subset after seeing the data. The index-3 observation of §142 is retired
 with it.
+
+## 145 · The index-3 cube rule in Lean (proof)
+
+[Pre-registered](PREREG-145.md). Stated without half-integers: take x ∈ ℤ[√d]
+with x·x̄ = 4σ, σ^k = 1 and x^{3k} = 8^k·u, so that u = η^{3k} for η = x/2.
+If 3 | p ∓ 1, then φ(u)^{(p∓1)/3} = 1 ([Phase145.lean](Phase145.lean):
+`cube_index_inert`, `cube_index_split`; standard axioms, 2 failed compiles
+within a budget of 6). The inert case uses φ(x)^{p+1} = 4σ and
+2^{p+1} = 4. The split case uses φ(x)^{p−1} = 1 and 2^{p−1} = 1.
+[cube_witness.py](cube_witness.py) gives explicit witnesses (x, σ, k) for
+all 17 index-3 d ≤ 200. For example, d = 5: x = 1+√5, σ = −1, k = 2; d = 21:
+x = 5+√21, σ = 1, k = 1. So the exact rule used in §140–§141 is now a
+theorem for each of those rings.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

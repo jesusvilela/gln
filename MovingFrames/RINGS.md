@@ -1,6 +1,6 @@
 # z = ḡ/g in five rings: what the roots of unity decide
 
-A standalone summary of phases 121–144. It sits alongside
+A standalone summary of phases 121–145. It sits alongside
 [RAY_DEPTH.md](RAY_DEPTH.md) (ℤ[i]) and [QUARTIC_LAW.md](QUARTIC_LAW.md).
 **Proved** means a Lean theorem with the standard axioms only; **measured**
 means a pre-registered computation. Everything here is what classical
@@ -54,6 +54,8 @@ j ≡ m·(p−ε)/3 − ε·k mod 3 (§124, measured).
   (`unit_sq_class_split`, `unit_sq_class_inert`, §138). With a paper
   argument (2 + tr u is never a square for the generator) and Dirichlet, the
   2-density is exactly 1/4 in every ℤ[√d].
+* The index-3 cube rule: x^{3k} = 8^k·u with x·x̄ = 4σ, σ^k = 1 gives
+  φ(u)^{(p∓1)/3} = 1 (`cube_index_inert`, `cube_index_split`, §145).
 * Not proved: the cubic law, and anything about densities beyond that.
 
 ## One model for all the statistics
@@ -103,4 +105,4 @@ three imaginary rings:
   independence for ε = 1+√2 (GRH-conditional at best).
 * Infinitely many Lucas–Wieferich primes in any of these rings.
 
-Pre-registrations: [PREREG-121](PREREG-121.md) … [PREREG-144](PREREG-144.md).
+Pre-registrations: [PREREG-121](PREREG-121.md) … [PREREG-145](PREREG-145.md).
