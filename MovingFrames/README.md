@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–138, including these two files.
+The combined check.sh now covers phases 01–140, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and thirty-eight phases can be checked together with
+degrees at ramified places. All one hundred and forty phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–138 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–140 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2988,5 +2988,37 @@ Dirichlet's theorem gives density exactly 1/4 for every non-square d. This
 settles the §137 conjecture. The density step and the minimality argument
 are on paper, not in Lean. For ε = 2+√3 the formula gives (6/p), and for
 ε² = 3+2√2 it gives (8/p) = (2/p), recovering the rules of §134 and §136.
+
+## 139 · The unit at higher powers (one prediction failed)
+
+[Pre-registered](PREREG-139.md). For the 30 rings of §137 (p < 2·10⁶,
+[unit_higher.py](unit_higher.py), [unit_higher_2e6.txt](unit_higher_2e6.txt)):
+
+* **Fourth-power bit held.** Given that u is a square and 4 | n, u is a
+  fourth power with share 1/2 (all 30 d within 1.06 SE).
+* **Cube bit failed for d = 5, 13, 21, 29.** There u is a cube at every prime
+  with 3 | n (share 1.0000, +386 SE). The other 26 d are within 1.17 SE of
+  1/3.
+
+The explanation is classical. For these d, the maximal order has a unit
+η = (a + b√d)/2 with a, b odd, and the unit of ℤ[√d] is ε = ±η³ (e.g.
+((1+√5)/2)³ = 2+√5). Since p is odd, ℤ[√d]/p = O_K/p, so η lies in G and u
+is a cube there. The unit index [O_K^× : ℤ[√d]^×] is 3. d = 37 ≡ 5 mod 8 is
+not an exception: 6+√37 already has index 1. So the Artin–Kummer 3-factor
+used in §134–§136 holds only for unit index 1. It was correct there, since
+d = 2, 3 have index 1.
+
+## 140 · The cube rule is the unit index (held, on new d)
+
+[Pre-registered](PREREG-140.md) after §139, on d not yet examined.
+[unit_index.py](unit_index.py) decides the index exactly from ε alone, by
+checking ε = ±η³ in exact integer arithmetic. It reproduces {5, 13, 21, 29}
+on d ≤ 50. For 51 ≤ d ≤ 200 it lists 13 index-3 d: 53, 61, 69, 77, 85, 93,
+109, 133, 149, 157, 165, 173, 181. At p < 2·10⁵
+([unit_higher_d51_200.txt](unit_higher_d51_200.txt)), all 13 have cube
+share exactly 1. All 78 other squarefree d in [51, 200] are within 1.6 SE of
+1/3, with none above 0.5. The rule is classical (the index of ℤ[√d]^× in
+O_K^× for d ≡ 5 mod 8). What the test adds is that the Kummer factor at 3
+depends on it, and nothing else showed up.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

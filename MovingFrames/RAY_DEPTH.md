@@ -2,7 +2,7 @@
 
 For the same questions in ℤ[ω], ℤ[√−2] and ℤ[√2], see [RINGS.md](RINGS.md).
 
-A standalone summary of phases 21–24 and 63–138. Every statement marked
+A standalone summary of phases 21–24 and 63–140. Every statement marked
 **proved** is a Lean theorem checked with only the standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`). Statements marked
 **measured** are computations, not proofs, and **conjectural** marks a
@@ -166,7 +166,9 @@ r(p) | B/4.
   reaches the same constant by a different 2-adic rule (p ≡ 1, 19 mod 24):
   six g within 0.63 SE (§136). The underlying 2-density is 1/4 in all 30
   rings ℤ[√d], squarefree d ≤ 50 (§137), and is exactly 1/4 for every
-  non-square d (§138: the square class of u is ((2 + tr u)/p)).
+  non-square d (§138: the square class of u is ((2 + tr u)/p)). The
+  3-factor is not universal: when the unit index is 3 (d = 5, 13, 21, 29,
+  53, …), u is a cube at every prime (§139, §140).
 * The coprime factor 1, 2 or 4 occurs 1418, 678 and 966 times over 3062
   pairs with MN < 3000 ([factor_control.py](factor_control.py)).
 
@@ -206,4 +208,4 @@ r(p) | B/4.
   * quartic reciprocity in Lean, the one classical input to the quartic law.
 
 Pre-registrations with outcomes and failed attempts:
-[PREREG-63](PREREG-63.md) … [PREREG-138](PREREG-138.md).
+[PREREG-63](PREREG-63.md) … [PREREG-140](PREREG-140.md).

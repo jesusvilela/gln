@@ -1,6 +1,6 @@
 # z = ḡ/g in five rings: what the roots of unity decide
 
-A standalone summary of phases 121–138. It sits alongside
+A standalone summary of phases 121–140. It sits alongside
 [RAY_DEPTH.md](RAY_DEPTH.md) (ℤ[i]) and [QUARTIC_LAW.md](QUARTIC_LAW.md).
 **Proved** means a Lean theorem with the standard axioms only; **measured**
 means a pre-registered computation. Everything here is what classical
@@ -73,6 +73,8 @@ parameter. Averaged over primes, it predicts:
 | closed-form maximal constant C(N) | ℤ[√2], six new g, 10⁷ ≤ p < 4·10⁷ | within 0.69 SE; exact step 2 ∣ [G : H_p] ⟺ p ≡ 1 mod 8 with 0 exceptions (§134) |
 | the same constant | ℤ[√3], norm +1 unit, six g | within 0.63 SE; 2 ∣ [G : H_p] ⟺ p ≡ 1, 19 mod 24 with 0 exceptions (§136) |
 | density of 2 ∣ [G : ⟨−1, u⟩] | all 30 ℤ[√d], squarefree d ≤ 50 | 1/4 within 1.16 SE; a small negative offset tracks the Chebyshev bias (§137) |
+| cube bit of u, given 3 ∣ n | 30 d ≤ 50; then 91 d in [51, 200] | 1/3 for unit index 1; identically 1 for unit index 3 (d = 5, 13, 21, 29; 13 new d held) (§139, §140) |
+| fourth-power bit of u, given a square and 4 ∣ n | 30 d ≤ 50 | 1/2 within 1.06 SE (§139) |
 
 The "entanglement" is concrete. If ℓ | n, then εp ≡ 1 mod ℓ, so the laws
 force z to be a square (and a cube in ℤ[ω]). That is why, for 3+ω, an
@@ -98,4 +100,4 @@ three imaginary rings:
   independence for ε = 1+√2 (GRH-conditional at best).
 * Infinitely many Lucas–Wieferich primes in any of these rings.
 
-Pre-registrations: [PREREG-121](PREREG-121.md) … [PREREG-138](PREREG-138.md).
+Pre-registrations: [PREREG-121](PREREG-121.md) … [PREREG-140](PREREG-140.md).
