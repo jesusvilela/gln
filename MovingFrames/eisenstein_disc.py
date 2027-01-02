@@ -1,10 +1,11 @@
 """Phase 146: Eisenstein discriminants (Stevenhagen). For squarefree d = 5 mod 8, the fundamental unit
 eps_d = (a + b sqrt d)/2 of Q(sqrt d) comes from the continued fraction of (1 + sqrt d)/2 in exact
 integers and is checked (a^2 - d b^2 = +-4). d is Eisenstein iff a, b are even (eps_d in Z[sqrt d],
-unit index 1); otherwise the index is 3. Usage: eisenstein_disc.py DLO DHI [BINS]"""
+unit index 1); otherwise the index is 3. Usage: eisenstein_disc.py DLO DHI [C1]"""
 import sys
 from math import isqrt
 DLO, DHI = int(sys.argv[1]), int(sys.argv[2])
+C1 = float(sys.argv[3]) if len(sys.argv) > 3 else 0.201   # phase 147: coefficient of d^(-1/6)
 def sqfree(d):
     k = 3
     while k * k <= d:
@@ -29,8 +30,8 @@ if __name__ == '__main__':
         if d % 8 != 5 or not sqfree(d): continue
         A, B = eps(d); e = A % 2 == 0
         T += 1; E += e
-        k = len(str(d)); b = bins.setdefault(k, [0, 0, 0.0]); b[0] += 1; b[1] += e; b[2] += 1/3 - 0.201 / d ** (1/6)
+        k = len(str(d)); b = bins.setdefault(k, [0, 0, 0.0]); b[0] += 1; b[1] += e; b[2] += 1/3 - C1 / d ** (1/6)
     for k in sorted(bins):
         n, e, pr = bins[k]; se = (pr / n * (1 - pr / n) * n) ** .5
-        print(f'd with {k} digits: {n} d, {e} Eisenstein ({e/n:.4f}); Breuer-Punch (4) predicts {pr:.1f} ({(e-pr)/se:+.2f} SE); flat 1/3 gives {(e-n/3)/se:+.2f} SE')
+        print(f'd with {k} digits: {n} d, {e} Eisenstein ({e/n:.4f}); 1/3 - C1/d^(1/6) predicts {pr:.1f} ({(e-pr)/se:+.2f} SE); flat 1/3 gives {(e-n/3)/se:+.2f} SE')
     print(f'total {T} d, {E} Eisenstein')
