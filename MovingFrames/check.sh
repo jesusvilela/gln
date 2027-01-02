@@ -67,6 +67,7 @@ python3 MovingFrames/real_depth.py run 200000 3 1
 python3 MovingFrames/real_constant.py 7 -7
 python3 MovingFrames/real_constant3.py 13
 python3 MovingFrames/real_depth_d.py run 200000 4 1 3 3 2 1
+python3 MovingFrames/unit_two_density.py 100000
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
 mkdir -p "$out/MovingFrames"

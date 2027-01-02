@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–136, including these two files.
+The combined check.sh now covers phases 01–137, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and thirty-six phases can be checked together with
+degrees at ramified places. All one hundred and thirty-seven phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–136 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–137 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2946,5 +2946,23 @@ for all six g. So ℤ[√2] and ℤ[√3] reach the same constant by different
 2-adic routes, and the cube bit of ε shows no bias even though
 ζ₃ ∈ Q(√3, i). The constant is heuristic (Artin-type), so no novelty is
 claimed.
+
+## 137 · Is the 2-factor universal? (held)
+
+[Pre-registered](PREREG-137.md). The factor 7/8 of §134 and §136 comes
+from the density of primes with 2 | [G : ⟨−1, u⟩], where u is the norm-one
+unit generator. This depends on units only. [unit_two_density.py](unit_two_density.py)
+finds the fundamental unit of ℤ[√d] from Pell's equation and measures that
+density for every squarefree 2 ≤ d ≤ 50 (30 rings, p < 10⁶). All 30 are
+within 1.16 SE of 1/4, with both unit norms represented. So, conjecturally,
+the 2-factor is 7/8 in every ℤ[√d] tested, reached by d-dependent congruence
+rules (p ≡ 1 mod 8 for d = 2, p ≡ 1, 19 mod 24 for d = 3).
+
+Exploratory, not pre-registered: all 30 deviations were negative. At
+p < 10⁷ ([unit_two_density_1e7.txt](unit_two_density_1e7.txt)) the mean
+density is 0.249717, with 28 of 30 below 1/4. That offset matches the
+Chebyshev deficit of p ≡ 1 mod 8 below 10⁷ (share 0.24975), and it shrank
+about 3-fold from 10⁶. So it reads as prime-race bias in the square classes,
+not a departure from 1/4. Nothing here is proved, and d > 50 is untested.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

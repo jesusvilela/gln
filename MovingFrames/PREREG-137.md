@@ -16,3 +16,11 @@ Equivalently: 4 | n and u^{n/2} = 1.
 
 The fundamental unit of ℤ[√d] (not of the maximal order) is found as the
 least solution of x² − dy² = ±1 ([unit_two_density.py](unit_two_density.py)).
+
+## Outcome (recorded after the run)
+
+* **P226 held:** all 30 d within 3 SE (largest −1.16 SE, d = 37).
+* Exploratory (not registered): all 30 deviations were negative. At 10⁷ the
+  mean density is 0.249717 (28 of 30 negative), matching the deficit of
+  p ≡ 1 mod 8 (0.24975). Read as Chebyshev bias. The 30 values share primes
+  and are not independent.

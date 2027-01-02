@@ -1,6 +1,6 @@
 # z = ḡ/g in five rings: what the roots of unity decide
 
-A standalone summary of phases 121–136. It sits alongside
+A standalone summary of phases 121–137. It sits alongside
 [RAY_DEPTH.md](RAY_DEPTH.md) (ℤ[i]) and [QUARTIC_LAW.md](QUARTIC_LAW.md).
 **Proved** means a Lean theorem with the standard axioms only; **measured**
 means a pre-registered computation. Everything here is what classical
@@ -68,6 +68,7 @@ parameter. Averaged over primes, it predicts:
 | mean and maximal share modulo units | ℤ[√2], five g | ten comparisons within 1.23 SE (§133) |
 | closed-form maximal constant C(N) | ℤ[√2], six new g, 10⁷ ≤ p < 4·10⁷ | within 0.69 SE; exact step 2 ∣ [G : H_p] ⟺ p ≡ 1 mod 8 with 0 exceptions (§134) |
 | the same constant | ℤ[√3], norm +1 unit, six g | within 0.63 SE; 2 ∣ [G : H_p] ⟺ p ≡ 1, 19 mod 24 with 0 exceptions (§136) |
+| density of 2 ∣ [G : ⟨−1, u⟩] | all 30 ℤ[√d], squarefree d ≤ 50 | 1/4 within 1.16 SE; a small negative offset tracks the Chebyshev bias (§137) |
 
 The "entanglement" is concrete. If ℓ | n, then εp ≡ 1 mod ℓ, so the laws
 force z to be a square (and a cube in ℤ[ω]). That is why, for 3+ω, an
@@ -91,6 +92,8 @@ three imaginary rings:
   heuristic fits, not theorems.
 * In ℤ[√2], a proof of the constant of §134, which rests on Artin-type
   independence for ε = 1+√2 (GRH-conditional at best).
+* A proof that the 2-density is 1/4 for every non-square d (measured for
+  squarefree d ≤ 50, §137).
 * Infinitely many Lucas–Wieferich primes in any of these rings.
 
-Pre-registrations: [PREREG-121](PREREG-121.md) … [PREREG-136](PREREG-136.md).
+Pre-registrations: [PREREG-121](PREREG-121.md) … [PREREG-137](PREREG-137.md).
