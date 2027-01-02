@@ -1,0 +1,26 @@
+/* Phase 148: Eisenstein discriminants by parity. For omega = (1 + sqrt d)/2 with continued-fraction
+   states (P + sqrt d)/Q, (2h - k)^2 - d k^2 = +-2 Q_{n+1}; the fundamental unit eps_d = (2h - k + k sqrt d)/2
+   is reached the first time Q = 2 again, and d is Eisenstein iff k is even. Only k mod 2 is tracked.
+   Prints per-range: count of squarefree d = 5 mod 8, Eisenstein count, and S = sum d^(-1/6).
+   Build: gcc -O2 -o eis MovingFrames/eisenstein_fast.c -lm; run: ./eis DLO DHI [--list] */
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <math.h>
+typedef long long ll;
+int main(int argc,char**argv){
+  ll lo=atoll(argv[1]), hi=atoll(argv[2]); int list=argc>3;
+  char*sq=malloc(hi+1); memset(sq,1,hi+1);
+  for(ll k=3;k*k<=hi;k+=2) for(ll j=k*k;j<=hi;j+=k*k) sq[j]=0;
+  ll n=0,e=0; double S=0;
+  for(ll d=lo+((5-lo)%8+8)%8; d<=hi; d+=8){
+    if(!sq[d]) continue;
+    ll s=(ll)sqrtl((long double)d); while(s*s>d) s--; while((s+1)*(s+1)<=d) s++;
+    ll P=1,Q=2; int k0=1,k1=0; /* k mod 2 */
+    for(;;){ ll a=(P+s)/Q; int kn=(int)((a&1)*k1 ^ k0); k0=k1; k1=kn; P=a*Q-P; Q=(d-P*P)/Q; if(Q==2) break; }
+    n++; e+= (k1==0); S+=pow((double)d,-1.0/6);
+    if(list) printf("%lld %d\n",d,k1==0);
+  }
+  printf("range %lld..%lld: %lld d, %lld Eisenstein, S = %.6f\n",lo,hi,n,e,S);
+  return 0;
+}
