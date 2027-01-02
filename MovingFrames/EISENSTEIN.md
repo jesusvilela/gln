@@ -31,6 +31,16 @@ at a prime that is partially ramified in a cubic field.
   that test was invalid. Confirmed on 1.6·10⁷ fresh d (§182): a − 2b =
   +0.01 ± 0.34, w − b = −0.05 ± 0.56, and β = 1.28, 3.5 half-widths above 1.
 
+How this relates to the literature: the abstract of
+[Breuer–Punch](https://arxiv.org/abs/2507.06579) calls the Eisenstein
+secondary term "similar to (but subtly different from)" the secondary term
+for real cubic fields. §175–§182 give one measured form of that difference.
+The per-prime Taniguchi–Thorne ratios enter in their published proportions,
+but raised to β ≈ 1.25, not 1. A search (2027-01-02) found no published
+local-factor treatment of the Eisenstein secondary term. A candidate source
+for ring-versus-field local factors, not yet read, is
+[The Geometry of Secondary Terms in Arithmetic Statistics](https://dash.harvard.edu/server/api/core/bitstreams/81b3084d-cfeb-47b1-8440-e84771fda6b3/content).
+
 A and the exponent are fitted, not derived. What has not been derived:
 
 * the step from cubic-field counts to the Eisenstein share;
