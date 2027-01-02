@@ -1,6 +1,6 @@
 # The collision depth of Gaussian ray labels
 
-A standalone summary of phases 21–24 and 63–132. Every statement marked
+A standalone summary of phases 21–24 and 63–133. Every statement marked
 **proved** is a Lean theorem checked with only the standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`). Statements marked
 **measured** are computations, not proofs, and **conjectural** marks a
@@ -154,7 +154,9 @@ r(p) | B/4.
   below 10⁸ for twenty g against 46.1 expected (§127). Mean depth in both
   rings fits a parameter-free model (z uniform given the laws) within
   0.63 SE for six g (§128), and the whole index distribution fits
-  (χ² p = 0.988, 0.978; §129).
+  (χ² p = 0.988, 0.978; §129). In ℤ[√2], with infinitely many units, depth
+  modulo the unit image H_p fits the same model with |H_p| computed per
+  prime: ten comparisons within 1.23 SE (§133).
 * The coprime factor 1, 2 or 4 occurs 1418, 678 and 966 times over 3062
   pairs with MN < 3000 ([factor_control.py](factor_control.py)).
 
@@ -194,4 +196,4 @@ r(p) | B/4.
   * quartic reciprocity in Lean, the one classical input to the quartic law.
 
 Pre-registrations with outcomes and failed attempts:
-[PREREG-63](PREREG-63.md) … [PREREG-132](PREREG-132.md).
+[PREREG-63](PREREG-63.md) … [PREREG-133](PREREG-133.md).

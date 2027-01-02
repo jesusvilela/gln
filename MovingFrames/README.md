@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–132, including these two files.
+The combined check.sh now covers phases 01–133, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and thirty-two phases can be checked together with
+degrees at ramified places. All one hundred and thirty-three phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–132 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–133 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2843,5 +2843,31 @@ used for ℤ[ω] in §123–§129 is proved, up to the identification
 h = 2g. That identification is stated, not formalised, and was checked
 numerically for all |a|, |b| ≤ 20. There was 1 failed compile, and only
 the standard axioms are used.
+
+## 133 · Depth modulo units in ℤ[√2] (held)
+
+[Pre-registered](PREREG-133.md). This is a first look at a ring with
+infinitely many units, which §20 and §24 left untreated. In ℤ[√2] the
+depth of z = ḡ/g is taken modulo the image H_p = ⟨−1, ε²⟩ of the
+norm-one units (ε = 1+√2). Because G is cyclic, |H_p| = lcm(2, ord ε²) is
+computed exactly at each prime. The per-prime model of §128 carries over
+unchanged: z is uniform given the square law (§131, d = 2), pushed to
+G/H_p. [real_depth.py](real_depth.py), 664,577 primes below 10⁷:
+
+| g | N(g) | mean r/m | vs model | maximal | vs model |
+|---|---|---|---|---|---|
+| 3+√2 | 7 | 0.883510 | +0.41 SE | 0.814437 | +0.02 SE |
+| 5+2√2 | 17 | 0.883476 | +1.23 SE | 0.814297 | +0.81 SE |
+| 5+√2 | 23 | 0.883361 | +0.35 SE | 0.814279 | +0.14 SE |
+| 7+3√2 | 31 | 0.883062 | −0.53 SE | 0.813879 | −0.60 SE |
+| 7+2√2 | 41 | 0.883406 | +0.54 SE | 0.814259 | +0.20 SE |
+
+All ten comparisons are within 1.23 SE. As registered, this does not test
+the square law: without it the model moves by at most about 1 SE. What it
+does show is that z behaves independently of the unit group. Once H_p is
+computed, nothing else about ε is needed. The maximal-depth share, about
+0.814, is much higher than in the imaginary rings, because the unit image
+absorbs most of G. Whether an averaged constant exists (it would couple
+to Artin's problem for ε) is not addressed.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

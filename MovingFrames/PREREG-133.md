@@ -28,3 +28,10 @@ pushed to G/H_p. Values for 3 ≤ p < 10⁷ (664,577 primes):
   independent of the unit group H_p, not the square law.
 
 Kill: any of the ten comparisons outside 3 SE.
+
+## Outcome (recorded after the run)
+
+* **P217 held:** mean +0.41, +1.23, +0.35, −0.53, +0.54 SE; maximal
+  +0.02, +0.81, +0.14, −0.60, +0.20 SE.
+* The check.sh smoke line prints a 17,982-prime version (p < 2·10⁵); it was
+  run once before the full run as a code check of `model` mode only.
