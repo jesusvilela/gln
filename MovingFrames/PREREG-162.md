@@ -11,3 +11,10 @@ factors of 3 bring no further rank jump
 * **P275 (all d):** in the rank-jump cell (3 ∤ h(d)), the v₃ ≥ 2 share is
   lower than the v₃ = 1 share by more than 2 SE. That means the all-d slope
   of §158 is not explained by the real 3-torsion mix.
+
+## Outcome (recorded after the run)
+
+* **P274 held:** +0.0009 (+0.18 SE).
+* **P275 failed:** −0.0043 (−1.80 SE).
+* Exploratory, post hoc: for all d with 3 | h(d), v₃ ≥ 2 minus v₃ = 1 is
+  −0.0098 (−3.01 SE). For primes it is −0.25 SE.
