@@ -3829,4 +3829,12 @@ guess, not tested: the Eisenstein share depends on the cubic-field count
 nonlinearly (through 1 − m(4d) or the 3-rank distribution), so its
 log-derivative is a fixed multiple of the count's.
 
+*Correction, added after §178:* that guess does not work as stated. As the
+correction goes to 0, a smooth nonlinear map f multiplies the whole
+correction by f′, which changes A but not β. So a β ≠ 1 that stays steady
+in d (§175, exploratory) needs a different explanation. Candidates include
+different local weights (for example counting with a fixed quadratic
+resolvent, where the right local ratio is not the Taniguchi–Thorne one) or a
+real mismatch with the model. This is open.
+
 Run `lake env bash MovingFrames/check.sh` from the repository root.
