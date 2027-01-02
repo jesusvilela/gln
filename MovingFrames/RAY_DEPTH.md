@@ -1,6 +1,6 @@
 # The collision depth of Gaussian ray labels
 
-A standalone summary of phases 21–24 and 63–98. Every statement marked
+A standalone summary of phases 21–24 and 63–99. Every statement marked
 **proved** is a Lean theorem checked with only the standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`). Statements marked
 **measured** are computations, not proofs, and **conjectural** marks a
@@ -105,6 +105,10 @@ r(p) | B/4.
   ([index_dist.py](index_dist.py)). The next bit, eighth powers, looks
   random: there is no dependence on p mod 800 across 93,559 primes
   ([octic_classes.py](octic_classes.py), §96).
+* **Unit order** (*measured*, §99). ρ(p)/r(p), the order of the unit at
+  depth r(p), is fixed by (p mod 16, p mod 5) in 28 of 32 classes, with no
+  exception in 236,316 held-out primes. The four mixed classes are those
+  where the next 2-adic bit is free.
 * The coprime factor 1, 2 or 4 occurs 1418, 678 and 966 times over 3062
   pairs with MN < 3000 ([factor_control.py](factor_control.py)).
 
@@ -144,4 +148,4 @@ r(p) | B/4.
   * quartic reciprocity in Lean, the one classical input to the quartic law.
 
 Pre-registrations with outcomes and failed attempts:
-[PREREG-63](PREREG-63.md) … [PREREG-98](PREREG-98.md).
+[PREREG-63](PREREG-63.md) … [PREREG-99](PREREG-99.md).

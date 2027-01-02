@@ -11,3 +11,11 @@ order modulo units, so ρ/r ∈ {1, 2, 4}.
   class, P167 is vacuous and is reported as such.
 
 Kill: P167 exceptions on the held-out range.
+
+## Outcome (recorded after the run)
+
+* **Q2:** 28 of 32 classes deterministic below 10⁶ (table in README
+  §99).
+* **P167 held:** 0 exceptions in 236,316 primes in [10⁶, 5·10⁶).
+* The four mixed classes matched their Q2 proportions on the held-out
+  range (≈ 1/6 : 1/6 : 2/3, and 1/2 : 1/2).

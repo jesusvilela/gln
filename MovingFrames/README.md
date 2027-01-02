@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–98, including these two files.
+The combined check.sh now covers phases 01–99, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All ninety-eight phases can be checked together with
+degrees at ramified places. All ninety-nine phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–98 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–99 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2231,5 +2231,30 @@ the coordinate is D.im if u = 1 and D.re otherwise
 
 With §97, the quotient behind the 1/p heuristic is uniform at both split
 and inert primes, and its zeros are exactly the known exceptional primes.
+
+## 99 · The unit order ρ(p)/r(p) (measured)
+
+[Pre-registered](PREREG-99.md). ρ(p) is the order of z in (ℤ[i]/p)^×,
+the Lucas rank of apparition; r(p) is its order modulo units. So ρ/r is the
+order of the unit at depth r(p). [unit_order.py](unit_order.py)
+tabulates it by (p mod 16, p mod 5) for ℓ = 5.
+
+* **Q2, p < 10⁶:** 28 of the 32 classes are deterministic. Whenever
+  p ≡ ±2 mod 5 (z not a square), ρ/r = 4. The other deterministic
+  values, as (p mod 16, p mod 5) → ρ/r: (3,1), (5,4), (11,1), (13,4) → 1;
+  (3,4), (5,1), (11,4), (13,1) → 2; (1,4), (7,1), (9,4), (15,1) → 4.
+* **P167, held out on [10⁶, 5·10⁶):** the 28-class rule had no
+  exception among 236,316 primes.
+* **The four mixed classes** are (1,1) and (15,4), where z is a fourth
+  power, with ρ/r = 1 : 2 : 4 in proportions ≈ 1/6 : 1/6 : 2/3; and (9,1)
+  and (7,4), where 2 ∥ B and z is a square, with ρ/r = 1 or 2 about equally
+  often. In each, the free choice is the next 2-adic bit (the random
+  eighth-power bit of §96, or whether r(p) is even).
+
+Reading (tentative, not derived): ρ/r is a function of the 2-adic
+position of r(p) inside B. The square and quartic laws fix that position
+except in these four classes. This also explains why the coprime factors
+of §76 are far from uniform. The rule above is a measured table, not a
+theorem.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
