@@ -5,7 +5,10 @@ Written 2027-01-02 at 5e7378c16. The ω effect (§150–§156) and the cube effe
 ℓ | d more often, which removes cube conditions rather than adding cubes.
 [eisenstein_omega_k.py](eisenstein_omega_k.py) regresses the Eisenstein bit
 on ω − 1, with and without K (the number of the ten primes where ε is a
-cube). The ω effect and K have not been analysed jointly on any data. Fresh
+cube). Amendment, made before the fresh run finished: a code smoke test on d ≤ 10⁵
+(10,134 d), run just before this file was committed, printed ω −0.0152 ±
+0.0054 alone and −0.0239 ± 0.0054 with K. So the sentence originally here,
+"not analysed jointly on any data", was wrong. No fresh data had been seen. Fresh
 range, full mode: 4·10⁸ < d ≤ 4.5·10⁸.
 
 * **P290:** the ω coefficient is negative by more than 3 SE in both models.
