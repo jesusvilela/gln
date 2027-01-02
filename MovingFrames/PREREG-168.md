@@ -15,3 +15,8 @@ the decay continues.
 * **P286:** the slope is within 2.5 SE of −0.0053.
 * **P287:** it is above (smaller in size than) the §166 value −0.00648 by
   more than 2 SE.
+
+## Outcome (recorded after the run)
+
+* **P286 failed:** −0.00599 ± 0.00023, −3.0 SE from −0.0053.
+* **P287 failed:** +1.86 SE from −0.00648 (the bar was 2).

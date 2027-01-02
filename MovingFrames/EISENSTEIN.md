@@ -1,4 +1,4 @@
-# Eisenstein discriminants: what phases 139–167 found
+# Eisenstein discriminants: what phases 139–168 found
 
 For squarefree d ≡ 5 mod 8, ℤ[√d] has unit index 1 or 3 in O_K. Index 1
 holds exactly when d is an **Eisenstein discriminant**: the fundamental unit
@@ -85,7 +85,8 @@ and 0.148 are empirical, and their numbers are source-reported here.
 * **It fades.** The slope per cube is −0.0148 at d ~ 5·10⁶ and −0.0065 at
   d ~ 3.5·10⁸ (§167). That rules out a constant effect (16.5 SE). The implied
   exponent 0.195 ± 0.008 is faster than d^{−1/6}; the registered 1/6 failed
-  at 3.3 SE.
+  at 3.3 SE. At d ~ 10⁹ it is −0.0060 ± 0.0002, slower than either two-point
+  model (§168, both predictions failed). No single power law fits.
 
 ## Literature (§164)
 
@@ -100,7 +101,8 @@ relates unit residues to Scholz's theorem. It has not been read.
 ## Open
 
 * Why local cube conditions at 2 and at ℓ are anti-correlated across d, and
-  what its exact decay is: exponent about 0.195, or d^{−1/6} plus d^{−1/3} (§167).
+  what its decay is. It is faster than d^{−1/6} up to 3.5·10⁸, then much
+  slower to 10⁹ (§167–§168). Whether the limit is zero is open.
 * Why ω(d) matters, and whether its slope shrinks with d (0.057 at ~2·10⁶,
   0.037 at ~10⁸).
 * Why 3-torsion acts as a step for primes but a slope for composite d.
@@ -108,4 +110,4 @@ relates unit residues to Scholz's theorem. It has not been read.
   (§159), and whether the step/slope difference of §157–§158 is the same
   phenomenon.
 
-Pre-registrations: [PREREG-139](PREREG-139.md) … [PREREG-167](PREREG-167.md).
+Pre-registrations: [PREREG-139](PREREG-139.md) … [PREREG-168](PREREG-168.md).
