@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–151, including these two files.
+The combined check.sh now covers phases 01–152, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and fifty-one phases can be checked together with
+degrees at ramified places. All one hundred and fifty-two phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–151 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–152 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -3234,5 +3234,25 @@ number of prime factors, not their size. That points to something counted
 by ω, such as the 2-rank of the class group (ω − 1 for the narrow group, by
 genus theory), rather than to local factors at small primes. It is an open
 question here, not tested.
+
+## 152 · The coefficient and the unit's norm (no link at this power)
+
+[Pre-registered](PREREG-152.md). Within fixed ω, the sign of N(ε_d)
+separates two 2-ranks of the ordinary class group. Narrow and ordinary
+groups agree iff N(ε_d) = −1. The sign is read from the parity of the
+continued-fraction step count, which agrees per d with the exact script on
+d ≤ 2·10⁵. Held-out 10⁸ < d ≤ 1.5·10⁸ (5,066,092 d;
+[eisenstein_norm_1p5e8.txt](eisenstein_norm_1p5e8.txt)):
+
+| ω | N(ε) = +1 | N(ε) = −1 | difference |
+|---|---|---|---|
+| 2 | 0.175 ± 0.009 (1,238,545 d) | 0.186 ± 0.015 (495,737 d) | −0.62 SE |
+| 3 | 0.203 ± 0.009 (1,499,467 d) | 0.242 ± 0.024 (185,090 d) | −1.52 SE |
+| 4 | 0.257 ± 0.012 | 0.262 ± 0.065 | −0.08 SE |
+
+Both registered differences are within 2 SE, so the ordinary-class-group link
+is not supported at this power. The ω trend replicates a third time (0.153,
+0.18, 0.21, 0.26, 0.34). What carries it is still unknown. Neither the size of
+the prime factors (§151) nor the 2-rank split (§152) shows an effect.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

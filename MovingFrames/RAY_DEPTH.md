@@ -2,7 +2,7 @@
 
 For the same questions in ℤ[ω], ℤ[√−2] and ℤ[√2], see [RINGS.md](RINGS.md).
 
-A standalone summary of phases 21–24 and 63–151. Every statement marked
+A standalone summary of phases 21–24 and 63–152. Every statement marked
 **proved** is a Lean theorem checked with only the standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`). Statements marked
 **measured** are computations, not proofs, and **conjectural** marks a
@@ -180,7 +180,8 @@ r(p) | B/4.
   primes (§149). The share falls steadily with ω(d): c_ω = 0.150, 0.172,
   0.227, 0.281, 0.342 for ω = 1..5 (§150; the registered ω = 1 → 2 step was
   +1.8 SE, short of 2). It tracks the count of prime factors, not their size
-  (§151: d divisible by 3 is no different, −0.4 SE). Unit-Wieferich primes below 4·10⁹
+  (§151: d divisible by 3 is no different, −0.4 SE), and not the unit's norm
+  either (§152: within ω = 2, 3, −0.6 and −1.5 SE). Unit-Wieferich primes below 4·10⁹
   in the 30 rings: 64 against λ = 73.0, controls exact (§142). A suspected
   shortfall (§143) was retired on 1,767 fresh rings: ratio 0.979, −1.2 SE
   (§144).
@@ -223,4 +224,4 @@ r(p) | B/4.
   * quartic reciprocity in Lean, the one classical input to the quartic law.
 
 Pre-registrations with outcomes and failed attempts:
-[PREREG-63](PREREG-63.md) … [PREREG-151](PREREG-151.md).
+[PREREG-63](PREREG-63.md) … [PREREG-152](PREREG-152.md).

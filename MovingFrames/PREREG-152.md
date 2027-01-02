@@ -16,3 +16,8 @@ Held-out range: 10⁸ < d ≤ 1.5·10⁸.
   support an ordinary-class-group link. If both differences are within 2 SE,
   the link is not supported at this power. In between is inconclusive.
 * No direction is predicted.
+
+## Outcome (recorded after the run)
+
+* **P255: link not supported.** The differences (+1 minus −1) are −0.62 SE
+  (ω = 2) and −1.52 SE (ω = 3), both within 2 SE. ω = 4 gives −0.08 SE.
