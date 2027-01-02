@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–175, including these two files.
+The combined check.sh now covers phases 01–176, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and seventy-five phases can be checked together with
+degrees at ramified places. All one hundred and seventy-six phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–175 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–176 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2870,7 +2870,7 @@ computed, nothing else about ε is needed. The maximal-depth share, about
 absorbs most of G. Whether an averaged constant exists (it would couple
 to Artin's problem for ε) is not addressed.
 
-**Summary of §139–§175.** [EISENSTEIN.md](EISENSTEIN.md) collects the
+**Summary of §139–§176.** [EISENSTEIN.md](EISENSTEIN.md) collects the
 Eisenstein-discriminant thread.
 
 **Summary of §121–§136.** [RINGS.md](RINGS.md) collects the five-ring
@@ -3780,5 +3780,16 @@ Exploratory, after the run, on the same data: β by sub-range is 1.10, 1.35,
 6·10⁸ data. Each has a 68% half-width of about 0.13. There is no monotone
 drift, so the idea that β > 1 comes from a fading lower-order term is not
 supported. The excess looks steady at about 1.2–1.3, but that is not tested.
+
+## 176 · Forced cubes in Lean (proved)
+
+[Pre-registered](PREREG-176.md). [Phase176.lean](Phase176.lean):
+`cube_of_coprime` shows that in a finite group of order prime to 3 every
+element is a cube (via Mathlib's `powCoprime`). `zmod_unit_cube` shows that
+every unit of ZMod p is a cube when p ≡ 2 mod 3. This is the fact behind the
+"forced cubes carry nothing" step of §165–§166, as far as the ℤ/p case
+goes. The norm-(±1) subgroups of 𝔽_{ℓ²}* used there are not formalised.
+Axioms: propext, Classical.choice, Quot.sound. 1 failed compile (argument
+order of `powCoprime`) against a budget of 3.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

@@ -1,4 +1,4 @@
-# Eisenstein discriminants: what phases 139–175 found
+# Eisenstein discriminants: what phases 139–176 found
 
 For squarefree d ≡ 5 mod 8, ℤ[√d] has unit index 1 or 3 in O_K. Index 1
 holds exactly when d is an **Eisenstein discriminant**: the fundamental unit
@@ -80,7 +80,8 @@ and 0.148 are empirical, and their numbers are source-reported here.
   lowers the share: −0.0106 at ℓ = 5, falling to −0.0063 at 43, all beyond
   −14 SE. The dose over {7, 13, 19, 31} is 0.3290, 0.3244, 0.3167, 0.2967.
   Forced cubes (ramified, or inert ℓ ≡ 1 mod 3) carry nothing, so this is
-  not the ω mechanism.
+  not the ω mechanism. The group fact behind "forced" is in Lean
+  (`cube_of_coprime`, `zmod_unit_cube`, §176).
 
 * **It fades.** The slope per cube is −0.0148 at d ~ 5·10⁶ and −0.0065 at
   d ~ 3.5·10⁸ (§167). That rules out a constant effect (16.5 SE). The implied
@@ -127,4 +128,4 @@ relates unit residues to Scholz's theorem. It has not been read.
   (§159), and whether the step/slope difference of §157–§158 is the same
   phenomenon.
 
-Pre-registrations: [PREREG-139](PREREG-139.md) … [PREREG-175](PREREG-175.md).
+Pre-registrations: [PREREG-139](PREREG-139.md) … [PREREG-176](PREREG-176.md).

@@ -10,3 +10,9 @@ Statements for [Phase176.lean](Phase176.lean):
 
 Budget: 3 failed compiles. Kill: not axiom-clean (beyond propext,
 Classical.choice, Quot.sound) within budget.
+
+## Outcome (recorded after the run)
+
+* Both theorems are proved, with axioms propext, Classical.choice, Quot.sound.
+* 1 failed compile: the coprimality argument of `powCoprime` was the wrong
+  way round.
