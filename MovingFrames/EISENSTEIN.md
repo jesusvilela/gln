@@ -41,6 +41,19 @@ local-factor treatment of the Eisenstein secondary term. A candidate source
 for ring-versus-field local factors, not yet read, is
 [The Geometry of Secondary Terms in Arithmetic Statistics](https://dash.harvard.edu/server/api/core/bitstreams/81b3084d-cfeb-47b1-8440-e84771fda6b3/content).
 
+Cross-check (2027-01-02): the ratio was rederived from
+[Bhargava–Shankar–Tsimerman](https://arxiv.org/abs/1005.0672). Lemma 18
+(read verbatim) gives the main density of a partially ramified maximal
+prime as (p−1)²(p+1)/p⁴. Section 7 gives the second-order density (only a
+helper's summary was read, not the page itself). Normalised by the
+unconditioned totals, the ratio is (1+x)²(1−x)(1−p^{−3})/((1−p^{−5/3})(1−p^{−2})).
+This equals the Taniguchi–Thorne r(p) identically, agreeing to 10⁻¹⁵ for
+3 ≤ p < 2000. So BST offers no other field ratio at odd p that could give
+β ≠ 1. The Eisenstein condition involves the order ℤ[√d] of conductor 2,
+so any ring-versus-field correction sits at p = 2. That would change A, not
+the per-prime exponent. The Harvard thesis was not readable (bot
+protection).
+
 A and the exponent are fitted, not derived. What has not been derived:
 
 * the step from cubic-field counts to the Eisenstein share;
