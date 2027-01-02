@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–135, including these two files.
+The combined check.sh now covers phases 01–136, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and thirty-five phases can be checked together with
+degrees at ramified places. All one hundred and thirty-six phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–135 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–136 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2870,7 +2870,7 @@ computed, nothing else about ε is needed. The maximal-depth share, about
 absorbs most of G. Whether an averaged constant exists (it would couple
 to Artin's problem for ε) is not addressed.
 
-**Summary of §121–§133.** [RINGS.md](RINGS.md) collects the four-ring
+**Summary of §121–§136.** [RINGS.md](RINGS.md) collects the five-ring
 picture in one place: the roots-of-unity principle, what is proved in Lean,
 the per-prime model and its tests, and what remains open.
 
@@ -2919,5 +2919,32 @@ proved for every d and every unit of norm −1 (ε = 1+√2 in particular).
 The rest of that step, that 2 | [G : H_p] exactly when p ≡ 1 mod 8, still
 uses the 2-adic valuation of p − 1 and is not formalised. It compiled
 first time, with standard axioms only.
+
+## 136 · ℤ[√3]: a unit of norm +1 (held)
+
+[Pre-registered](PREREG-136.md). In ℤ[√3], ε = 2+√3 = (1+√3)²/2 has norm
++1, so its square class in G depends on (2/p): ε is a square iff
+(2/p) = −1 at inert p and (2/p) = +1 at split p. With 4 | n, the 2-part
+of G/⟨−1, ε⟩ is nontrivial iff p ≡ 1 or 19 mod 24, not ℤ[√2]'s
+p ≡ 1 mod 8. Both rules have density 1/4, and the 3-part averages out
+across the two classes. So the predicted constant away from ℓ is again
+0.813752 ([real_constant3.py](real_constant3.py),
+[real_depth_d.py](real_depth_d.py)). Six new g, 10⁷ ≤ p < 4·10⁷
+(1,769,075 primes each):
+
+| g | N | maximal share | C(N) | deviation |
+|---|---|---|---|---|
+| 4+√3 | 13 | 0.813933 | 0.813809 | +0.42 SE |
+| 7+2√3 | 37 | 0.813845 | 0.813754 | +0.31 SE |
+| 1+2√3 | −11 | 0.813804 | 0.813746 | +0.20 SE |
+| 2+3√3 | −23 | 0.813936 | 0.813751 | +0.63 SE |
+| 8+√3 | 61 | 0.813928 | 0.813752 | +0.60 SE |
+| 10+3√3 | 73 | 0.813712 | 0.813752 | −0.14 SE |
+
+The exact rule, 2 | [G : H_p] iff p ≡ 1 or 19 mod 24, held at every prime
+for all six g. So ℤ[√2] and ℤ[√3] reach the same constant by different
+2-adic routes, and the cube bit of ε shows no bias even though
+ζ₃ ∈ Q(√3, i). The constant is heuristic (Artin-type), so no novelty is
+claimed.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

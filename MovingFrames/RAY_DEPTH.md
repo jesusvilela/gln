@@ -2,7 +2,7 @@
 
 For the same questions in ℤ[ω], ℤ[√−2] and ℤ[√2], see [RINGS.md](RINGS.md).
 
-A standalone summary of phases 21–24 and 63–135. Every statement marked
+A standalone summary of phases 21–24 and 63–136. Every statement marked
 **proved** is a Lean theorem checked with only the standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`). Statements marked
 **measured** are computations, not proofs, and **conjectural** marks a
@@ -161,7 +161,9 @@ r(p) | B/4.
   modulo the unit image H_p fits the same model with |H_p| computed per
   prime: ten comparisons within 1.23 SE (§133). A closed-form constant,
   (7/8)·∏_{q odd}(1 − 1/(q²(q−1))) = 0.813752 away from ℓ, fits six new g
-  on 10⁷ ≤ p < 4·10⁷ within 0.69 SE (§134).
+  on 10⁷ ≤ p < 4·10⁷ within 0.69 SE (§134). ℤ[√3], with a norm +1 unit,
+  reaches the same constant by a different 2-adic rule (p ≡ 1, 19 mod 24):
+  six g within 0.63 SE (§136).
 * The coprime factor 1, 2 or 4 occurs 1418, 678 and 966 times over 3062
   pairs with MN < 3000 ([factor_control.py](factor_control.py)).
 
@@ -201,4 +203,4 @@ r(p) | B/4.
   * quartic reciprocity in Lean, the one classical input to the quartic law.
 
 Pre-registrations with outcomes and failed attempts:
-[PREREG-63](PREREG-63.md) … [PREREG-135](PREREG-135.md).
+[PREREG-63](PREREG-63.md) … [PREREG-136](PREREG-136.md).

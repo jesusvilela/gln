@@ -24,3 +24,8 @@ to shift the constant: away from ℓ, C = 0.813752, the same as ℤ[√2].
   would move C by several percent, hundreds of SE.
 
 Kill: P224 or P225 failing.
+
+## Outcome (recorded after the run)
+
+* **P224 held:** +0.42, +0.31, +0.20, +0.63, +0.60, −0.14 SE (SE 0.000293).
+* **P225 held:** 0 exceptions for each of the six g.

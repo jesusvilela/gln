@@ -1,6 +1,6 @@
-# z = ḡ/g in four rings: what the roots of unity decide
+# z = ḡ/g in five rings: what the roots of unity decide
 
-A standalone summary of phases 121–135. It sits alongside
+A standalone summary of phases 121–136. It sits alongside
 [RAY_DEPTH.md](RAY_DEPTH.md) (ℤ[i]) and [QUARTIC_LAW.md](QUARTIC_LAW.md).
 **Proved** means a Lean theorem with the standard axioms only; **measured**
 means a pre-registered computation. Everything here is what classical
@@ -27,6 +27,7 @@ of z behaves like a fair random choice.
 | ℤ[ω] | sixth roots | square, cubic | cubic: 0 exceptions in 6,187,752 held-out cases (§124); no quartic law (§123) |
 | ℤ[√−2] | ±1 | square only | cube rates 0.325–0.342 in every class (§126) |
 | ℤ[√2] | ±1, plus infinitely many units | square only | §133 |
+| ℤ[√3] | ±1, plus infinitely many units | square only | §136 |
 
 The cubic law in ℤ[ω]: write g = ω^m·g₀ with g₀ ≡ ±1 mod 3, and let k be
 the cubic character of εp mod ℓ. Then z^{(p−ε)/3} = ω^j, with
@@ -66,6 +67,7 @@ parameter. Averaged over primes, it predicts:
 | full index distribution | 3+ω, 1+√−2 | χ² p = 0.988, 0.978; unconditioned χ² ≈ 5,400 and 50,000 (§129) |
 | mean and maximal share modulo units | ℤ[√2], five g | ten comparisons within 1.23 SE (§133) |
 | closed-form maximal constant C(N) | ℤ[√2], six new g, 10⁷ ≤ p < 4·10⁷ | within 0.69 SE; exact step 2 ∣ [G : H_p] ⟺ p ≡ 1 mod 8 with 0 exceptions (§134) |
+| the same constant | ℤ[√3], norm +1 unit, six g | within 0.63 SE; 2 ∣ [G : H_p] ⟺ p ≡ 1, 19 mod 24 with 0 exceptions (§136) |
 
 The "entanglement" is concrete. If ℓ | n, then εp ≡ 1 mod ℓ, so the laws
 force z to be a square (and a cube in ℤ[ω]). That is why, for 3+ω, an
@@ -91,4 +93,4 @@ three imaginary rings:
   independence for ε = 1+√2 (GRH-conditional at best).
 * Infinitely many Lucas–Wieferich primes in any of these rings.
 
-Pre-registrations: [PREREG-121](PREREG-121.md) … [PREREG-135](PREREG-135.md).
+Pre-registrations: [PREREG-121](PREREG-121.md) … [PREREG-136](PREREG-136.md).
