@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–153, including these two files.
+The combined check.sh now covers phases 01–154, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and fifty-three phases can be checked together with
+degrees at ramified places. All one hundred and fifty-four phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–153 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–154 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -3290,5 +3290,28 @@ d ≡ 5 mod 8, 3 ∤ d, 2·10⁴ < d ≤ 10⁶ (74,463 d;
 The direction fits the Breuer–Punch picture, in which the Eisenstein case
 adds a Z/3 to Cl(O) and interacts with the 3-torsion already present. No
 formula is derived here, and the proxy is indirect. No novelty is claimed.
+
+## 154 · More 3-torsion, fewer Eisenstein d (held)
+
+[Pre-registered](PREREG-154.md). Held-out squarefree d ≡ 5 mod 8, 3 ∤ d,
+10⁶ < d ≤ 3·10⁶ (151,976 d; [eisenstein_v3.py](eisenstein_v3.py),
+[eisenstein_v3_3e6.txt](eisenstein_v3_3e6.txt)), by v₃ of h(−3d):
+
+| v₃(h(−3d)) | d | Eisenstein share | c |
+|---|---|---|---|
+| 0 | 88,857 | 0.3209 ± 0.0016 | 0.14 ± 0.02 |
+| 1 | 40,934 | 0.3097 ± 0.0023 | 0.26 ± 0.03 |
+| 2 | 14,833 | 0.2976 ± 0.0038 | 0.40 ± 0.04 |
+| ≥ 3 | 7,352 | 0.2960 ± 0.0053 | 0.42 ± 0.06 |
+
+* **P258 held:** the §153 effect replicates, +6.5 SE in c.
+* **P259 held:** 9 | h(−3d) gives share 0.2971 against 0.3097 for
+  v₃ = 1 (+3.3 SE).
+
+There is a dose-response: the more 3-power in h(−3d), the less often d is
+Eisenstein, and c roughly triples from v₃ = 0 to v₃ ≥ 2. Through Scholz
+reflection this is a statement about the 3-part of Cl(Q(√d)). It fits the
+Ext¹-heuristic picture of Breuer–Punch (§2.3), but no formula is derived,
+so this is measured only.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

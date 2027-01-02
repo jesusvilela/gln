@@ -9,3 +9,8 @@ squarefree d ≡ 5 mod 8, 3 ∤ d, 10⁶ < d ≤ 3·10⁶
 * **P258 (replication):** c(3 | h) − c(3 ∤ h) > 3 SE.
 * **P259 (dose):** among d with 3 | h(−3d), the Eisenstein share for
   9 | h(−3d) is lower than for v₃(h) = 1, by more than 2 SE.
+
+## Outcome (recorded after the run)
+
+* **P258 held:** c = 0.138 (3 ∤ h) against 0.312 (3 | h), +6.54 SE.
+* **P259 held:** share 0.2971 (9 | h, 22,185 d) against 0.3097 (v₃ = 1), +3.31 SE.
