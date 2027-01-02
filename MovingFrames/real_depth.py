@@ -2,11 +2,12 @@
 G = norm-one elements mod p (cyclic, order n = p - (2/p)); H = <-1, eps^2>, eps = 1+sqrt2,
 the image of the norm-one units; r = order of z = conj(g)/g in G/H, m = |G/H| = n/h.
 Model (from p and eps only): z uniform in G given the square law (z square iff (N g / p) = 1,
-phase 131), pushed to G/H. Usage: real_depth.py model|run N a b"""
+phase 131), pushed to G/H. Usage: real_depth.py model|run N a b [LO]"""
 import sys
 from math import gcd
 from array import array
 mode, N, a, b = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4])
+LO = int(sys.argv[5]) if len(sys.argv) > 5 else 3      # phase 134: optional lower bound
 Ng = a*a - 2*b*b
 spf = array('I', [0]) * (N + 2)
 for i in range(2, N + 2):
@@ -42,11 +43,13 @@ def jac(x, n):
 f = lambda q, e: (q**(2*e+1) + 1) / ((q + 1) * q**(2*e))
 E2 = (3, 2)                                  # eps^2 = 3 + 2 sqrt2, norm 1
 S1 = S0 = T1 = T0 = So = So2 = 0.0; To = 0; cnt = 0
-for p in range(3, N + 1):
+bad2 = 0                                   # phase 134: exceptions to (2 | m iff p = 1 mod 8)
+for p in range(max(LO, 3), N + 1):
     if spf[p] != p or abs(Ng) % p == 0: continue
     n = p - (1 if p % 8 in (1, 7) else -1); F = fac(n)
     oe = order(E2, n, F, p); h = oe * 2 // gcd(oe, 2)            # |<-1, eps^2>| = lcm(2, ord eps^2)
     m = n // h; Fm = fac(m)
+    bad2 += (m % 2 == 0) != (p % 8 == 1)
     unc = 1.0
     for q, e in Fm.items(): unc *= f(q, e)
     inG2 = (n // 2) % h == 0                                        # H inside G^2
@@ -73,3 +76,4 @@ if mode == 'run':
     mo = So / cnt; se = ((So2 / cnt - mo * mo) / cnt) ** .5; po = To / cnt; sp = (pc * (1 - pc) / cnt) ** .5
     print(f'   observed mean {mo:.6f} (SE {se:.6f}): conditional {(mo-mc)/se:+.2f} SE, unconditional {(mo-mu)/se:+.2f} SE')
     print(f'   observed maximal {po:.6f}: conditional {(po-pc)/sp:+.2f} SE, unconditional {(po-pu)/sp:+.2f} SE')
+    print(f'   exceptions to (2 | m iff p = 1 mod 8): {bad2}')
