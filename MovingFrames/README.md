@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–172, including these two files.
+The combined check.sh now covers phases 01–173, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and seventy-two phases can be checked together with
+degrees at ramified places. All one hundred and seventy-three phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–172 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–173 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2870,7 +2870,7 @@ computed, nothing else about ε is needed. The maximal-depth share, about
 absorbs most of G. Whether an averaged constant exists (it would couple
 to Artin's problem for ε) is not addressed.
 
-**Summary of §139–§172.** [EISENSTEIN.md](EISENSTEIN.md) collects the
+**Summary of §139–§173.** [EISENSTEIN.md](EISENSTEIN.md) collects the
 Eisenstein-discriminant thread.
 
 **Summary of §121–§136.** [RINGS.md](RINGS.md) collects the five-ring
@@ -3718,5 +3718,16 @@ d₁ = gcd(A − 2, d) ([eisenstein_split.c](eisenstein_split.c),
 +0.0020 (+1.49 SE), the opposite sign from §171. **Kill fired.** The pooled
 orientation effect is +0.24 SE. The genus split of ε for d = pq has no
 detectable effect on the Eisenstein share, so it is not the ω mechanism.
+
+## 173 · 2-torsion beyond genus does not matter (killed)
+
+[Pre-registered](PREREG-173.md). Genus theory makes the narrow 2-rank exactly
+ω − 1; this holds on every d used, by assertion. On the §163 data (9·10⁶ <
+d ≤ 1.5·10⁷, 3 ∤ d; [eisenstein_two.py](eisenstein_two.py),
+[eisenstein_two_1p5e7.txt](eisenstein_two_1p5e7.txt)), extra 2-power at
+fixed ω (2^ω | h⁺, 4-rank > 0) changes the share by −0.0015 (−0.86 SE,
+pooled over ω = 2..5). **Kill fired.** So the ω trend is not "more 2-torsion
+lowers the share", the way 3-torsion does. It belongs to the genus part, or
+to ω itself.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

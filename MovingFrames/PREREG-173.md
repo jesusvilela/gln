@@ -10,3 +10,8 @@ Its Eisenstein bits were seen in §163; h⁺ mod 2^ω has not been analysed
 
 * **P295:** the pooled effect at fixed ω (ω = 2..5) is negative by more than 2 SE.
 * **Kill:** it is within 1 SE of 0, or positive.
+
+## Outcome (recorded after the run)
+
+* **Kill fired:** −0.0015 (−0.86 SE) pooled. The genus assertion held on every d.
+* The script's empty-pool crash on a small file was fixed afterwards. The output is unchanged.

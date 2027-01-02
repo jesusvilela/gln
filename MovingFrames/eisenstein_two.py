@@ -17,4 +17,4 @@ for w in range(1, 6):
     if w >= 2 and n[(w, 0)] > 300 and n[(w, 1)] > 300:
         a, b = E[(w, 0)]/n[(w, 0)], E[(w, 1)]/n[(w, 1)]; se = (a*(1-a)/n[(w, 0)] + b*(1-b)/n[(w, 1)])**.5
         num += (b - a)/se**2; den += 1/se**2
-print(f'pooled effect of extra 2-power at fixed omega: {num/den:+.4f} ({num/den*den**.5:+.2f} SE)')
+print(f'pooled effect of extra 2-power at fixed omega: {num/den:+.4f} ({num/den*den**.5:+.2f} SE)' if den else 'too few d for a pooled estimate')
