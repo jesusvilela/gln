@@ -10,3 +10,7 @@ Written 2027-01-02 at 6b1bf2101, before the proof.
   `conj_rel` to pass from π back to p.
 
 Kill: extra hypotheses needed.
+
+## Outcome (recorded after the run)
+
+* **P160 held**; compiled on the first attempt. Standard axioms only.

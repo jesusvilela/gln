@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–94, including these two files.
+The combined check.sh now covers phases 01–95, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All ninety-four phases can be checked together with
+degrees at ramified places. All ninety-five phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–94 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–95 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2173,5 +2173,17 @@ formalised. It is very likely known.
 This formalises the reciprocity-free half of the inert case of
 [QUARTIC_LAW.md](QUARTIC_LAW.md). What remains for the quartic law is
 quartic reciprocity itself, (g₀/−p)₄ = (−p/g₀)₄, which Mathlib lacks.
+
+## 95 · The split quartic reduction in Lean
+
+[Pre-registered](PREREG-95.md). [Phase95](Phase95.lean),
+`quartic_split`: for a prime p ≡ 1 mod 16 with p = π·π̄ (the data of
+`pi_setup`) and any g, a collision mod p at depth (p−1)/16 holds iff
+g^{(p−1)/4} ≡ ḡ^{(p−1)/4} mod π.
+
+With §94 this covers both halves of [QUARTIC_LAW.md](QUARTIC_LAW.md)
+up to quartic reciprocity. The remaining input, on both branches, is
+the classical law (α/β)₄ = (β/α)₄ for primary α, β, with sign +1
+here.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

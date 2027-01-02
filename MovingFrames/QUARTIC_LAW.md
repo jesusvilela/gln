@@ -1,9 +1,11 @@
 # The quartic law: a paper proof from Gauss's quartic reciprocity
 
-Status: **derived on paper, not formalised**, except for the inert
-reduction, which is the Lean theorem `quartic_inert` (Phase 94). It uses Gauss's quartic
+Status: **derived on paper, not formalised**, except for the two
+reductions: `quartic_inert` (Phase 94) and `quartic_split` (Phase 95) are
+Lean theorems. Only quartic reciprocity itself is taken on trust. It uses Gauss's quartic
 reciprocity law (Eisenstein's form) as a black box, and the step from π to
-p in the split case is taken from `lift_pi_gen` (Phase 78). Each reduction
+p in the split case is `lift_pi_gen` (Phase 78), now used inside
+`quartic_split`. Each reduction
 step was checked numerically (§92, §93).
 
 **Theorem.** Let ℓ = g·ḡ be a prime with ℓ ≡ 1 mod 4, and p ≠ ℓ an odd

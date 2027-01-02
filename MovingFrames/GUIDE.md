@@ -1,6 +1,6 @@
 # Reading guide
 
-Ninety-four short cycles are hard to review in order. This page says what
+Ninety-five short cycles are hard to review in order. This page says what
 the programme proves, which files carry it, and where to be sceptical.
 The [README](README.md) is the full chronological record.
 
@@ -39,6 +39,7 @@ and Quot.sound.
 | Lucas link | (g − ḡ) U_n = g^n − ḡ^n; p² ∣ U_n gives a collision mod p² | [`lucas_identity`, `lucas_coll`](Phase84.lean) |
 | Lucas–Wieferich equivalence | p² ∣ U_{p−ε} ⟺ collision mod p² at (p ∓ 1)/4 | [`lucas_wieferich_iff`](Phase85.lean) |
 | Inert quartic reduction | collision at (p+1)/16 ⟺ g^{(p²−1)/4} ≡ 1 mod p | [`quartic_inert`](Phase94.lean) |
+| Split quartic reduction | collision at (p−1)/16 ⟺ g^{(p−1)/4} ≡ ḡ^{(p−1)/4} mod π | [`quartic_split`](Phase95.lean) |
 | Recovery at 2+i | *if* the twisted tails agree for every ray character mod M, for local data of bounded degree, the chain counts at 2+i agree | [`rayChar_count`](Phase53.lean) |
 
 The last row is conditional. Its hypotheses, `LocalData` and the `SameTail`
@@ -62,7 +63,7 @@ global Langlands for GLₙ, and it does not touch `Challenge.lean`.
   above at every prime other than 2 and 5 (65–67), relate it across
   coprime moduli (68), and at prime powers (69–72), where 463 is exceptional; a square law (73–74)
   explains how often the prime bound is attained. [RAY_DEPTH.md](RAY_DEPTH.md)
-  summarises 63–94 in one page. These build on the recovery machinery of 07 to 17.
+  summarises 63–95 in one page. These build on the recovery machinery of 07 to 17.
 
 ## Superseded as results
 

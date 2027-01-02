@@ -1,6 +1,6 @@
 # The collision depth of Gaussian ray labels
 
-A standalone summary of phases 21–24 and 63–94. Every statement marked
+A standalone summary of phases 21–24 and 63–95. Every statement marked
 **proved** is a Lean theorem checked with only the standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`). Statements marked
 **measured** are computations, not proofs, and **conjectural** marks a
@@ -55,6 +55,7 @@ a prime p ≡ ±1 mod 4.
 |---|---|
 | If 2 divides B, then r(p) divides B/2 iff p ≡ ±1 mod 5 | [`square_law_seven`, `square_law_one`](Phase74.lean) |
 | Inert quartic reduction: at p ≡ 15 mod 16, r_ℓ(p) ∣ (p+1)/16 iff g^{(p²−1)/4} ≡ 1 mod p | [`quartic_inert`](Phase94.lean) |
+| Split quartic reduction: at p ≡ 1 mod 16, r_ℓ(p) ∣ (p−1)/16 iff g^{(p−1)/4} ≡ ḡ^{(p−1)/4} mod π | [`quartic_split`](Phase95.lean) |
 | For every split ℓ = gḡ: if 2 divides B, then r_ℓ(p) divides B/2 iff ℓ is a square mod p | [`gen_square_law_seven`, `gen_square_law_one`](Phase78.lean) |
 
 Together: r(M) is fixed by the depths at the primes dividing M, by whether
@@ -133,4 +134,4 @@ about log₅ p and B, and the square law says exactly when r(p) | B/2.
   * whether there are infinitely many primes like 463.
 
 Pre-registrations with outcomes and failed attempts:
-[PREREG-63](PREREG-63.md) … [PREREG-94](PREREG-94.md).
+[PREREG-63](PREREG-63.md) … [PREREG-95](PREREG-95.md).
