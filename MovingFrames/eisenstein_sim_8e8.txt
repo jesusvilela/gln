@@ -1,0 +1,20 @@
+== sim1_1
+model c = A exp(beta L): beta = 0.800 (68% range 0.710 .. 0.895), A = 0.1527, chi2 29.5 on 23 df; at beta = 1: chi2 34.0
+== sim1_2
+model c = A exp(beta L): beta = 1.060 (68% range 0.970 .. 1.150), A = 0.1369, chi2 15.7 on 23 df; at beta = 1: chi2 16.1
+== sim1_3
+model c = A exp(beta L): beta = 1.000 (68% range 0.915 .. 1.085), A = 0.1486, chi2 19.0 on 23 df; at beta = 1: chi2 19.0
+== sim128
+model c = A exp(beta L): beta = 1.115 (68% range 1.035 .. 1.195), A = 0.1514, chi2 29.5 on 23 df; at beta = 1: chi2 31.5
+seed 10: model c = A exp(beta L): beta = 0.950 (68% range 0.855 .. 1.040), A = 0.1414, chi2 23.6 on 23 df; at beta = 1: chi2 23.9
+seed 11: model c = A exp(beta L): beta = 1.095 (68% range 1.005 .. 1.185), A = 0.1358, chi2 18.7 on 23 df; at beta = 1: chi2 19.8
+seed 12: model c = A exp(beta L): beta = 1.070 (68% range 0.980 .. 1.160), A = 0.1396, chi2 22.3 on 23 df; at beta = 1: chi2 22.8
+seed 13: model c = A exp(beta L): beta = 0.980 (68% range 0.890 .. 1.070), A = 0.1453, chi2 21.3 on 23 df; at beta = 1: chi2 21.4
+seed 14: model c = A exp(beta L): beta = 0.900 (68% range 0.810 .. 0.990), A = 0.1462, chi2 17.9 on 23 df; at beta = 1: chi2 19.1
+seed 15: model c = A exp(beta L): beta = 1.000 (68% range 0.905 .. 1.090), A = 0.1402, chi2 17.5 on 23 df; at beta = 1: chi2 17.5
+seed 4: model c = A exp(beta L): beta = 0.895 (68% range 0.800 .. 0.985), A = 0.1488, chi2 29.6 on 23 df; at beta = 1: chi2 30.9
+seed 5: model c = A exp(beta L): beta = 0.870 (68% range 0.780 .. 0.955), A = 0.1519, chi2 18.3 on 23 df; at beta = 1: chi2 20.5
+seed 6: model c = A exp(beta L): beta = 0.940 (68% range 0.850 .. 1.030), A = 0.1486, chi2 21.4 on 23 df; at beta = 1: chi2 21.8
+seed 7: model c = A exp(beta L): beta = 1.045 (68% range 0.955 .. 1.130), A = 0.1413, chi2 34.8 on 23 df; at beta = 1: chi2 35.0
+seed 8: model c = A exp(beta L): beta = 0.930 (68% range 0.840 .. 1.025), A = 0.1464, chi2 14.0 on 23 df; at beta = 1: chi2 14.5
+seed 9: model c = A exp(beta L): beta = 0.915 (68% range 0.825 .. 1.005), A = 0.1496, chi2 29.3 on 23 df; at beta = 1: chi2 30.1

@@ -1,4 +1,4 @@
-# Eisenstein discriminants: what phases 139–184 found
+# Eisenstein discriminants: what phases 139–185 found
 
 For squarefree d ≡ 5 mod 8, ℤ[√d] has unit index 1 or 3 in O_K. Index 1
 holds exactly when d is an **Eisenstein discriminant**: the fundamental unit
@@ -35,6 +35,9 @@ at a prime that is partially ramified in a cubic field.
   3-torsion-free group was not decided (too little power). With 3.5 times
   the data it is decided (§184): pooled β₀ = 1.35, 2.2 half-widths above 1, and
   β₁ = 1.17. The excess is not a 3-torsion effect.
+* **Not an artefact.** On synthetic bits with true β = 1, the pipeline returns
+  0.963 ± 0.021 over 15 seeds, with a spread that matches the reported
+  half-widths (§185).
 
 How this relates to the literature: the abstract of
 [Breuer–Punch](https://arxiv.org/abs/2507.06579) calls the Eisenstein
@@ -190,4 +193,4 @@ relates unit residues to Scholz's theorem. It has not been read.
   (§159), and whether the step/slope difference of §157–§158 is the same
   phenomenon.
 
-Pre-registrations: [PREREG-139](PREREG-139.md) … [PREREG-184](PREREG-184.md).
+Pre-registrations: [PREREG-139](PREREG-139.md) … [PREREG-185](PREREG-185.md).

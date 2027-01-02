@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–184, including these two files.
+The combined check.sh now covers phases 01–185, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and eighty-four phases can be checked together with
+degrees at ramified places. All one hundred and eighty-five phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–184 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–185 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2870,7 +2870,7 @@ computed, nothing else about ε is needed. The maximal-depth share, about
 absorbs most of G. Whether an averaged constant exists (it would couple
 to Artin's problem for ε) is not addressed.
 
-**Summary of §139–§184.** [EISENSTEIN.md](EISENSTEIN.md) collects the
+**Summary of §139–§185.** [EISENSTEIN.md](EISENSTEIN.md) collects the
 Eisenstein-discriminant thread.
 
 **Summary of §121–§136.** [RINGS.md](RINGS.md) collects the five-ring
@@ -3966,5 +3966,27 @@ and if anything larger, in d where 3 ∤ h(−3d), and so also 3 ∤ h(d)
 (Scholz). There the Eisenstein condition comes down to the 3-adic cube
 condition ε⁸ ≡ 1 mod 9 (§150s). 3-torsion sets A, which is 2.4 times
 larger when 3 | h(−3d), and leaves β essentially unchanged.
+
+## 185 · The estimator on synthetic bits: no upward bias (two predictions failed as worded)
+
+[Pre-registered](PREREG-185.md). The real d, ω and L from the §182 range were
+kept (1.6·10⁷ d). Every Eisenstein bit was redrawn with P(E) = 1/3 −
+0.143·exp(βL)·d^{−1/6}, and the §175 pipeline was run
+([eisenstein_sim.py](eisenstein_sim.py),
+[eisenstein_sim_8e8.txt](eisenstein_sim_8e8.txt)).
+
+* **P314 failed as worded:** with true β = 1, seeds 1–3 gave 0.80, 1.06 and
+  1.00. Seed 1 is 2.2 half-widths low; the mean, 0.95, is within 0.1.
+* **P315 failed narrowly:** with true β = 1.28 on seed 1, the fit gave 1.115,
+  2.06 half-widths low. This is the same random stream as the low seed-1
+  draw above.
+* **Calibration (exploratory, after the failures):** twelve more seeds at
+  β = 1 (4–15). Over all 15, the fitted β has mean 0.963 ± 0.021 and SD
+  0.083. The SD matches the reported Δχ² = 1 half-width (about 0.085). So
+  the half-widths are honest, and seed 1 is a 2-σ draw.
+
+The bias of the estimator, if any, is slightly downward (−0.04 ± 0.02), not
+upward. The measured β ≈ 1.25–1.35 of §175–§184 is therefore not a
+pipeline artefact. If anything it is slightly underestimated.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

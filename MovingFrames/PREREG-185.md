@@ -14,3 +14,12 @@ A = 0.143 is the §182 fitted value. Seeds are 1, 2 and 3.
   (seed 1).
 * If P314 fails with fitted β near 1.25, the excess is an artefact, and
   §175–§184 are reinterpreted.
+
+## Outcome (recorded after the run)
+
+* **P314 failed as worded:** seed 1 gave 0.800 (−2.2 half-widths); seeds 2
+  and 3 gave 1.060 and 1.000; the mean of the three is within 0.1.
+* **P315 failed:** 1.115 against 1.28 (−2.06 half-widths; same random stream
+  as seed 1).
+* Exploratory: over 15 seeds at β = 1, the mean is 0.963 ± 0.021 and the SD
+  is 0.083.
