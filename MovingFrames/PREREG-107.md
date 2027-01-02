@@ -22,3 +22,11 @@ Prediction, with A₃ = ∏_{q ≥ 3}(1 − 1/(q(q−1))) = 0.747912:
   There are no exceptions; this follows from §106 plus the square law.
 
 Kill: P177 outside 4 SE for either sample, or any P178 exception.
+
+## Outcome (recorded immediately after the runs, before any diagnosis)
+
+* **P177 killed for ℓ = 5:** 379,507 of 664,577 primes below 10⁷ had
+  r = B, a proportion of 0.57105 against 0.56093 predicted, **+16.6 SE**.
+  The eleven other ℓ pooled (863,456 primes below 10⁶) gave 0.56183,
+  +1.67 SE, inside the bound.
+* **P178 held:** 0 exceptions in both samples.
