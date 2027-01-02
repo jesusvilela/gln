@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–105, including these two files.
+The combined check.sh now covers phases 01–106, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and five phases can be checked together with
+degrees at ramified places. All one hundred and six phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–105 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–106 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2344,5 +2344,23 @@ for v ≥ 4. [unit_random.py](unit_random.py) gives χ² p-values of 0.97,
 of §100–§103 plus independent fair bits beyond the fourth power. This
 explains, for example, the ≈ 1/6 : 1/6 : 2/3 split of §99. A fit is not a
 proof that the bits are independent.
+
+## 106 · ρ/r = gcd(ρ, 4), proved (Lean)
+
+[Pre-registered](PREREG-106.md). [Phase106.lean](Phase106.lean) turns
+the §100 identity from a checked derivation into a theorem:
+
+* `pow_mul_eq_one_iff`: in any monoid, x^(m·k) = 1 iff
+  orderOf x / gcd(orderOf x, m) ∣ k (for m > 0).
+* `coll_iff_order`: for q : ℤ[i] →+* R into a field with q(i)² = −1 and
+  q(g) ≠ 0, a collision at depth j exists iff ρ / gcd(ρ, 4) ∣ j, where
+  ρ = orderOf(q(ḡ)/q(g)).
+* `coll_least`: the least collision depth is ρ / gcd(ρ, 4). So the unit
+  there has order gcd(ρ, 4).
+
+Cyclicity is not needed. The four units are the fourth roots of unity in
+a domain, which is Phase 94's `coll_iff_pow_four`. There were 2 failed
+compiles, both on the arithmetic lemma. All three theorems use only the
+standard axioms.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

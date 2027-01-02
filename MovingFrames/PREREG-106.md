@@ -12,3 +12,10 @@ Written 2027-01-02 at 8e964cb64, before any Lean is written.
   setting cleanly, (a) alone is reported and (b) is left open.
 
 Kill: budget exhausted without (a).
+
+## Outcome (recorded after the proof)
+
+* **P176 held:** (a) `pow_mul_eq_one_iff` and (b) `coll_iff_order` and
+  `coll_least`, all with [propext, Classical.choice, Quot.sound].
+* 2 failed compiles (both on rewriting inside `Nat.gcd`), within the
+  budget of 6.
