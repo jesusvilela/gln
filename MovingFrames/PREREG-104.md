@@ -13,3 +13,11 @@ Classical octic results depend on the representation p = c² + d²
   and is reported as such.
 
 Kill: P174 exceptions.
+
+## Outcome (recorded after the run)
+
+* **Q3:** no rule. All eight classes were at 0.48–0.53 (5,447 primes).
+* **P174:** vacuous.
+* Post hoc, not pre-registered: p = x² + 2y² by (|x| mod 5, |y| mod 5,
+  y mod 8) was also flat (0.47–0.54). That code was run inline and not
+  kept.

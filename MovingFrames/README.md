@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–103, including these two files.
+The combined check.sh now covers phases 01–104, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and three phases can be checked together with
+degrees at ramified places. All one hundred and four phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–103 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–104 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2320,5 +2320,16 @@ a direct computation of ρ and r for twelve g and all p < 10⁶. There were
 **825,099 determined cases and no exceptions**. The undetermined share is
 12.5% per g, the expected ½ · ½ · ½. The §99 table was measured for
 ℓ = 5 only; this tests the theory on the eleven other ℓ as well.
+
+## 104 · The octic bit and p = c² + d² (measured, negative)
+
+[Pre-registered](PREREG-104.md). For ℓ = 5 there are 5,447 split primes
+p < 5·10⁶ with p ≡ 1 mod 32 and p ≡ 1 mod 5, where z is a fourth power
+and 8 | B. Among them, the eighth-power bit showed no dependence on
+(|c| mod 5, |d| mod 5, d mod 16) for p = c² + d²: all eight classes lie at
+0.48–0.53 ([octic_cd.py](octic_cd.py)). A post hoc look at p = x² + 2y²,
+by (|x| mod 5, |y| mod 5, y mod 8), was equally flat (0.47–0.54). The
+representation-based rule that Q3 asked about was not found, so P174 is
+vacuous. This does not exclude a rule in other variables.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
