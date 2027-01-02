@@ -1,0 +1,4 @@
+v3 0: 171722 primes, 55908 Eisenstein, share 0.3256, c = 0.110 +- 0.016
+v3 1: 81178 primes, 25820 Eisenstein, share 0.3181, c = 0.216 +- 0.023
+v3 2+: 45170 primes, 14356 Eisenstein, share 0.3178, c = 0.219 +- 0.030
+alpha = 0.1174 +- 0.0150, gamma = 0.0657 +- 0.0160

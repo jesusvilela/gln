@@ -8,3 +8,9 @@ squarefree d). Range: primes p ≡ 5 mod 8, 10⁶ < p ≤ 2·10⁷
 
 * **P264:** γ among primes is positive by more than 3 SE.
 * **P265:** γ among primes is within 2.5 SE of 0.120.
+
+## Outcome (recorded after the run)
+
+* **P264 held:** γ = 0.0657 ± 0.0160 (+4.1 SE).
+* **P265 failed:** −3.4 SE from 0.120 (−2.7 SE counting the §156 error as well).
+* Cells: c = 0.110, 0.216, 0.219, a step rather than a slope.

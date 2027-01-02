@@ -1,6 +1,6 @@
 # z = ḡ/g in five rings: what the roots of unity decide
 
-A standalone summary of phases 121–156. It sits alongside
+A standalone summary of phases 121–157. It sits alongside
 [RAY_DEPTH.md](RAY_DEPTH.md) (ℤ[i]) and [QUARTIC_LAW.md](QUARTIC_LAW.md).
 **Proved** means a Lean theorem with the standard axioms only; **measured**
 means a pre-registered computation. Everything here is what classical
@@ -90,6 +90,7 @@ parameter. Averaged over primes, it predicts:
 | the same by v₃(h(−3d)) | 151,976 d, 10⁶ < d ≤ 3·10⁶ | share 0.321, 0.310, 0.298, 0.296 for v₃ = 0, 1, 2, ≥ 3; replication +6.5 SE, dose step +3.3 SE (§154) |
 | joint ω + v₃ model, coefficients fixed | 113,779 fresh d, 3·10⁶ < d ≤ 4.5·10⁶ | χ² 14.4 on 13 cells (p 0.35); ω-only 36.5; v₃-only 17.1, so ω adds less than registered (§155) |
 | ω and v₃ at d ~ 10⁸ | 1,215,866 d, 10⁸ < d ≤ 1.16·10⁸ | ω slope 0.037 ± 0.010 unchanged by v₃ (independent); v₃ slope 0.120 ± 0.012 (§156) |
+| 3-torsion among primes | 298,070 primes, 10⁶ < p ≤ 2·10⁷ | c = 0.110, 0.216, 0.219 for v₃ = 0, 1, ≥ 2: a step; slope 0.066 ± 0.016, 3.4 SE below §156 (§157) |
 | fourth-power bit of u, given a square and 4 ∣ n | 30 d ≤ 50 | 1/2 within 1.06 SE (§139) |
 
 The "entanglement" is concrete. If ℓ | n, then εp ≡ 1 mod ℓ, so the laws
@@ -121,4 +122,4 @@ three imaginary rings:
   It is not a 3-torsion proxy: at d ~ 10⁸ its slope is the same with or
   without v₃(h(−3d)) (§156).
 
-Pre-registrations: [PREREG-121](PREREG-121.md) … [PREREG-156](PREREG-156.md).
+Pre-registrations: [PREREG-121](PREREG-121.md) … [PREREG-157](PREREG-157.md).

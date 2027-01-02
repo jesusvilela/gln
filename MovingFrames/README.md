@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–156, including these two files.
+The combined check.sh now covers phases 01–157, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and fifty-six phases can be checked together with
+degrees at ramified places. All one hundred and fifty-seven phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–156 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–157 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -3364,5 +3364,28 @@ This resolves §155's question. The additive model fits at both sizes
 role was a power issue at the smaller range. Neither slope is derived.
 Exploratory: the §154 coefficients, held fixed, score χ² 27.0 on these 15
 cells (p ≈ 0.03). That fits a size-dependent ω slope, which is not yet tested.
+
+## 157 · The 3-torsion effect among primes (one prediction failed)
+
+[Pre-registered](PREREG-157.md). For primes p ≡ 5 mod 8,
+10⁶ < p ≤ 2·10⁷ (298,070 primes; [eisenstein_v3p.py](eisenstein_v3p.py),
+[eisenstein_v3_primes_2e7.txt](eisenstein_v3_primes_2e7.txt)):
+
+| v₃(h(−3p)) | primes | Eisenstein share | c |
+|---|---|---|---|
+| 0 | 171,722 | 0.3256 | 0.110 ± 0.016 |
+| 1 | 81,178 | 0.3181 | 0.216 ± 0.023 |
+| ≥ 2 | 45,170 | 0.3178 | 0.219 ± 0.030 |
+
+* **P264 held:** the linear slope γ = 0.066 ± 0.016 is positive (+4.1 SE).
+  So 3-torsion matters for primes too, where ω is fixed.
+* **P265 failed:** γ is 3.4 SE below the §156 value of 0.120.
+
+Among primes the effect looks like a step, not a slope. v₃ = 1 and v₃ ≥ 2
+are equal (0.216 against 0.219), and the step from v₃ = 0 is about 0.11.
+That matches the first step for all d (§154: 0.14 → 0.26). The linear model
+of §155–§156 therefore overstates the dose for primes, and maybe for all d.
+§154's v₃ = 2 cell (0.40) suggested a dose there, so the two strata may
+differ. It is open, and now a question of model form rather than of sign.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
