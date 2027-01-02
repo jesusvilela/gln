@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–148, including these two files.
+The combined check.sh now covers phases 01–149, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and forty-eight phases can be checked together with
+degrees at ramified places. All one hundred and forty-nine phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–148 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–149 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -3161,5 +3161,24 @@ count. On the held-out 2·10⁷ < d ≤ 2·10⁸ (18,237,827 d, 5,901,042 Eisens
 A single d^{−1/6} term is not the whole story at these sizes. This matches
 the O(x^{2/3+ε}) error in the Bhargava–Shankar–Taniguchi–Thorner–Tsimmerman
 count that Breuer–Punch cite (source-reported). No novelty is claimed.
+
+## 149 · Eisenstein primes (held)
+
+[Pre-registered](PREREG-149.md). Breuer–Punch fit primes p ≡ 5 mod 8
+separately: 1/3 − 0.148/p^{1/6} (§3.2 eq. (6), source-reported). On the
+held-out primes 10⁶ < p ≤ 2·10⁸ (2,750,174 primes, 896,262 Eisenstein,
+share 0.3259; [eisenstein_primes_2e8.txt](eisenstein_primes_2e8.txt),
+`eisenstein_fast.c --primes`):
+
+* −0.27 SE from the prime formula (P249 held).
+* The squarefree coefficient 0.201 is rejected by +9.1 SE (P250 held), and
+  flat 1/3 by −26 SE.
+* Fitted coefficient 0.1495 ± 0.0057. The four bins give 0.146, 0.150,
+  0.147, 0.159.
+
+Unlike §148, the single-term fit already holds at these sizes for primes.
+The prime share is closer to 1/3 than the squarefree share. A heuristic
+reading is that composite d carry larger 3-parts of the class group, but
+that was not tested here. This is a replication, so no novelty is claimed.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
