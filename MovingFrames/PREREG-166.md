@@ -17,3 +17,11 @@ Fresh range: squarefree d ≡ 5 mod 8, 3·10⁸ < d ≤ 4·10⁸.
   3 SE below k = 0.
 * **P283 (forced cubes carry no information):** at fixed ω, having a prime
   factor ≡ 1 mod 3 changes the share by less than 2 SE (pooled).
+
+## Outcome (recorded after the run)
+
+* **P280 held** (−20.0 … −14.0 SE). **P281 held** (−21.9, −19.7, −17.7 SE).
+* **P282 held:** 0.3290 > 0.3244 > 0.3167 > 0.2967; k = 2 at −24.3 SE.
+* **P283 held:** −0.27 SE pooled.
+* Deviation: eisenstein_cube2.c always prints per-d lines; the `--list`
+  wording in its comment is vestigial.

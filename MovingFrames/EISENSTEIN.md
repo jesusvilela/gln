@@ -1,4 +1,4 @@
-# Eisenstein discriminants: what phases 139–165 found
+# Eisenstein discriminants: what phases 139–166 found
 
 For squarefree d ≡ 5 mod 8, ℤ[√d] has unit index 1 or 3 in O_K. Index 1
 holds exactly when d is an **Eisenstein discriminant**: the fundamental unit
@@ -75,6 +75,13 @@ and 0.148 are empirical, and their numbers are source-reported here.
   share as much as being a cube at 3 (§165, 7.6·10⁶ fresh d; the registered
   tame control failed). The Eisenstein condition is itself "ε is a cube mod 2".
 
+* **Every informative cube condition.** On 10⁷ fresh d (§166), ε being a
+  cube at each of 3, 5, 7, 11, 13, 17, 19, 31, 37, 43 (where nontrivial)
+  lowers the share: −0.0106 at ℓ = 5, falling to −0.0063 at 43, all beyond
+  −14 SE. The dose over {7, 13, 19, 31} is 0.3290, 0.3244, 0.3167, 0.2967.
+  Forced cubes (ramified, or inert ℓ ≡ 1 mod 3) carry nothing, so this is
+  not the ω mechanism.
+
 ## Literature (§164)
 
 Breuer–Punch: #Cl(ℤ[√d]) = 3·h(d) exactly for Eisenstein d, and cubic
@@ -87,8 +94,8 @@ relates unit residues to Scholz's theorem. It has not been read.
 
 ## Open
 
-* Whether all local cube conditions on ε (including those forced at ℓ | d,
-  a candidate for the ω trend) lower the share, and why.
+* Why local cube conditions at 2 and at ℓ are anti-correlated across d, and
+  whether the bias fades like d^{−1/6}.
 * Why ω(d) matters, and whether its slope shrinks with d (0.057 at ~2·10⁶,
   0.037 at ~10⁸).
 * Why 3-torsion acts as a step for primes but a slope for composite d.
@@ -96,4 +103,4 @@ relates unit residues to Scholz's theorem. It has not been read.
   (§159), and whether the step/slope difference of §157–§158 is the same
   phenomenon.
 
-Pre-registrations: [PREREG-139](PREREG-139.md) … [PREREG-165](PREREG-165.md).
+Pre-registrations: [PREREG-139](PREREG-139.md) … [PREREG-166](PREREG-166.md).

@@ -1,0 +1,21 @@
+l 3: not cube 5103134 share 0.3286; cube 2495972 share 0.3206; diff -0.0080 (-22.18 SE)
+l 5: not cube 2842517 share 0.3294; cube 1379233 share 0.3188; diff -0.0106 (-21.92 SE)
+l 7: not cube 2983579 share 0.3290; cube 1449209 share 0.3196; diff -0.0095 (-20.02 SE)
+l 11: not cube 3122889 share 0.3289; cube 1521035 share 0.3198; diff -0.0091 (-19.68 SE)
+l 13: not cube 3163604 share 0.3287; cube 1540590 share 0.3203; diff -0.0084 (-18.32 SE)
+l 17: not cube 3215538 share 0.3286; cube 1569084 share 0.3205; diff -0.0081 (-17.71 SE)
+l 19: not cube 3234479 share 0.3281; cube 1578273 share 0.3202; diff -0.0079 (-17.49 SE)
+l 31: not cube 3294624 share 0.3280; cube 1613112 share 0.3206; diff -0.0074 (-16.53 SE)
+l 37: not cube 3310461 share 0.3278; cube 1622301 share 0.3213; diff -0.0065 (-14.61 SE)
+l 43: not cube 3321450 share 0.3278; cube 1629497 share 0.3216; diff -0.0063 (-13.98 SE)
+k 0: 5214395 d, share 0.3290
+k 1: 3781859 d, share 0.3244
+k 2: 1013122 d, share 0.3167
+k 3+: 122753 d, share 0.2967
+k>=2 vs k=0: k=2 -24.27 SE, k=3+ -24.49 SE
+omega 1: no prime = 1 mod 3: 635682 share 0.3274; has one: 635232 share 0.3269; diff -0.58 SE
+omega 2: no prime = 1 mod 3: 1005303 share 0.3271; has one: 2357769 share 0.3275; diff +0.74 SE
+omega 3: no prime = 1 mod 3: 609518 share 0.3257; has one: 2773983 share 0.3253; diff -0.58 SE
+omega 4: no prime = 1 mod 3: 175714 share 0.3230; has one: 1480685 share 0.3229; diff -0.11 SE
+omega 5: no prime = 1 mod 3: 24956 share 0.3245; has one: 433287 share 0.3208; diff -1.23 SE
+pooled effect of a prime factor = 1 mod 3 at fixed omega: -0.0001 (-0.27 SE)

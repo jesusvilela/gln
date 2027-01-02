@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–165, including these two files.
+The combined check.sh now covers phases 01–166, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and sixty-five phases can be checked together with
+degrees at ramified places. All one hundred and sixty-six phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–165 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–166 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2870,7 +2870,7 @@ computed, nothing else about ε is needed. The maximal-depth share, about
 absorbs most of G. Whether an averaged constant exists (it would couple
 to Artin's problem for ε) is not addressed.
 
-**Summary of §139–§165.** [EISENSTEIN.md](EISENSTEIN.md) collects the
+**Summary of §139–§166.** [EISENSTEIN.md](EISENSTEIN.md) collects the
 Eisenstein-discriminant thread.
 
 **Summary of §121–§136.** [RINGS.md](RINGS.md) collects the five-ring
@@ -3570,5 +3570,35 @@ pattern: ε being a local cube at a prime makes ε ≡ 1 mod 2 (a cube at 2)
 less likely. A candidate link to the ω trend, untested: at ℓ | d, ε² ≡ N(ε)
 mod the prime above ℓ, which forces a cube when ℓ ≡ 1 mod 3. No mechanism
 is derived.
+
+## 166 · Every informative local cube condition lowers the share (held)
+
+[Pre-registered](PREREG-166.md). Fresh 3·10⁸ < d ≤ 4·10⁸ (10,131,129 d;
+[eisenstein_cube2.c](eisenstein_cube2.c), [eisenstein_cube2.py](eisenstein_cube2.py),
+[eisenstein_cube2_4e8.txt](eisenstein_cube2_4e8.txt)). A cube condition is
+counted only where it is nontrivial: ℓ ≡ 1 mod 3 split, ℓ ≡ 2 mod 3 inert,
+and at 3.
+
+| ℓ | 3 | 5 | 7 | 11 | 13 | 17 | 19 | 31 | 37 | 43 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| share change when ε is a cube | −0.0080 | −0.0106 | −0.0095 | −0.0091 | −0.0084 | −0.0081 | −0.0079 | −0.0074 | −0.0065 | −0.0063 |
+| SE | −22.2 | −21.9 | −20.0 | −19.7 | −18.3 | −17.7 | −17.5 | −16.5 | −14.6 | −14.0 |
+
+* **P280 held:** all six split ℓ are below −3 SE.
+* **P281 held:** the inert ℓ = 5, 11, 17 are too.
+* **P282 held:** with k = the number of ℓ ∈ {7, 13, 19, 31} at which ε is a
+  cube, the shares are 0.3290, 0.3244, 0.3167 and 0.2967 for k = 0, 1, 2, ≥ 3
+  (k = 2 at −24 SE).
+* **P283 held:** forced cubes carry no information. At fixed ω, a prime
+  factor ≡ 1 mod 3 changes nothing (−0.27 SE pooled). That rules out §165's
+  ramified-prime explanation of ω.
+
+So 3-torsion (§153–§163) was one instance. Being a cube at 2 (Eisenstein)
+is anti-correlated with being a cube at every other prime where that is a
+real condition. The effect shrinks as ℓ grows, from 0.0106 at 5 to 0.0063
+at 43. A guess, not tested: this is a secondary-term effect of the
+Kummer-field family K(ε^{1/3}), K = Q(√d, √−3). In that family, splitting at
+2 and at ℓ would be biased together, at a size that fades like d^{−1/6}. That
+would fit Stevenhagen's limit 1/3 with independence in the limit.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
