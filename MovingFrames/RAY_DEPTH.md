@@ -1,6 +1,6 @@
 # The collision depth of Gaussian ray labels
 
-A standalone summary of phases 21–24 and 63–129. Every statement marked
+A standalone summary of phases 21–24 and 63–130. Every statement marked
 **proved** is a Lean theorem checked with only the standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`). Statements marked
 **measured** are computations, not proofs, and **conjectural** marks a
@@ -59,6 +59,7 @@ a prime p ≡ ±1 mod 4.
 | The other rows of the unit-order table, given the fourth-power bit | [`gcd_two_of_square`, `gcd_four_of_square_even`, `gcd_one_of_fourth`](Phase117.lean) |
 | At every inert p, z is a fourth power iff g^((p²−1)/4) = 1 mod p | [`quartic_inert_all`](Phase121.lean) |
 | At every split p, z is a fourth power iff g^((p−1)/2) = ℓ^((p−1)/4) mod π | [`quartic_split_all`](Phase122.lean) |
+| In any ℤ[√d], at inert p: Frobenius is conjugation, and (ḡ/g)^((p+1)/2) = ℓ^((p−1)/2) | [`frob_star`, `square_law_inert_sqrtd`](Phase130.lean) |
 | For every split ℓ = gḡ: if 2 divides B, then r_ℓ(p) divides B/2 iff ℓ is a square mod p | [`gen_square_law_seven`, `gen_square_law_one`](Phase78.lean) (restated, redundantly, in [Phase114](Phase114.lean)) |
 | Quartic reduction, inert: at p ≡ 15 mod 16, r_ℓ(p) ∣ B/4 iff g^{(p²−1)/4} ≡ 1 mod p | [`quartic_inert`](Phase94.lean) |
 | Quartic reduction, split: at p ≡ 1 mod 16, r_ℓ(p) ∣ B/4 iff g^{(p−1)/4} ≡ ḡ^{(p−1)/4} mod π | [`quartic_split`](Phase95.lean) |
@@ -191,4 +192,4 @@ r(p) | B/4.
   * quartic reciprocity in Lean, the one classical input to the quartic law.
 
 Pre-registrations with outcomes and failed attempts:
-[PREREG-63](PREREG-63.md) … [PREREG-129](PREREG-129.md).
+[PREREG-63](PREREG-63.md) … [PREREG-130](PREREG-130.md).

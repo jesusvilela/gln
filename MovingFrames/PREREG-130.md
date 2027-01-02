@@ -16,3 +16,10 @@ in ℤ[√−2] unproved.
   step is proved.
 
 Kill: budget exhausted.
+
+## Outcome (recorded after the proof)
+
+* **P212 held:** `frob_star`, standard axioms.
+* **P213 held:** `square_law_inert_sqrtd`, standard axioms.
+* 3 failed compiles: a `simpa` closing to `True`; two rewrite-chain
+  orientations.

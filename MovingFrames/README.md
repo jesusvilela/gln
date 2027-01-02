@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–129, including these two files.
+The combined check.sh now covers phases 01–130, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and twenty-nine phases can be checked together with
+degrees at ramified places. All one hundred and thirty phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–129 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–130 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2799,5 +2799,22 @@ The model captures that without a fitted parameter. These are the same
 primes as §125 and §128, so the test is not independent of them. The
 ℤ[√−2] run was repeated once after a shell redirect overwrote its first
 output; the analysis was unchanged.
+
+## 130 · The inert square law in every ℤ[√d] (Lean)
+
+[Pre-registered](PREREG-130.md). [Phase130.lean](Phase130.lean) works in
+any commutative ring A of characteristic p, with any ring hom
+φ : ℤ[√d] → A.
+
+* `frob_star`: if (d mod p)^{(p−1)/2} = −1, then φ(x̄) = φ(x)^p. Frobenius
+  is conjugation at every inert prime, for every d.
+* `square_law_inert_sqrtd`: for g·ḡ = ℓ ∈ ℤ with φ(g) a unit,
+  (φ(ḡ)/φ(g))^{(p+1)/2} = φ(ℓ)^{(p−1)/2}, the image of (ℓ/p).
+
+So the square law used in §126–§129 for ℤ[√−2] is now proved at inert
+primes, and the same holds for ℤ[√−5] and other rings of class number > 1
+(for principal g). The split case and ℤ[ω], which is not of the form
+ℤ[√d], are not covered. There were 3 failed compiles, and only the
+standard axioms are used.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
