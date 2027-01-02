@@ -3362,5 +3362,7 @@ counter on d ≤ 2·10⁵. On 10⁸ < d ≤ 1.16·10⁸ (1,215,866 d, 15 cells;
 This resolves §155's question. The additive model fits at both sizes
 (χ² 9.2 on 10 df at d ~ 2·10⁶, 11.1 on 12 df at d ~ 10⁸). §155's weak ω
 role was a power issue at the smaller range. Neither slope is derived.
+Exploratory: the §154 coefficients, held fixed, score χ² 27.0 on these 15
+cells (p ≈ 0.03). That fits a size-dependent ω slope, which is not yet tested.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
