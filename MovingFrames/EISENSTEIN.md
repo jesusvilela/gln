@@ -1,4 +1,4 @@
-# Eisenstein discriminants: what phases 139–163 found
+# Eisenstein discriminants: what phases 139–164 found
 
 For squarefree d ≡ 5 mod 8, ℤ[√d] has unit index 1 or 3 in O_K. Index 1
 holds exactly when d is an **Eisenstein discriminant**: the fundamental unit
@@ -69,6 +69,16 @@ and 0.148 are empirical, and their numbers are source-reported here.
 * [real_classno.c](real_classno.c): h⁺(d) of Q(√d) by cycles of reduced forms.
 * [eisenstein_joint.py](eisenstein_joint.py), [eisenstein_beta.py](eisenstein_beta.py),
   [eisenstein_v3.py](eisenstein_v3.py), [eisenstein_v3p.py](eisenstein_v3p.py): fits.
+
+## Literature (§164)
+
+Breuer–Punch: #Cl(ℤ[√d]) = 3·h(d) exactly for Eisenstein d, and cubic
+fields of discriminant 4d force d ∈ E. Their heuristics use h*(d) =
+#Cl(Q(√d))[3], so real 3-torsion belongs to their picture. They do not
+discuss Q(√−3d), Scholz reflection, the escalatory split, ω(d), or the
+conditional rate P(E | 3-torsion). They say no mechanism for the x^{5/6} term
+is known. Dalla Torre's thesis on the unit residue group (Leiden, 2019)
+relates unit residues to Scholz's theorem. It has not been read.
 
 ## Open
 
