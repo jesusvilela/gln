@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–157, including these two files.
+The combined check.sh now covers phases 01–158, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and fifty-seven phases can be checked together with
+degrees at ramified places. All one hundred and fifty-eight phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–157 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–158 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -3387,5 +3387,22 @@ That matches the first step for all d (§154: 0.14 → 0.26). The linear model
 of §155–§156 therefore overstates the dose for primes, and maybe for all d.
 §154's v₃ = 2 cell (0.40) suggested a dose there, so the two strata may
 differ. It is open, and now a question of model form rather than of sign.
+
+## 158 · Step or slope? For all d, a slope (held)
+
+[Pre-registered](PREREG-158.md). Categorical model
+c = α + β(ω − 1) + δ₁[v₃ = 1] + δ₂[v₃ ≥ 2] on fresh
+1.16·10⁸ < d ≤ 1.24·10⁸ (607,927 d;
+[eisenstein_step_1p24e8.txt](eisenstein_step_1p24e8.txt)):
+δ₁ = 0.150 ± 0.030, δ₂ = 0.236 ± 0.038, δ₂ − δ₁ = 0.086 ± 0.042.
+
+* **P266 (step) failed:** δ₂ − δ₁ is 2.07 SE from 0, and only 1.5 SE below δ₁.
+* **P267 (slope) held:** δ₂ − δ₁ is within 1.5 SE of δ₁.
+
+On the §154 data, seen before this registration, the same model gives
+δ₂ − δ₁ = 0.140 ± 0.043. For all squarefree d the second factor of 3 keeps
+lowering the share, but among primes (§157) it does not (0.216 against
+0.219). The ω slope replicates again (0.038 ± 0.014). So 3-torsion acts
+differently on primes and composite d. That is measured, not explained.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

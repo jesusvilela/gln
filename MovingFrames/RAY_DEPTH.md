@@ -2,7 +2,7 @@
 
 For the same questions in ℤ[ω], ℤ[√−2] and ℤ[√2], see [RINGS.md](RINGS.md).
 
-A standalone summary of phases 21–24 and 63–157. Every statement marked
+A standalone summary of phases 21–24 and 63–158. Every statement marked
 **proved** is a Lean theorem checked with only the standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`). Statements marked
 **measured** are computations, not proofs, and **conjectural** marks a
@@ -188,7 +188,8 @@ r(p) | B/4.
   cells (χ² 14.4 on 13), though v₃ alone nearly does as well (§155). At
   d ~ 10⁸ the two act independently: ω slope 0.037 ± 0.010 with or without
   v₃, v₃ slope 0.120 ± 0.012 (§156). Among primes 3-torsion acts as a step
-  (c = 0.11, 0.22, 0.22 for v₃ = 0, 1, ≥ 2), not a slope (§157). Unit-Wieferich primes below 4·10⁹
+  (c = 0.11, 0.22, 0.22 for v₃ = 0, 1, ≥ 2), not a slope (§157). For all d it
+  is a slope: δ₂ − δ₁ = 0.086 ± 0.042 against δ₁ = 0.150 ± 0.030 (§158). Unit-Wieferich primes below 4·10⁹
   in the 30 rings: 64 against λ = 73.0, controls exact (§142). A suspected
   shortfall (§143) was retired on 1,767 fresh rings: ratio 0.979, −1.2 SE
   (§144).
@@ -231,4 +232,4 @@ r(p) | B/4.
   * quartic reciprocity in Lean, the one classical input to the quartic law.
 
 Pre-registrations with outcomes and failed attempts:
-[PREREG-63](PREREG-63.md) … [PREREG-157](PREREG-157.md).
+[PREREG-63](PREREG-63.md) … [PREREG-158](PREREG-158.md).
