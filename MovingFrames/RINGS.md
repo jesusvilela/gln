@@ -1,6 +1,6 @@
 # z = ḡ/g in five rings: what the roots of unity decide
 
-A standalone summary of phases 121–150. It sits alongside
+A standalone summary of phases 121–151. It sits alongside
 [RAY_DEPTH.md](RAY_DEPTH.md) (ℤ[i]) and [QUARTIC_LAW.md](QUARTIC_LAW.md).
 **Proved** means a Lean theorem with the standard axioms only; **measured**
 means a pre-registered computation. Everything here is what classical
@@ -84,6 +84,7 @@ parameter. Averaged over primes, it predicts:
 | the same, larger d | 18,237,827 d, 2·10⁷ < d ≤ 2·10⁸ | 0.2077 ± 0.0023: −2.9 SE from 0.201, +5.3 SE from 0.220; the §146 value retired (§148) |
 | Eisenstein primes | 2,750,174 primes p ≡ 5 mod 8, 10⁶ < p ≤ 2·10⁸ | 1/3 − 0.148/p^{1/6} within 0.3 SE (fit 0.150 ± 0.006); 0.201 off by 9 SE (§149) |
 | Eisenstein share by ω(d) | 4,052,856 d, 10⁷ < d ≤ 5·10⁷ | c_ω = 0.150, 0.172, 0.227, 0.281, 0.342 (ω = 1..5); first step +1.8 SE, registered bar 2 SE not met (§150) |
+| the same by smallest factor | 5,066,033 d, 5·10⁷ < d ≤ 10⁸ | ω trend replicates; within ω = 2 no dependence on the smallest factor (3 | d: −0.4 SE vs factors > 1000) (§151) |
 | fourth-power bit of u, given a square and 4 ∣ n | 30 d ≤ 50 | 1/2 within 1.06 SE (§139) |
 
 The "entanglement" is concrete. If ℓ | n, then εp ≡ 1 mod ℓ, so the laws
@@ -110,4 +111,4 @@ three imaginary rings:
   independence for ε = 1+√2 (GRH-conditional at best).
 * Infinitely many Lucas–Wieferich primes in any of these rings.
 
-Pre-registrations: [PREREG-121](PREREG-121.md) … [PREREG-150](PREREG-150.md).
+Pre-registrations: [PREREG-121](PREREG-121.md) … [PREREG-151](PREREG-151.md).

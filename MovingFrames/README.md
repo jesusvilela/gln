@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–150, including these two files.
+The combined check.sh now covers phases 01–151, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and fifty phases can be checked together with
+degrees at ramified places. All one hundred and fifty-one phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–150 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–151 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -3208,5 +3208,31 @@ governs the 2-part of the class group, and the Eisenstein condition is a
 3-part question (the ring class group of conductor 2). So the link to ω is
 unexplained here, and the single d^{−1/6} term of §146–§148 averages over
 these strata.
+
+## 151 · Is the ω effect carried by small prime factors? (no)
+
+[Pre-registered](PREREG-151.md). Held-out 5·10⁷ < d ≤ 10⁸ (5,066,033 d;
+[eisenstein_omega_1e8.txt](eisenstein_omega_1e8.txt)). The ω trend of §150
+replicates: c_ω = 0.145, 0.171, 0.224, 0.276, 0.367 for ω = 1..5. Splitting
+ω = 2 by its smallest prime factor:
+
+| ω = 2, smallest factor | d | c |
+|---|---|---|
+| 3 | 244,983 | 0.158 ± 0.019 |
+| 5–100 | 791,011 | 0.168 ± 0.011 |
+| 100–1000 | 397,741 | 0.187 ± 0.015 |
+| > 1000 | 329,060 | 0.169 ± 0.017 |
+
+* **P253 held, weakly:** the class-4 value (both factors > 1000) is +1.2 SE
+  from the primes. The test is underpowered: it is equally close to the
+  ω = 2 average.
+* **P254 failed:** d divisible by 3 is *not* higher than class 4 (−0.43 SE).
+  The same holds in ω = 3 and 4, where class 1 ≤ class 2.
+
+So the small-factor picture is not supported. The coefficient tracks the
+number of prime factors, not their size. That points to something counted
+by ω, such as the 2-rank of the class group (ω − 1 for the narrow group, by
+genus theory), rather than to local factors at small primes. It is an open
+question here, not tested.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

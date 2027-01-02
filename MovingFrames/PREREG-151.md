@@ -20,3 +20,10 @@ c = (n/3 − E)/Σ d^{−1/6}.
   more than 3 SE.
 
 Kill: P253 failing (then large factors matter too, and the picture is wrong).
+
+## Outcome (recorded after the run)
+
+* **P253 held (weakly):** c(ω = 2, class 4) = 0.169 ± 0.017 against
+  c₁ = 0.145 ± 0.012 (+1.2 SE). It is underpowered.
+* **P254 failed:** c(ω = 2, 3 | d) = 0.158 ± 0.019, −0.43 SE against class 4.
+* The ω trend replicates: 0.145, 0.171, 0.224, 0.276, 0.367 (ω = 1..5).
