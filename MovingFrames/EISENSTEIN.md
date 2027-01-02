@@ -1,4 +1,4 @@
-# Eisenstein discriminants: what phases 139–170 found
+# Eisenstein discriminants: what phases 139–171 found
 
 For squarefree d ≡ 5 mod 8, ℤ[√d] has unit index 1 or 3 in O_K. Index 1
 holds exactly when d is an **Eisenstein discriminant**: the fundamental unit
@@ -117,4 +117,4 @@ relates unit residues to Scholz's theorem. It has not been read.
   (§159), and whether the step/slope difference of §157–§158 is the same
   phenomenon.
 
-Pre-registrations: [PREREG-139](PREREG-139.md) … [PREREG-170](PREREG-170.md).
+Pre-registrations: [PREREG-139](PREREG-139.md) … [PREREG-171](PREREG-171.md).

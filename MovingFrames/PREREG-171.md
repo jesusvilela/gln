@@ -14,3 +14,8 @@ predicted.
 * **P292 (orientation matters):** |pooled z| > 3.
 * **P293 (it does not):** |pooled z| < 2.
 * Between 2 and 3: inconclusive.
+
+## Outcome (recorded after the run)
+
+* **P293 held:** pooled −0.0007 (−0.77 SE).
+* Exploratory: (5,1) − (1,5) −2.94 SE; (7,3) − (3,7) +0.62 SE.

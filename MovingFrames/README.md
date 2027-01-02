@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–170, including these two files.
+The combined check.sh now covers phases 01–171, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and seventy phases can be checked together with
+degrees at ramified places. All one hundred and seventy-one phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–170 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–171 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2870,7 +2870,7 @@ computed, nothing else about ε is needed. The maximal-depth share, about
 absorbs most of G. Whether an averaged constant exists (it would couple
 to Artin's problem for ε) is not addressed.
 
-**Summary of §139–§170.** [EISENSTEIN.md](EISENSTEIN.md) collects the
+**Summary of §139–§171.** [EISENSTEIN.md](EISENSTEIN.md) collects the
 Eisenstein-discriminant thread.
 
 **Summary of §121–§136.** [RINGS.md](RINGS.md) collects the five-ring
@@ -3692,5 +3692,23 @@ argued in the registration: larger ω means ℓ | d more often, which removes
 cube conditions and so lowers K, and lower K raises the share. Net of that,
 ω's own effect is about 50% larger. ω and the cube count are two separate
 influences. Neither is derived.
+
+## 171 · The genus split of ε: no pooled effect (held), one pair open
+
+[Pre-registered](PREREG-171.md). For d = pq with N(ε) = +1, the split
+d₁ = gcd(A − 2, d) ([eisenstein_split.c](eisenstein_split.c),
+[eisenstein_split.py](eisenstein_split.py)). Fresh 4.5·10⁸ < d ≤ 5·10⁸
+(1,187,608 d; [eisenstein_split_5e8.txt](eisenstein_split_5e8.txt)):
+
+| (d₁, d₂) mod 8 | (1, 5) | (5, 1) | (3, 7) | (7, 3) |
+|---|---|---|---|---|
+| d | 119,633 | 119,484 | 474,445 | 474,046 |
+| Eisenstein share | 0.3294 | 0.3238 | 0.3273 | 0.3279 |
+
+* **P293 held:** the pooled orientation effect is −0.0007 (−0.77 SE).
+* Exploratory: the two pairs disagree. (5, 1) − (1, 5) is −0.0056 (−2.94 SE)
+  and (7, 3) − (3, 7) is +0.0006 (+0.62 SE); the heterogeneity is about
+  2.9 SE. Pooling may have hidden a real effect in the first pair. That
+  needs a fresh test (§172).
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
