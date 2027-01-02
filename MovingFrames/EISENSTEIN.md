@@ -7,6 +7,30 @@ Stevenhagen conjectured that a third of such d are Eisenstein. This thread
 reached the question from unit statistics (§139) and then measured it. All
 results are pre-registered. Failures are listed with the rest.
 
+## Current best description (§175–§178)
+
+Write the Eisenstein share as 1/3 − c(d)/d^{1/6}. Then, on 3·10⁷ fresh d
+up to 2.8·10⁸,
+
+  c(d) ≈ 0.15 · ∏_{p | d} r(p)^{1.2},
+  r(p) = (1+x)²(1−x)(1+1/p+1/p²) / ((1−p^{−5/3})(1+1/p)), x = p^{−1/3}.
+
+Here r(p) is the Taniguchi–Thorne ratio of secondary to main local density
+at a prime that is partially ramified in a cubic field.
+
+* **Primes.** Fitted on composite d alone, this law predicts the
+  coefficient for primes (§177).
+* **Fixed ω.** It reproduces the rise with ω(d) (§150, §174) and the
+  factor-size slope within ω (§175).
+* **The exponent.** It is the same for small and large prime factors
+  (§178).
+
+A and the exponent are fitted, not derived. What has not been derived:
+
+* the step from cubic-field counts to the Eisenstein share;
+* why the exponent is about 1.2 and not 1. A smooth nonlinear map can't do
+  it (correction note under §178).
+
 ## How the question arose
 
 * §139: the unit of ℤ[√d] was a cube at every prime for d = 5, 13, 21, 29.
