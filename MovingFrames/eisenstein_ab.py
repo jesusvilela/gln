@@ -34,3 +34,31 @@ g = [i/400 for i in range(-400, 1601)]; ch = [chi(lambda c_, bb=bb: bb*c_[0])[0]
 print(f'{len(cells)} cells; one-parameter: beta {g[i0]:.3f}, chi2 {ch[i0]:.1f}; two-parameter: a {a:.3f} +- {vaa**.5:.3f}, b {b:.3f} +- {vbb**.5:.3f}, chi2 {c0:.1f}')
 se = (vaa + 4*vbb - 4*vab)**.5
 print(f'a - 2b = {a-2*b:+.3f} +- {se:.3f} ({(a-2*b)/se:+.2f} SE); Taniguchi-Thorne shape predicts 0')
+# Phase 182: three-factor fit c = A exp(a U + b V + w W), W = L - 2U - V (the 1/p factors of r(p)).
+# Taniguchi-Thorne with one exponent predicts a - 2b = 0 and w - b = 0. SEs from the numerical chi2 Hessian.
+C3 = lambda p: chi(lambda c_: p[0]*c_[1] + p[1]*c_[2] + p[2]*(c_[0] - 2*c_[1] - c_[2]))[0]
+P = [2*g[i0], g[i0], g[i0]]; f0 = C3(P)
+for st in (0.2, 0.05, 0.01, 0.002):
+    for _ in range(6):
+        cand = min(((C3([P[0]+i*st, P[1]+j*st, P[2]+k*st]), [P[0]+i*st, P[1]+j*st, P[2]+k*st]) for i in (-1, 0, 1) for j in (-1, 0, 1) for k in (-1, 0, 1)), key=lambda t: t[0])
+        if cand[0] >= f0: break
+        f0, P = cand
+h = 0.05; Hm = [[0.0]*3 for _ in range(3)]
+for i in range(3):
+    for j in range(3):
+        def sh(di, dj):
+            q = P[:]; q[i] += di; q[j] += dj; return C3(q)
+        Hm[i][j] = (sh(h, h) - sh(h, -h) - sh(-h, h) + sh(-h, -h))/(4*h*h)/2
+# invert the 3x3
+import itertools
+M = [row[:] + [float(i == j) for j in range(3)] for i, row in enumerate(Hm)]
+for i in range(3):
+    p = max(range(i, 3), key=lambda r: abs(M[r][i])); M[i], M[p] = M[p], M[i]; pv = M[i][i]; M[i] = [x/pv for x in M[i]]
+    for r in range(3):
+        if r != i: fr = M[r][i]; M[r] = [x - fr*y for x, y in zip(M[r], M[i])]
+Vc = [row[3:] for row in M]
+def lin(cv):
+    v = sum(cv[i]*P[i] for i in range(3)); s = sum(cv[i]*cv[j]*Vc[i][j] for i in range(3) for j in range(3))**.5; return v, s
+d1, s1 = lin([1, -2, 0]); d2, s2 = lin([0, -1, 1])
+print(f'three-factor: a {P[0]:.3f}, b {P[1]:.3f}, w {P[2]:.3f}, chi2 {f0:.1f} (one-parameter {ch[i0]:.1f})')
+print(f'a - 2b = {d1:+.3f} +- {s1:.3f} ({d1/s1:+.2f} SE); w - b = {d2:+.3f} +- {s2:.3f} ({d2/s2:+.2f} SE)')
