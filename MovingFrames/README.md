@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–100, including these two files.
+The combined check.sh now covers phases 01–101, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred phases can be checked together with
+degrees at ramified places. All one hundred and one phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–100 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–101 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2270,8 +2270,22 @@ identity held in all 78,496 primes below 10⁶. It explains the §99 table:
 ρ/r is 4 exactly when 4 | ρ. It is deterministic wherever the square and
 quartic laws fix s, and mixed where s is free. One consequence was checked
 directly: at p ≡ 9 mod 16, p ≡ 1 mod 5, z is always a fourth power in
-F_p (2,447 of 2,447), which is why ρ/r is never 4 there. That case is not
-covered by the quartic law's 4 | B hypothesis, and its proof is not given
-here.
+F_p (2,447 of 2,447), which is why ρ/r is never 4 there. That case is
+explained in §101.
+
+## 101 · The quartic law for 8 | p ∓ 1 (derived, checked)
+
+[Pre-registered](PREREG-101.md). The argument of
+[QUARTIC_LAW.md](QUARTIC_LAW.md) only needs 8 | p − ε: the unit factors
+and reciprocity signs are still +1. So, for p ≡ ε = ±1 mod 8:
+
+> z is a fourth power in its cyclic group of order 4B iff εp is a
+> fourth power mod ℓ.
+
+[quartic_eight.py](quartic_eight.py) found no exception in 470,647 cases
+(p < 10⁶, twelve ℓ), about 117,000 in each class p mod 16. When 16 | p − ε
+this is the quartic law of §91. When p ≡ ±9 mod 16 (2 ∥ B) it is new
+here, and it explains §100: at p ≡ 9 mod 16 with p ≡ 1 mod 5, p is a
+fourth power mod 5, so z is too.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

@@ -47,6 +47,13 @@ fourth power in F_{p²}, iff (g₀/p)₄ = 1. Now −p is primary with norm p².
 The sign is +1 because (p² − 1)/4 is even, so
 (g₀/−p)₄ = (−p/g₀)₄. That equals 1 iff −p is a fourth power mod ℓ.
 
+**Extension (§101).** The same argument works when only 8 | p − ε. In the
+split case, (−1/π)₄ = (−1)^{(p−1)/4} = 1 and the sign exponent
+(p − 1)/4 is even. In the inert case, 8 | p + 1 still puts F_p^× inside the
+fourth powers, and (i/p)₄ = 1. So z is a fourth power in its cyclic group
+of order 4B iff εp is a fourth power mod ℓ. This was checked in 470,647
+cases with no exception (`quartic_eight.py`).
+
 **Remark.** No hypothesis (ℓ/p) = 1 is needed. If (ℓ/p) = −1, then z
 is not a square (§78), and εp is not even a square mod ℓ, by quadratic
 reciprocity. Numerically, 124,414 cases with p < 5·10⁵ across twelve ℓ,

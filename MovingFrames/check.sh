@@ -50,6 +50,7 @@ python3 MovingFrames/octic_classes.py 2000000
 python3 MovingFrames/quotient_uniform.py 200000 2 3
 python3 MovingFrames/quotient_uniform.py 200000 2 1 inert
 python3 MovingFrames/unit_order.py 3 100000
+python3 MovingFrames/quartic_eight.py 100000
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
 mkdir -p "$out/MovingFrames"

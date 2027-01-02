@@ -12,3 +12,8 @@ The derivation of QUARTIC_LAW.md needs only 8 | p − ε. The unit factors
 This explains P169 of §100: at p ≡ 9 mod 16, p ≡ 1 mod 5, p is a fourth
 power mod 5.
 Kill: any exception.
+
+## Outcome (recorded after the run)
+
+* **P170 held:** 0 exceptions in 470,647 cases, with every class
+  p mod 16 ∈ {1, 7, 9, 15} covered.

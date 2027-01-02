@@ -1,6 +1,6 @@
 # The collision depth of Gaussian ray labels
 
-A standalone summary of phases 21–24 and 63–100. Every statement marked
+A standalone summary of phases 21–24 and 63–101. Every statement marked
 **proved** is a Lean theorem checked with only the standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`). Statements marked
 **measured** are computations, not proofs, and **conjectural** marks a
@@ -61,7 +61,8 @@ a prime p ≡ ±1 mod 4.
 The quartic reductions plus Gauss's quartic reciprocity, which is classical
 but not in Mathlib, give the **quartic law**: if 4 | B, then r_ℓ(p) | B/4
 iff εp is a fourth power mod ℓ, where p ≡ ε mod 4. For ℓ = 5 it reads:
-iff p ≡ ±1 mod 80. The paper proof is [QUARTIC_LAW.md](QUARTIC_LAW.md).
+iff p ≡ ±1 mod 80. The paper proof is [QUARTIC_LAW.md](QUARTIC_LAW.md). It extends to 8 | p − ε,
+as "z is a fourth power in its cyclic group" (§101).
 
 Together: r(M) is fixed by the depths at the primes dividing M, by whether
 each prime is exceptional (r(p²) = r(p)), and by the local units that fix
@@ -149,4 +150,4 @@ r(p) | B/4.
   * quartic reciprocity in Lean, the one classical input to the quartic law.
 
 Pre-registrations with outcomes and failed attempts:
-[PREREG-63](PREREG-63.md) … [PREREG-100](PREREG-100.md).
+[PREREG-63](PREREG-63.md) … [PREREG-101](PREREG-101.md).
