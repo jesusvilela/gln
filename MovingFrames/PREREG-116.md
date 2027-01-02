@@ -13,3 +13,13 @@ combines §106 (least depth ρ/gcd(ρ, 4)) with §115 (squareness ⟺ (ℓ/p)).
 * Budget: at most 8 failed compiles.
 
 Kill: budget exhausted without (a) and (b).
+
+## Outcome (recorded after the proof)
+
+* **P190 held:** (a) `gcd_four_of_nonsquare` (for any monoid, more general
+  than registered); (b) `unit_four_inert`. The stretch `unit_four_split`
+  was also done.
+* **Deviation:** the inverse is `Ring.inverse` rather than a field
+  structure on ℤ[i]/p. A let-bound field instance failed to unify with
+  the statement's instance.
+* 1 failed compile, within the budget of 8. Standard axioms only.

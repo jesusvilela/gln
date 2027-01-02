@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–115, including these two files.
+The combined check.sh now covers phases 01–116, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and fifteen phases can be checked together with
+degrees at ramified places. All one hundred and sixteen phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–115 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–116 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2510,5 +2510,23 @@ gḡ = ℓ, and every odd prime p ≠ ℓ:
 So z is a square in its group exactly when (ℓ/p) = 1. This is the s = 0
 rule that §103 and §107–§112 used at every p, including B odd. It compiled
 first time, with 0 failed compiles and standard axioms only.
+
+## 116 · Non-squares give unit order 4 (Lean)
+
+[Pre-registered](PREREG-116.md). [Phase116.lean](Phase116.lean) joins
+§106 and §115:
+
+* `gcd_four_of_nonsquare`: in any monoid, if 4 ∣ n, zⁿ = 1 and
+  z^{n/2} ≠ 1, then gcd(orderOf z, 4) = 4.
+* `unit_four_inert` (p ≡ 3 mod 4, mod p) and `unit_four_split`
+  (p ≡ 1 mod 4, mod π): if p is not a square mod ℓ, then z = ḡ·g⁻¹ has
+  gcd(ρ, 4) = 4.
+
+With `coll_least`, the first collision is at depth ρ/4 and the unit there
+has order 4. This is the s = 0 row of the §99–§103 table, now a theorem
+for every ℓ and g. The inverse is Mathlib's `Ring.inverse`, not a field
+structure on ℤ[i]/p as the pre-registration said; this is a deviation in
+method, not in content. There was 1 failed compile (a let-bound field
+instance, and a gcd rewrite). Standard axioms only.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
