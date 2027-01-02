@@ -21,3 +21,9 @@ This argument is on paper only.
   for all squarefree 2 ≤ d ≤ 50: 0 exceptions.
 
 Kill: P227 over budget or any P228 exception.
+
+## Outcome (recorded after the proof and the check)
+
+* **P227 held:** both theorems (with `one_add_norm`, `star_one_add`,
+  `ratio_eq_star`), standard axioms, 0 failed compiles.
+* **P228 held:** 2,354,860 cases, 0 exceptions.

@@ -2,7 +2,7 @@
 
 For the same questions in ℤ[ω], ℤ[√−2] and ℤ[√2], see [RINGS.md](RINGS.md).
 
-A standalone summary of phases 21–24 and 63–137. Every statement marked
+A standalone summary of phases 21–24 and 63–138. Every statement marked
 **proved** is a Lean theorem checked with only the standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`). Statements marked
 **measured** are computations, not proofs, and **conjectural** marks a
@@ -65,6 +65,7 @@ a prime p ≡ ±1 mod 4.
 | In any ℤ[√d], at split p: Frobenius is trivial, and (ḡ/g)^((p−1)/2) = ℓ^((p−1)/2) | [`frob_trivial`, `square_law_split_sqrtd`](Phase131.lean) |
 | ℤ[ω] via h = 2g ∈ ℤ[√−3]: the square law at split and inert p | [`square_law_eisenstein_split`, `square_law_eisenstein_inert`](Phase132.lean) |
 | In ℤ[√d]: a norm −1 unit squared is a non-square at inert p, a square at split p | [`unit_sq_inert`, `unit_sq_split`](Phase135.lean) |
+| In ℤ[√d], a norm-one unit's square class is ((2 + tr u)/p) | [`unit_sq_class_split`, `unit_sq_class_inert`](Phase138.lean) |
 | For every split ℓ = gḡ: if 2 divides B, then r_ℓ(p) divides B/2 iff ℓ is a square mod p | [`gen_square_law_seven`, `gen_square_law_one`](Phase78.lean) (restated, redundantly, in [Phase114](Phase114.lean)) |
 | Quartic reduction, inert: at p ≡ 15 mod 16, r_ℓ(p) ∣ B/4 iff g^{(p²−1)/4} ≡ 1 mod p | [`quartic_inert`](Phase94.lean) |
 | Quartic reduction, split: at p ≡ 1 mod 16, r_ℓ(p) ∣ B/4 iff g^{(p−1)/4} ≡ ḡ^{(p−1)/4} mod π | [`quartic_split`](Phase95.lean) |
@@ -164,7 +165,8 @@ r(p) | B/4.
   on 10⁷ ≤ p < 4·10⁷ within 0.69 SE (§134). ℤ[√3], with a norm +1 unit,
   reaches the same constant by a different 2-adic rule (p ≡ 1, 19 mod 24):
   six g within 0.63 SE (§136). The underlying 2-density is 1/4 in all 30
-  rings ℤ[√d], squarefree d ≤ 50 (§137).
+  rings ℤ[√d], squarefree d ≤ 50 (§137), and is exactly 1/4 for every
+  non-square d (§138: the square class of u is ((2 + tr u)/p)).
 * The coprime factor 1, 2 or 4 occurs 1418, 678 and 966 times over 3062
   pairs with MN < 3000 ([factor_control.py](factor_control.py)).
 
@@ -204,4 +206,4 @@ r(p) | B/4.
   * quartic reciprocity in Lean, the one classical input to the quartic law.
 
 Pre-registrations with outcomes and failed attempts:
-[PREREG-63](PREREG-63.md) … [PREREG-137](PREREG-137.md).
+[PREREG-63](PREREG-63.md) … [PREREG-138](PREREG-138.md).

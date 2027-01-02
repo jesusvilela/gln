@@ -1,6 +1,6 @@
 # z = ḡ/g in five rings: what the roots of unity decide
 
-A standalone summary of phases 121–137. It sits alongside
+A standalone summary of phases 121–138. It sits alongside
 [RAY_DEPTH.md](RAY_DEPTH.md) (ℤ[i]) and [QUARTIC_LAW.md](QUARTIC_LAW.md).
 **Proved** means a Lean theorem with the standard axioms only; **measured**
 means a pre-registered computation. Everything here is what classical
@@ -50,7 +50,11 @@ j ≡ m·(p−ε)/3 − ε·k mod 3 (§124, measured).
 * The square class of a norm −1 unit ε: ε² is a non-square in G at inert
   p and a square at split p (`unit_sq_inert`, `unit_sq_split`, §135). This
   is the exact step behind §134's factor 7/8.
-* Not proved: the cubic law, and anything about densities.
+* The square class of any norm-one unit: ū^{(p∓1)/2} = ((2 + tr u)/p)
+  (`unit_sq_class_split`, `unit_sq_class_inert`, §138). With a paper
+  argument (2 + tr u is never a square for the generator) and Dirichlet, the
+  2-density is exactly 1/4 in every ℤ[√d].
+* Not proved: the cubic law, and anything about densities beyond that.
 
 ## One model for all the statistics
 
@@ -92,8 +96,6 @@ three imaginary rings:
   heuristic fits, not theorems.
 * In ℤ[√2], a proof of the constant of §134, which rests on Artin-type
   independence for ε = 1+√2 (GRH-conditional at best).
-* A proof that the 2-density is 1/4 for every non-square d (measured for
-  squarefree d ≤ 50, §137).
 * Infinitely many Lucas–Wieferich primes in any of these rings.
 
-Pre-registrations: [PREREG-121](PREREG-121.md) … [PREREG-137](PREREG-137.md).
+Pre-registrations: [PREREG-121](PREREG-121.md) … [PREREG-138](PREREG-138.md).

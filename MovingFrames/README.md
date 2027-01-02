@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–137, including these two files.
+The combined check.sh now covers phases 01–138, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and thirty-seven phases can be checked together with
+degrees at ramified places. All one hundred and thirty-eight phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–137 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–138 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2964,5 +2964,29 @@ density is 0.249717, with 28 of 30 below 1/4. That offset matches the
 Chebyshev deficit of p ≡ 1 mod 8 below 10⁷ (share 0.24975), and it shrank
 about 3-fold from 10⁶. So it reads as prime-race bias in the square classes,
 not a departure from 1/4. Nothing here is proved, and d > 50 is untested.
+
+## 138 · Why the 2-density is 1/4 (Lean, plus a paper argument)
+
+[Pre-registered](PREREG-138.md). A norm-one unit is itself a ratio
+ū = (1+ū)/(1+u) (Hilbert 90). So the square law, with g = 1+u and
+ℓ = N(1+u) = 2 + tr u, decides its square class:
+
+> ū^{(p∓1)/2} = ((2 + tr u)/p)
+
+([Phase138.lean](Phase138.lean): `unit_sq_class_split`,
+`unit_sq_class_inert`; it compiled first time, with standard axioms only).
+Numerically, [unit_sq_class.py](unit_sq_class.py) finds 0 exceptions in
+2,354,860 cases (squarefree d ≤ 50, p < 10⁶).
+
+That makes the §137 event "(−d/p) = 1 and ((2 + tr u)/p) = 1", since
+4 | p − (d/p) iff (−d/p) = 1. For the generator u, 2 + tr u is never a
+square. If 2 + tr u = s², then η = (1+u)/s is an integral unit of norm 1
+with η² = u. Either η ∈ ℤ[√d], contradicting minimality, or η has odd
+half-integer coordinates, and then η² ∉ ℤ[√d]. The product −d(2 + tr u) is
+negative. So the two characters are independent and nontrivial, and
+Dirichlet's theorem gives density exactly 1/4 for every non-square d. This
+settles the §137 conjecture. The density step and the minimality argument
+are on paper, not in Lean. For ε = 2+√3 the formula gives (6/p), and for
+ε² = 3+2√2 it gives (8/p) = (2/p), recovering the rules of §134 and §136.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
