@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–128, including these two files.
+The combined check.sh now covers phases 01–129, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and twenty-eight phases can be checked together with
+degrees at ramified places. All one hundred and twenty-nine phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–128 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–129 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2777,5 +2777,27 @@ So once the power laws the ring's roots of unity allow are imposed, the
 rest of z behaves as a uniform random element. That includes the
 fourth-power bit in ℤ[√−2] and any ℓ-power bit, for which the model assumes
 no law. This is a heuristic fit, not a proof of the mean's existence.
+
+## 129 · The full index distribution (held)
+
+[Pre-registered](PREREG-129.md). Under the §128 model (z uniform given
+the laws) every prime has an exact distribution of the index m/r.
+[ring_index.py](ring_index.py) sums these distributions and compares them
+with the observed counts, 7 ≤ p < 2·10⁷:
+
+| index | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9+ |
+|---|---|---|---|---|---|---|---|---|---|
+| 3+ω, model | 769815 | 187591 | 82445 | 46854 | 38895 | 18557 | 9078 | 11713 | 105656 |
+| 3+ω, observed | 769700 | 187593 | 82513 | 46911 | 38751 | 18592 | 9158 | 11767 | 105618 |
+| 1+√−2, model | 760386 | 94968 | 84498 | 71232 | 38428 | 42206 | 18183 | 17800 | 142902 |
+| 1+√−2, observed | 760340 | 95234 | 84457 | 71071 | 38448 | 42303 | 18184 | 17685 | 142882 |
+
+χ² (8 df): 1.72 (p = 0.988) and 2.11 (p = 0.978). The unconditional model
+gives χ² = 5,445 and 50,072. Index 7 for 3+ω is halved (9,078 rather than
+18,154) because 7 | n forces εp ≡ 1 mod 7, which makes z a square and a cube.
+The model captures that without a fitted parameter. These are the same
+primes as §125 and §128, so the test is not independent of them. The
+ℤ[√−2] run was repeated once after a shell redirect overwrote its first
+output; the analysis was unchanged.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

@@ -17,3 +17,11 @@ index 7 at 9,078 vs 18,154 for 3+ω; index 3 at 84,498 vs 126,705 for 1+√−2)
 Kill: either failing. The same primes were used for the §125 and §128
 statistics, which are functions of these counts (index 1 and the mean), so
 this is not independent of those tests. It adds the other seven buckets.
+
+## Outcome (recorded after the run)
+
+* **P210 held:** χ² = 1.72 (p = 0.988) for 3+ω, 2.11 (p = 0.978) for 1+√−2.
+* **P211 held:** unconditional χ² = 5,444.56 and 50,071.71 (p ≈ 0).
+* Process note: the two runs were launched in parallel with a redirect that
+  used unset shell variables, so both wrote one file and the 1+√−2 output
+  was lost. It was rerun once, unchanged.
