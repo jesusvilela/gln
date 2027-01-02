@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–101, including these two files.
+The combined check.sh now covers phases 01–102, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and one phases can be checked together with
+degrees at ramified places. All one hundred and two phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–101 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–102 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2287,5 +2287,23 @@ and reciprocity signs are still +1. So, for p ≡ ε = ±1 mod 8:
 this is the quartic law of §91. When p ≡ ±9 mod 16 (2 ∥ B) it is new
 here, and it explains §100: at p ≡ 9 mod 16 with p ≡ 1 mod 5, p is a
 fourth power mod 5, so z is too.
+
+## 102 · The quartic bit when B is odd (derived, checked)
+
+[Pre-registered](PREREG-102.md). For p ≡ ±3 mod 8, G has order 4B with
+B odd. −1 is then not a fourth power, so the answer depends on which
+prime g = a+bi is chosen (i·g negates z). The derivation tracks the unit
+in g's primary associate, which gives a square −1 exactly when b is odd:
+
+> if (ℓ/p) = 1 and p ≡ ε mod 4, then z is a fourth power in G iff
+> (εp)^{(ℓ−1)/4} ≡ (−1)^b mod ℓ.
+
+[quartic_odd.py](quartic_odd.py): there were no exceptions in 235,643
+cases (p < 10⁶, twelve g). The sign is essential. With +1 in place of
+(−1)^b the statement fails in *every* case for the six g with b odd, and in
+none for the six with b even, exactly as predicted.
+
+With §101, the fourth-power bit of z is now determined, on paper, for
+every odd prime p ≠ ℓ at which z is a square.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

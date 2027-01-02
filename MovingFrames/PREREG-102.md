@@ -15,3 +15,9 @@ p ≡ 3 mod 8). The reciprocity signs are still +1. Derivation:
   (a, b) with b odd, and for none with b even.
 
 Kill: any exception to P171, or P172 failing.
+
+## Outcome (recorded after the run)
+
+* **P171 held:** 0 exceptions in 235,643 cases.
+* **P172 held:** with sign +1 the statement fails in every case for
+  b odd (2+i, 2+3i, 2+5i, 4+5i, 2+7i, 4+9i) and in none for b even.

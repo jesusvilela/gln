@@ -54,6 +54,13 @@ fourth powers, and (i/p)₄ = 1. So z is a fourth power in its cyclic group
 of order 4B iff εp is a fourth power mod ℓ. This was checked in 470,647
 cases with no exception (`quartic_eight.py`).
 
+**B odd (§102).** For p ≡ ±3 mod 8 the unit factors no longer vanish:
+(−1/π)₄ = −1 when p ≡ 5 mod 8, and (ε/p)₄ = ε² when p ≡ 3 mod 8. Writing
+g = ε_g·g₀, ε_g² = (−1)^b for g = a+bi. So, if (ℓ/p) = 1, z is a fourth
+power in G iff (εp)^{(ℓ−1)/4} ≡ (−1)^b mod ℓ. This was checked in 235,643
+cases with no exception (`quartic_odd.py`); replacing (−1)^b by 1 fails
+exactly when b is odd.
+
 **Remark.** No hypothesis (ℓ/p) = 1 is needed. If (ℓ/p) = −1, then z
 is not a square (§78), and εp is not even a square mod ℓ, by quadratic
 reciprocity. Numerically, 124,414 cases with p < 5·10⁵ across twelve ℓ,
