@@ -1,6 +1,6 @@
 # z = ḡ/g in five rings: what the roots of unity decide
 
-A standalone summary of phases 121–189. It sits alongside
+A standalone summary of phases 121–190. It sits alongside
 [RAY_DEPTH.md](RAY_DEPTH.md) (ℤ[i]) and [QUARTIC_LAW.md](QUARTIC_LAW.md).
 **Proved** means a Lean theorem with the standard axioms only; **measured**
 means a pre-registered computation. Everything here is what classical
@@ -152,7 +152,7 @@ three imaginary rings:
   It is not a 3-torsion proxy: at d ~ 10⁸ its slope is the same with or
   without v₃(h(−3d)) (§156).
 
-The Eisenstein-discriminant thread (§139–§189) is summarised in
+The Eisenstein-discriminant thread (§139–§190) is summarised in
 [EISENSTEIN.md](EISENSTEIN.md).
 
-Pre-registrations: [PREREG-121](PREREG-121.md) … [PREREG-189](PREREG-189.md).
+Pre-registrations: [PREREG-121](PREREG-121.md) … [PREREG-190](PREREG-190.md).

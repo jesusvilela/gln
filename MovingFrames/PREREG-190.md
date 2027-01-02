@@ -12,3 +12,10 @@ half-integer element (x+y√d)/2 with x, y odd lies in ℤ[√d]. So
   or 2. (The factor 4 is right: the square is ((x²+dy²) + 2xy√d)/4.)
 
 Budget: 3 failed compiles. Kill: not axiom-clean within budget.
+
+## Outcome (recorded after the run)
+
+* `half_sq_not_integral`: proved on the first compile.
+* `half_cube_integral`: proved and axiom-clean, but only after 4 failed
+  compiles against a budget of 3. **The kill fired by rule**, and the final
+  proof is recorded as coming after the budget.

@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–189, including these two files.
+The combined check.sh now covers phases 01–190, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and eighty-nine phases can be checked together with
+degrees at ramified places. All one hundred and ninety phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–189 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–190 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2870,7 +2870,7 @@ computed, nothing else about ε is needed. The maximal-depth share, about
 absorbs most of G. Whether an averaged constant exists (it would couple
 to Artin's problem for ε) is not addressed.
 
-**Summary of §139–§189.** [EISENSTEIN.md](EISENSTEIN.md) collects the
+**Summary of §139–§190.** [EISENSTEIN.md](EISENSTEIN.md) collects the
 Eisenstein-discriminant thread.
 
 **Summary of §121–§136.** [RINGS.md](RINGS.md) collects the five-ring
@@ -4093,5 +4093,25 @@ rising, whereas B = 4.7 would make them fall by about 12% from the lowest bin
 to the highest. So if a second-order term explains the fading β, it must
 nearly vanish for primes. An example would be one ∝ ∏r(p)·(∏r(p) − 1) in
 place of ∏r(p)². That is a constraint on the form, not a derivation.
+
+## 190 · Why the unit index is 1 or 3, in Lean (proved; budget exceeded)
+
+[Pre-registered](PREREG-190.md). [Phase190.lean](Phase190.lean) proves two
+facts for d ≡ 5 mod 8 and x, y odd:
+
+* `half_cube_integral`: 8 ∣ x³ + 3xy²d and 8 ∣ 3x²y + y³d. So
+  ((x + y√d)/2)³ ∈ ℤ[√d].
+* `half_sq_not_integral`: ¬ 4 ∣ x² + y²d. So the square is not in ℤ[√d].
+
+Together they say that a half-integer class in (O_K/2)* has order exactly 3,
+so [O_K*: ℤ[√d]*] ∈ {1, 3}. This is the fact behind every Eisenstein phase.
+Axioms: propext, Classical.choice, Quot.sound.
+
+**The kill fired by rule:** `half_cube_integral` needed 4 failed compiles
+against a budget of 3. The failures were a looping `simp`, a cast mismatch in
+the divisibility rewrite, and twice the ℤ → ZMod 8 reduction lemma (a
+pattern that did not match, then a wrong lemma name). The final proof came
+after the budget ran out and is recorded as such. `half_sq_not_integral`
+compiled on the first try.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

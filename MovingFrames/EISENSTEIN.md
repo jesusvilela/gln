@@ -1,4 +1,4 @@
-# Eisenstein discriminants: what phases 139–189 found
+# Eisenstein discriminants: what phases 139–190 found
 
 For squarefree d ≡ 5 mod 8, ℤ[√d] has unit index 1 or 3 in O_K. Index 1
 holds exactly when d is an **Eisenstein discriminant**: the fundamental unit
@@ -96,6 +96,8 @@ A and the exponent are fitted, not derived. What has not been derived:
 * §140: the rule held on all 13 index-3 d in [51, 200]; 78 others gave 1/3.
 * §141: in ℤ[√5] the depth constant drops to 0.719 as predicted (generic
   value off by 283 SE).
+* §190 (Lean): `half_cube_integral` and `half_sq_not_integral`. A
+  half-integer class has order exactly 3 in (O_K/2)*, so the index is 1 or 3.
 * §145 (Lean): `cube_index_inert`, `cube_index_split` prove the rule from an
   explicit witness x^{3k} = 8^k·u, x·x̄ = 4σ.
 
@@ -214,4 +216,4 @@ relates unit residues to Scholz's theorem. It has not been read.
   (§159), and whether the step/slope difference of §157–§158 is the same
   phenomenon.
 
-Pre-registrations: [PREREG-139](PREREG-139.md) … [PREREG-189](PREREG-189.md).
+Pre-registrations: [PREREG-139](PREREG-139.md) … [PREREG-190](PREREG-190.md).
