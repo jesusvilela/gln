@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–178, including these two files.
+The combined check.sh now covers phases 01–179, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and seventy-eight phases can be checked together with
+degrees at ramified places. All one hundred and seventy-nine phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–178 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–179 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2870,7 +2870,7 @@ computed, nothing else about ε is needed. The maximal-depth share, about
 absorbs most of G. Whether an averaged constant exists (it would couple
 to Artin's problem for ε) is not addressed.
 
-**Summary of §139–§178.** [EISENSTEIN.md](EISENSTEIN.md) collects the
+**Summary of §139–§179.** [EISENSTEIN.md](EISENSTEIN.md) collects the
 Eisenstein-discriminant thread.
 
 **Summary of §121–§136.** [RINGS.md](RINGS.md) collects the five-ring
@@ -3836,5 +3836,21 @@ in d (§175, exploratory) needs a different explanation. Candidates include
 different local weights (for example counting with a fixed quadratic
 resolvent, where the right local ratio is not the Taniguchi–Thorne one) or a
 real mismatch with the model. This is open.
+
+## 179 · No dependence on p mod 3 (held)
+
+[Pre-registered](PREREG-179.md). Fresh 2.8·10⁸ < d ≤ 3.6·10⁸ (8,105,716
+d; [eisenstein_mod3_3p6e8.txt](eisenstein_mod3_3p6e8.txt), where the
+script's "small" means p ≡ 1 mod 3 and "large" means the other primes).
+L is split into its parts from primes p ≡ 1 mod 3 (L₁) and from the rest
+(L₂). The fit uses 44 cells, χ² 46.6 on 41 df.
+
+* **P303 held:** β₁ = 1.36 ± 0.16 and β₂ = 1.18 ± 0.14. The difference is
+  +0.19 ± 0.20.
+
+As Taniguchi–Thorne's partially-ramified ratio predicts, the residue of p
+mod 3 does not change the per-factor exponent at this precision. That rules
+out the simplest Scholz-type (Q(√−3d)) route to β ≈ 1.2. The pooled
+exponent stays about 1.2–1.3.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

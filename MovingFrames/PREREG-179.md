@@ -14,3 +14,7 @@ were seen in aggregate in §165–§166.
 * **P303 (no mod-3 dependence, as Taniguchi–Thorne predicts):**
   |β₁ − β₂| < 2 SE.
 * Kill for P303: |β₁ − β₂| > 3 SE.
+
+## Outcome (recorded after the run)
+
+* **P303 held:** +0.91 SE. The kill did not fire.
