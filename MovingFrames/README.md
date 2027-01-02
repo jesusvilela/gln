@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–119, including these two files.
+The combined check.sh now covers phases 01–120, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and nineteen phases can be checked together with
+degrees at ramified places. All one hundred and twenty phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–119 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–120 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2604,5 +2604,20 @@ This gives D = ½F + ⅛F/(f(5)f(13)) = 0.37667. Below 2·10⁷, 479,001 of
 depths strongly positively correlated, and the joint model accounts for
 the correlation. This is multi-variable Artin-type territory, so no
 novelty is claimed.
+
+## 120 · The joint model on held-out pairs (held)
+
+[Pre-registered](PREREG-120.md). The constants first written in the
+pre-registration were mistyped. They were corrected in an amendment
+committed before any run for these pairs.
+
+| pair | primes < 2·10⁷ | both maximal | model | independence |
+|---|---|---|---|---|
+| 2+i, 1+4i (ℓ = 5, 17) | 1,270,604 | 0.37665 | 0.37624, +0.94 SE | 0.32056, +130 SE |
+| 2+3i, 2+5i (ℓ = 13, 29) | 1,270,604 | 0.36986 | 0.36947, +0.91 SE | 0.31545, +127 SE |
+
+Both held. All three joint runs (with §119) deviate upward, by +0.7 to
++0.9 SE. They share primes, so they are not independent tests, and this
+is noted without interpretation.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

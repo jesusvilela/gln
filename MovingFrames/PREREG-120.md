@@ -18,3 +18,8 @@ The formula, evaluated by the same code as §119, gives **0.376242**
 0.320561 and 0.315453. These correct values are the predictions; the
 formula is unchanged. No data for these pairs had been computed at the
 time of this amendment.
+
+## Outcome (recorded after the run)
+
+* **P194 held:** 0.37665 vs 0.376242, +0.94 SE.
+* **P195 held:** 0.36986 vs 0.369474, +0.91 SE.

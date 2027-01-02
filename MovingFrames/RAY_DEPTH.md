@@ -1,6 +1,6 @@
 # The collision depth of Gaussian ray labels
 
-A standalone summary of phases 21–24 and 63–119. Every statement marked
+A standalone summary of phases 21–24 and 63–120. Every statement marked
 **proved** is a Lean theorem checked with only the standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`). Statements marked
 **measured** are computations, not proofs, and **conjectural** marks a
@@ -124,7 +124,8 @@ r(p) | B/4.
   by branch.
 * **Two ℓ at once** (*measured*, §119). Maximal depth for both 2+i and 2+3i
   occurs at 0.37699 of primes below 2·10⁷, against a joint model's 0.37667
-  (+0.74 SE). Independence is off by +131 SE. Each branch (B odd;
+  (+0.74 SE). Independence is off by +131 SE. Two held-out pairs also fit
+  (+0.94, +0.91 SE; §120). Each branch (B odd;
   B even with (ℓ/p) = ∓1) also fits on held-out ranges (§109–§110); with
   2.3 million primes, ℓ = 13 and 17 also reject the uncorrected constant.
 * **Average depth** (*measured*, §111–§112). E[r/B] fits a Stephens-type
@@ -174,4 +175,4 @@ r(p) | B/4.
   * quartic reciprocity in Lean, the one classical input to the quartic law.
 
 Pre-registrations with outcomes and failed attempts:
-[PREREG-63](PREREG-63.md) … [PREREG-119](PREREG-119.md).
+[PREREG-63](PREREG-63.md) … [PREREG-120](PREREG-120.md).
