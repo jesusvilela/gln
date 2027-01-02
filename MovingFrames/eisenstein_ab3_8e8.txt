@@ -1,0 +1,7 @@
+42 cells; one-parameter: beta 1.255, chi2 44.7; two-parameter: a 1.712 +- 0.200, b 0.664 +- 0.110, chi2 46.3
+a - 2b = +0.384 +- 0.044 (+8.70 SE); Taniguchi-Thorne shape predicts 0
+three-factor: a 2.520, b 1.257, w 1.207, chi2 44.7 (one-parameter 44.7)
+a - 2b = +0.006 +- 0.344 (+0.02 SE); w - b = -0.050 +- 0.556 (-0.09 SE)
+model c = A exp(beta L): beta = 1.280 (68% range 1.200 .. 1.360), A = 0.1429, chi2 25.2 on 23 df; at beta = 1: chi2 36.5
+within-omega slope gamma = 0.360 +- 0.092 (+3.93 SE); proportional-model value ~ mean c = 0.211
+composite-only fit: beta 1.305 (1.215 .. 1.390), A 0.1412; prime cells: c = 0.1494 +- 0.0101; predicted 0.1414 +- 0.0046; difference +0.73 SE

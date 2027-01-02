@@ -1,0 +1,17 @@
+reference 10132129 d, test 6079294 d, d^(-1/6) scale factor 0.8308
+l 3: reference -0.0080 +- 0.0004; test -0.0061 +- 0.0005; scaled prediction -0.0067
+l 5: reference -0.0106 +- 0.0005; test -0.0086 +- 0.0006; scaled prediction -0.0088
+l 7: reference -0.0095 +- 0.0005; test -0.0081 +- 0.0006; scaled prediction -0.0079
+l 11: reference -0.0091 +- 0.0005; test -0.0074 +- 0.0006; scaled prediction -0.0076
+l 13: reference -0.0084 +- 0.0005; test -0.0072 +- 0.0006; scaled prediction -0.0070
+l 17: reference -0.0081 +- 0.0005; test -0.0056 +- 0.0006; scaled prediction -0.0067
+l 19: reference -0.0079 +- 0.0005; test -0.0074 +- 0.0006; scaled prediction -0.0066
+l 31: reference -0.0074 +- 0.0004; test -0.0062 +- 0.0006; scaled prediction -0.0062
+l 37: reference -0.0065 +- 0.0004; test -0.0059 +- 0.0006; scaled prediction -0.0054
+l 43: reference -0.0063 +- 0.0004; test -0.0054 +- 0.0006; scaled prediction -0.0052
+small group: test -0.00720, scaled prediction -0.00732, difference +0.45 SE
+large group: test -0.00580, scaled prediction -0.00560, difference -0.50 SE
+low: 6079294 d, slope per cube -0.00523 +- 0.00017, mean d^(-1/6) 0.03132
+high: 10132129 d, slope per cube -0.00648 +- 0.00013, mean d^(-1/6) 0.03769
+ratio low/high 0.807 +- 0.030; d^(-1/6) prediction 0.831 (-0.80 SE); constant effect 1 (-6.43 SE)
+implied exponent theta = 0.1932 +- -0.0335 (d^-1/6 model: 0.1667)

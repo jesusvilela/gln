@@ -1,0 +1,4 @@
+low: 1013219 d, slope per cube -0.01480 +- 0.00041, mean d^(-1/6) 0.07651
+high: 10132129 d, slope per cube -0.00648 +- 0.00013, mean d^(-1/6) 0.03769
+ratio low/high 2.285 +- 0.078; d^(-1/6) prediction 2.030 (+3.28 SE); constant effect 1 (+16.53 SE)
+implied exponent theta = 0.1945 +- 0.0080 (d^-1/6 model: 0.1667)

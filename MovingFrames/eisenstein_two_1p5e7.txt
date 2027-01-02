@@ -1,0 +1,10 @@
+omega 1, extra 2-power 0: 92079 d, share 0.3235
+omega 2, extra 2-power 0: 144076 d, share 0.3197
+omega 2, extra 2-power 1: 47189 d, share 0.3196
+omega 3, extra 2-power 0: 95246 d, share 0.3189
+omega 3, extra 2-power 1: 37052 d, share 0.3154
+omega 4, extra 2-power 0: 26167 d, share 0.3119
+omega 4, extra 2-power 1: 10448 d, share 0.3107
+omega 5, extra 2-power 0: 2654 d, share 0.3237
+omega 5, extra 2-power 1: 1027 d, share 0.3223
+pooled effect of extra 2-power at fixed omega: -0.0015 (-0.86 SE)

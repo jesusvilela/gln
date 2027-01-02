@@ -1,0 +1,8 @@
+range 10000001..50000000: 4052856 d, 1302579 Eisenstein, S = 233895.558567
+  omega 1: 584229 d, 189693 Eisenstein, S = 33781.159298
+  omega 2: 1454529 d, 470364 Eisenstein, S = 84031.213618
+  omega 3: 1332285 d, 426688 Eisenstein, S = 76860.368778
+  omega 4: 563449 d, 178712 Eisenstein, S = 32436.896064
+  omega 5: 109995 d, 34506 Eisenstein, S = 6309.293116
+  omega 6: 8242 d, 2571 Eisenstein, S = 469.479620
+  omega 7: 127 d, 45 Eisenstein, S = 7.148073

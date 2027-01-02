@@ -1,0 +1,19 @@
+joint: 0.0724 +- 0.0176, 0.0370 +- 0.0096, 0.1196 +- 0.0122; chi2 11.1 on 12 df
+omega only: 0.1425 +- 0.0161, 0.0365 +- 0.0096; chi2 106.6 on 13 df
+1215866 d in 15 cells
+omega 1, v3 0: 122944 d, 40560 Eisenstein, predicted 40588.0 (-0.17 SE)
+omega 1, v3 1: 59903 d, 19235 Eisenstein, predicted 19419.7 (-1.61 SE)
+omega 1, v3 2+: 33404 d, 10700 Eisenstein, predicted 10630.4 (+0.82 SE)
+omega 2, v3 0: 274919 d, 90243 Eisenstein, predicted 90040.7 (+0.82 SE)
+omega 2, v3 1: 132286 d, 42676 Eisenstein, predicted 42539.0 (+0.81 SE)
+omega 2, v3 2+: 73681 d, 23472 Eisenstein, predicted 23255.1 (+1.72 SE)
+omega 3, v3 0: 214738 d, 70406 Eisenstein, predicted 69768.4 (+2.94 SE)
+omega 3, v3 1: 101918 d, 32836 Eisenstein, predicted 32506.9 (+2.21 SE)
+omega 3, v3 2+: 56867 d, 18018 Eisenstein, predicted 17799.5 (+1.98 SE)
+omega 4, v3 0: 72889 d, 23580 Eisenstein, predicted 23490.9 (+0.71 SE)
+omega 4, v3 1: 34504 d, 10876 Eisenstein, predicted 10914.8 (-0.45 SE)
+omega 4, v3 2+: 18971 d, 5913 Eisenstein, predicted 5888.3 (+0.39 SE)
+omega 5, v3 0: 10981 d, 3560 Eisenstein, predicted 3510.3 (+1.02 SE)
+omega 5, v3 1: 5088 d, 1608 Eisenstein, predicted 1596.2 (+0.36 SE)
+omega 5, v3 2+: 2773 d, 854 Eisenstein, predicted 853.4 (+0.02 SE)
+chi2 27.02 on 15 cells

@@ -1,0 +1,7 @@
+l 3: not cube 5105437 d share 0.3280; cube 2493640 d share 0.3199; diff -0.0081 (-22.41 SE)
+l 7: not cube 2986067 d share 0.3289; cube 5879508 d share 0.3234; diff -0.0056 (-16.68 SE)
+l 13: not cube 3164199 d share 0.3283; cube 6244175 d share 0.3236; diff -0.0048 (-14.69 SE)
+# exploratory (post hoc), 2e8 < d <= 2.25e8, split by (d/l):
+# l=3 inert: not cube 0.3283 (638490), cube 0.3190 (311373); split: 0.3286 (638155), 0.3200 (311726)
+# l=7 inert: always cube 0.3251 (1108209); split: not cube 0.3290 (746380), cube 0.3175 (361785)
+# l=13 inert: always cube 0.3247 (1176043); split: not cube 0.3285 (790865), cube 0.3183 (385167)

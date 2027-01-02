@@ -1,0 +1,5 @@
+# first set ("low" in the labels) = 1e9 < d <= 1.03e9 (phase 168); second set = 3e8 < d <= 4e8 (phase 166)
+low: 3039625 d, slope per cube -0.00599 +- 0.00023, mean d^(-1/6) 0.03154
+high: 10132129 d, slope per cube -0.00648 +- 0.00013, mean d^(-1/6) 0.03769
+ratio low/high 0.924 +- 0.040; d^(-1/6) prediction 0.837 (+2.16 SE); constant effect 1 (-1.88 SE)
+implied exponent theta = 0.0738 +- -0.0409 (d^-1/6 model: 0.1667)

@@ -1,0 +1,5 @@
+Scholz violations (3 | h(d), 3 does not divide h(-3d)): 0; unmatched real lines: 101321
+imaginary v3 only: 0.0753 +- 0.0184, 0.0482 +- 0.0114, 0.1263 +- 0.0134; chi2 27.3 on 18 df
+with real 3 | h(d): 0.0774 +- 0.0185, 0.0479 +- 0.0114, 0.1471 +- 0.0150, -0.0978 +- 0.0320; chi2 17.9 on 17 df
+303452 d in 21 cells
+cells by (3 | h(-3d), 3 | h(d)): (no,no) 177321 d share 0.3225; (yes,no) 84705 d share 0.3040; (yes,yes) 41939 d share 0.3129

@@ -1,0 +1,9 @@
+3 does not divide h(-3d): 1739617 d; 3 divides: 1300024 d; Eisenstein-bit disagreements between kernels: 0
+group 0
+model c = A exp(beta L): beta = 1.230 (68% range 0.895 .. 1.555), A = 0.0911, chi2 19.6 on 23 df; at beta = 1: chi2 20.1
+within-omega slope gamma = 0.324 +- 0.288 (+1.13 SE); proportional-model value ~ mean c = 0.129
+composite-only fit: beta 1.240 (0.850 .. 1.610), A 0.0908; prime cells: c = 0.0922 +- 0.0195; predicted 0.0910 +- 0.0116; difference +0.05 SE
+group 1
+model c = A exp(beta L): beta = 1.115 (68% range 0.960 .. 1.270), A = 0.2295, chi2 19.9 on 23 df; at beta = 1: chi2 20.4
+within-omega slope gamma = 0.409 +- 0.333 (+1.23 SE); proportional-model value ~ mean c = 0.316
+composite-only fit: beta 1.075 (0.890 .. 1.255), A 0.2334; prime cells: c = 0.2223 +- 0.0224; predicted 0.2339 +- 0.0138; difference -0.44 SE

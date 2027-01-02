@@ -1,0 +1,7 @@
+split class (1, 5): 119633 d, share 0.3294
+split class (3, 7): 474445 d, share 0.3273
+split class (5, 1): 119484 d, share 0.3238
+split class (7, 3): 474046 d, share 0.3279
+(5, 1) minus (1, 5): -0.0056 (-2.94 SE)
+(7, 3) minus (3, 7): +0.0006 (+0.62 SE)
+pooled orientation effect: -0.0007 (-0.77 SE)

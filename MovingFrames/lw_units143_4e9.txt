@@ -1,0 +1,52 @@
+D=53: 189961809 primes tested, 1 found, lambda = sum 1/p = 2.5053
+D=61: 189961809 primes tested, 0 found, lambda = sum 1/p = 2.5078
+D=69: 189961809 primes tested, 3 found, lambda = sum 1/p = 2.4807
+D=77: 189961808 primes tested, 1 found, lambda = sum 1/p = 2.2904
+D=85: 189961808 primes tested, 1 found, lambda = sum 1/p = 2.2654
+D=93: 189961809 primes tested, 1 found, lambda = sum 1/p = 2.4919
+D=101: 189961809 primes tested, 3 found, lambda = sum 1/p = 2.5143
+D=109: 189961809 primes tested, 7 found, lambda = sum 1/p = 2.5150
+D=133: 189961808 primes tested, 0 found, lambda = sum 1/p = 2.3287
+D=141: 189961809 primes tested, 0 found, lambda = sum 1/p = 2.5029
+D=149: 189961809 primes tested, 1 found, lambda = sum 1/p = 2.5175
+D=157: 189961809 primes tested, 1 found, lambda = sum 1/p = 2.5178
+D=165: 189961808 primes tested, 2 found, lambda = sum 1/p = 2.2333
+D=173: 189961809 primes tested, 2 found, lambda = sum 1/p = 2.5184
+D=181: 189961809 primes tested, 0 found, lambda = sum 1/p = 2.5186
+D=197: 189961809 primes tested, 2 found, lambda = sum 1/p = 2.5191
+D=269: 189961809 primes tested, 2 found, lambda = sum 1/p = 2.5205
+D=349: 189961809 primes tested, 3 found, lambda = sum 1/p = 2.5213
+D=373: 189961809 primes tested, 2 found, lambda = sum 1/p = 2.5215
+D=381: 189961809 primes tested, 2 found, lambda = sum 1/p = 2.5163
+D=389: 189961809 primes tested, 4 found, lambda = sum 1/p = 2.5216
+D=485: 189961808 primes tested, 0 found, lambda = sum 1/p = 2.3139
+D=557: 189961809 primes tested, 1 found, lambda = sum 1/p = 2.5224
+D=573: 189961809 primes tested, 2 found, lambda = sum 1/p = 2.5189
+D=677: 189961809 primes tested, 2 found, lambda = sum 1/p = 2.5227
+D=701: 189961809 primes tested, 1 found, lambda = sum 1/p = 2.5227
+53: 5 
+61: 
+69: 5 17 52469057 
+77: 418270987 
+85: 204520559 
+93: 13 
+101: 7 19301 1656198217 
+109: 5 11 19 359 809 54613567 59023889 
+133: 
+141: 
+149: 7 
+157: 9613 
+165: 199 887503 
+173: 227 392893 
+181: 
+197: 1431615389 1936558571 
+269: 11 63599387 
+349: 41 173 89477 
+373: 2003 218224379 
+381: 11 23 
+389: 19 29 3523579 5401027 
+485: 
+557: 20961121 
+573: 467 15761 
+677: 43 819391 
+701: 5569 

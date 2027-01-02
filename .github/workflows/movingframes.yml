@@ -1,0 +1,23 @@
+name: MovingFrames
+
+on:
+  push:
+    paths: ["MovingFrames/**", "lean-toolchain", "lake-manifest.json", ".github/workflows/movingframes.yml"]
+  pull_request:
+    paths: ["MovingFrames/**", "lean-toolchain", "lake-manifest.json", ".github/workflows/movingframes.yml"]
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch the Mathlib cache
+        run: lake exe cache get
+      - name: Controls, phases with warnings as errors, axiom audit
+        run: lake env bash MovingFrames/check.sh
