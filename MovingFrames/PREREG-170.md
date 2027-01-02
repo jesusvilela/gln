@@ -14,3 +14,8 @@ range, full mode: 4·10⁸ < d ≤ 4.5·10⁸.
 * **P290:** the ω coefficient is negative by more than 3 SE in both models.
 * **P291 (independence):** adding K changes the ω coefficient by less than
   2 SE of the joint-model estimate.
+
+## Outcome (recorded after the run)
+
+* **P290 held:** −0.00166 ± 0.00020 and −0.00253 ± 0.00020.
+* **P291 failed:** a shift of 0.00087 (4.3 SE), away from zero.

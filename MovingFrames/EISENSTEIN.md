@@ -1,4 +1,4 @@
-# Eisenstein discriminants: what phases 139–169 found
+# Eisenstein discriminants: what phases 139–170 found
 
 For squarefree d ≡ 5 mod 8, ℤ[√d] has unit index 1 or 3 in O_K. Index 1
 holds exactly when d is an **Eisenstein discriminant**: the fundamental unit
@@ -90,6 +90,10 @@ and 0.148 are empirical, and their numbers are source-reported here.
   1.03–1.09·10⁹ it is −0.00523 ± 0.00017, matching d^{−1/6}. The §168 window
   is 2.7 SE off, and a large-ℓ stall seen there did not replicate (§169).
 
+* **ω is not the cube effect.** With K in the model the ω coefficient grows
+  from −0.00166 to −0.00253 per prime factor (§170, 5·10⁶ fresh d). Larger ω
+  removes cube conditions, so K masks part of the ω effect.
+
 ## Literature (§164)
 
 Breuer–Punch: #Cl(ℤ[√d]) = 3·h(d) exactly for Eisenstein d, and cubic
@@ -113,4 +117,4 @@ relates unit residues to Scholz's theorem. It has not been read.
   (§159), and whether the step/slope difference of §157–§158 is the same
   phenomenon.
 
-Pre-registrations: [PREREG-139](PREREG-139.md) … [PREREG-169](PREREG-169.md).
+Pre-registrations: [PREREG-139](PREREG-139.md) … [PREREG-170](PREREG-170.md).

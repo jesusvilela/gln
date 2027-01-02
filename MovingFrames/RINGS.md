@@ -1,6 +1,6 @@
 # z = ḡ/g in five rings: what the roots of unity decide
 
-A standalone summary of phases 121–169. It sits alongside
+A standalone summary of phases 121–170. It sits alongside
 [RAY_DEPTH.md](RAY_DEPTH.md) (ℤ[i]) and [QUARTIC_LAW.md](QUARTIC_LAW.md).
 **Proved** means a Lean theorem with the standard axioms only; **measured**
 means a pre-registered computation. Everything here is what classical
@@ -102,6 +102,7 @@ parameter. Averaged over primes, it predicts:
 | decay of the cube effect | 1.0·10⁶ fresh d near 5·10⁶ vs §166 | ratio 2.285 ± 0.078: fades (not constant, +16.5 SE), faster than d^{−1/6} (−3.3 SE); θ ≈ 0.195 (§167) |
 | cube effect at 10⁹ | 3,039,625 fresh d, 10⁹ < d ≤ 1.03·10⁹ | −0.00599 ± 0.00023: slower decay than predicted (−3.0 SE); fall from §166 only 1.9 SE (§168) |
 | large-ℓ stall, fresh d | 6,079,294 d, 1.03·10⁹ < d ≤ 1.09·10⁹ | not replicated (−0.50 SE); pooled −0.00523 ± 0.00017 follows d^{−1/6}; §168 window 2.7 SE off (§169) |
+| ω with the cube count | 5,066,022 fresh d, 4·10⁸ < d ≤ 4.5·10⁸ | ω −0.00166 → −0.00253 with K: K masks ω, does not explain it (§170) |
 | fourth-power bit of u, given a square and 4 ∣ n | 30 d ≤ 50 | 1/2 within 1.06 SE (§139) |
 
 The "entanglement" is concrete. If ℓ | n, then εp ≡ 1 mod ℓ, so the laws
@@ -133,7 +134,7 @@ three imaginary rings:
   It is not a 3-torsion proxy: at d ~ 10⁸ its slope is the same with or
   without v₃(h(−3d)) (§156).
 
-The Eisenstein-discriminant thread (§139–§169) is summarised in
+The Eisenstein-discriminant thread (§139–§170) is summarised in
 [EISENSTEIN.md](EISENSTEIN.md).
 
-Pre-registrations: [PREREG-121](PREREG-121.md) … [PREREG-169](PREREG-169.md).
+Pre-registrations: [PREREG-121](PREREG-121.md) … [PREREG-170](PREREG-170.md).
