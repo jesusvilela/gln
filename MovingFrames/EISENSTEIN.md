@@ -48,6 +48,8 @@ at a prime that is partially ramified in a cubic field.
   mildly preferred. With 5·10⁷ d above 10⁹ (§189), β = 1.115. The
   eight-range asymptote is 0.97 ± 0.10, and the drift is preferred by Δχ² 4.8.
   So β > 1 is a finite-d effect fading like d^{−1/6}.
+  Any second-order term behind this must nearly vanish for primes, because
+  §149's prime bins do not drift (note under §189).
 
 How this relates to the literature: the abstract of
 [Breuer–Punch](https://arxiv.org/abs/2507.06579) calls the Eisenstein

@@ -4087,4 +4087,11 @@ one that does not. Breuer–Punch's fit up to 10¹¹ (0.148·p^{−1/6} for
 primes) would be the sharper constraint. Their per-range residuals are not
 available here.
 
+A sharper constraint comes from data already in hand. §149's four prime bins
+over 10⁶ < p ≤ 2·10⁸ gave 0.146, 0.150, 0.147 and 0.159. Those are flat or
+rising, whereas B = 4.7 would make them fall by about 12% from the lowest bin
+to the highest. So if a second-order term explains the fading β, it must
+nearly vanish for primes. An example would be one ∝ ∏r(p)·(∏r(p) − 1) in
+place of ∏r(p)². That is a constraint on the form, not a derivation.
+
 Run `lake env bash MovingFrames/check.sh` from the repository root.
