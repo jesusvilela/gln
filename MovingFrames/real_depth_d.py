@@ -43,13 +43,14 @@ def order(x, n, F, M):      # order of x in a group of order n (x^n = 1)
 f = lambda q, e: (q**(2*e+1) + 1) / ((q + 1) * q**(2*e))
 E2 = U
 S1 = S0 = T1 = T0 = So = So2 = 0.0; To = 0; cnt = 0
-bad2 = 0                                   # phase 134: exceptions to (2 | m iff p = 1 mod 8 for D=2, 1 or 19 mod 24 for D=3)
+bad2 = bad3 = 0                                   # phase 134: exceptions to (2 | m iff p = 1 mod 8 for D=2, 1 or 19 mod 24 for D=3)
 for p in range(max(LO, 3), N + 1):
     if spf[p] != p or abs(Ng) % p == 0 or D % p == 0: continue
     n = p - jac(D, p); F = fac(n)
     oe = order(E2, n, F, p); h = oe * 2 // gcd(oe, 2)            # |<-1, eps^2>| = lcm(2, ord eps^2)
     m = n // h; Fm = fac(m)
-    bad2 += (m % 2 == 0) != ((p % 8 == 1) if D == 2 else (p % 24 in (1, 19)))
+    bad2 += (m % 2 == 0) != (jac(-D, p) == 1 and jac(2 + 2 * U[0], p) == 1)    # phase 141: the phase 138 rule
+    bad3 += n % 3 == 0 and m % 3 != 0
     unc = 1.0
     for q, e in Fm.items(): unc *= f(q, e)
     inG2 = (n // 2) % h == 0                                        # H inside G^2
@@ -76,4 +77,4 @@ if mode == 'run':
     mo = So / cnt; se = ((So2 / cnt - mo * mo) / cnt) ** .5; po = To / cnt; sp = (pc * (1 - pc) / cnt) ** .5
     print(f'   observed mean {mo:.6f} (SE {se:.6f}): conditional {(mo-mc)/se:+.2f} SE, unconditional {(mo-mu)/se:+.2f} SE')
     print(f'   observed maximal {po:.6f}: conditional {(po-pc)/sp:+.2f} SE, unconditional {(po-pu)/sp:+.2f} SE')
-    print(f'   exceptions to (2 | m iff p = 1 mod 8 for D=2, 1 or 19 mod 24 for D=3): {bad2}')
+    print(f'   exceptions to (2 | m iff (-D/p) = ((2 + tr u)/p) = 1): {bad2}; primes with 3 | n but 3 not dividing m: {bad3}')
