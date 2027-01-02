@@ -30,3 +30,7 @@ Kill: any of (a)–(c) outside 3 SE of D(ℓ).
 * **Deviation:** the D(13) and D(17) values above were mis-computed by hand.
   The correct values of the pre-registered formula are 0.562140 and
   0.561624; these were used in the test.
+
+## Post-publication correction (§118)
+
+The corrected formula equals C_ℓ of §77, so this is a rediscovery; only the held-out data are new.

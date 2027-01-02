@@ -20,3 +20,7 @@ Kill: budget exhausted without P188.
 * **Stretch achieved:** `square_law_split`.
 * 2 failed compiles (a missing Nontrivial instance, then the direction of
   the reciprocity rewrite), within the budget of 8. Standard axioms only.
+
+## Post-publication correction (§118)
+
+Both theorems restate §78 (gen_square_law_seven and gen_square_law_one, with split_square_iff).

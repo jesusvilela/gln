@@ -1,6 +1,6 @@
 # The collision depth of Gaussian ray labels
 
-A standalone summary of phases 21–24 and 63–117. Every statement marked
+A standalone summary of phases 21–24 and 63–118. Every statement marked
 **proved** is a Lean theorem checked with only the standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`). Statements marked
 **measured** are computations, not proofs, and **conjectural** marks a
@@ -54,11 +54,10 @@ a prime p ≡ ±1 mod 4.
 | Statement | Lean |
 |---|---|
 | Square law: if 2 divides B, then r(p) divides B/2 iff p ≡ ±1 mod 5 | [`square_law_seven`, `square_law_one`](Phase74.lean) |
-| Square law for every ℓ and g: if 8 ∣ p ∓ 1, then r(p) divides B/2 iff p is a square mod ℓ | [`square_law_inert`, `square_law_split`](Phase114.lean) |
 | z is a square in its group iff p is a square mod ℓ, at every odd p ≠ ℓ | [`square_all_inert`, `square_all_split`](Phase115.lean) |
 | If p is not a square mod ℓ, gcd(ρ, 4) = 4: the unit at the first collision has order 4 | [`unit_four_inert`, `unit_four_split`](Phase116.lean) |
 | The other rows of the unit-order table, given the fourth-power bit | [`gcd_two_of_square`, `gcd_four_of_square_even`, `gcd_one_of_fourth`](Phase117.lean) |
-| For every split ℓ = gḡ: if 2 divides B, then r_ℓ(p) divides B/2 iff ℓ is a square mod p | [`gen_square_law_seven`, `gen_square_law_one`](Phase78.lean) |
+| For every split ℓ = gḡ: if 2 divides B, then r_ℓ(p) divides B/2 iff ℓ is a square mod p | [`gen_square_law_seven`, `gen_square_law_one`](Phase78.lean) (restated, redundantly, in [Phase114](Phase114.lean)) |
 | Quartic reduction, inert: at p ≡ 15 mod 16, r_ℓ(p) ∣ B/4 iff g^{(p²−1)/4} ≡ 1 mod p | [`quartic_inert`](Phase94.lean) |
 | Quartic reduction, split: at p ≡ 1 mod 16, r_ℓ(p) ∣ B/4 iff g^{(p−1)/4} ≡ ḡ^{(p−1)/4} mod π | [`quartic_split`](Phase95.lean) |
 
@@ -119,17 +118,17 @@ r(p) | B/4.
   where the next 2-adic bit is free. Explained by ρ/r = gcd(ρ, 4), a
   fact proved in Lean for any field (`coll_least`, §106; checked in all
   primes below 10⁶, §100).
-* **Maximal depth** (*measured*, §107–§108). The proportion of primes with
-  r(p) = B fits A₃·[½ + ¼/(1 − 1/(ℓ(ℓ−1)))], an Artin-type constant
-  corrected for the entanglement of q = ℓ with the square law. The
-  uncorrected constant was killed at +16.6 SE for ℓ = 5. Each branch (B odd;
+* **Maximal depth, re-tested** (*measured*, §107–§110). This is the
+  density constant C_ℓ above, rediscovered in §108 (§118 records the
+  duplication). It held on further held-out ranges up to 6·10⁷, also branch
+  by branch. Each branch (B odd;
   B even with (ℓ/p) = ∓1) also fits on held-out ranges (§109–§110); with
   2.3 million primes, ℓ = 13 and 17 also reject the uncorrected constant.
 * **Average depth** (*measured*, §111–§112). E[r/B] fits a Stephens-type
   constant once ℓ | B is entangled with both the square law and the
   quartic law (εp ≡ 1 mod ℓ is a fourth power). The model without the
   quartic entanglement was killed at +4.9 SE for ℓ = 5. The cube bit shows
-  no analogous law (§113).
+  no analogous law (§113, which repeats the q = 3 finding above).
   With the square and quartic laws this predicts ρ/r for every ℓ wherever
   the 2-adic position is fixed: 825,099 cases, no exceptions (§103). The
   remaining cases fit independent fair higher bits (χ² p ≈ 0.95, §105).

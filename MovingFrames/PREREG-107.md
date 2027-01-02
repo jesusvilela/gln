@@ -30,3 +30,7 @@ Kill: P177 outside 4 SE for either sample, or any P178 exception.
   The eleven other ℓ pooled (863,456 primes below 10⁶) gave 0.56183,
   +1.67 SE, inside the bound.
 * **P178 held:** 0 exceptions in both samples.
+
+## Post-publication correction (§118)
+
+§75/§77 had already derived the density constant C_ℓ, so P177 was designed in ignorance of the repository.

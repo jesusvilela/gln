@@ -17,3 +17,7 @@ Kill: a P187 exception.
 * **Q4:** no deterministic class. ℓ = 13: every εp mod 13 class at
   0.326–0.338 (about 6,200 each); ℓ = 5: 0.331–0.334; p mod 9: 0.329–0.335.
 * **P187:** vacuous; the held-out range was not run.
+
+## Post-publication correction (§118)
+
+This largely repeats the earlier finding that no congruence forces z to be a q-th power for q = 3, 7, 11.

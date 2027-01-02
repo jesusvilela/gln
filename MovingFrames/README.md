@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–117, including these two files.
+The combined check.sh now covers phases 01–118, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and seventeen phases can be checked together with
+degrees at ramified places. All one hundred and eighteen phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–117 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–118 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2365,6 +2365,9 @@ standard axioms.
 
 ## 107 · How often the depth is maximal (prediction killed)
 
+> **Correction (§118):** this question was already answered in §75, §77
+> and §86. The "killed" prediction ignored the constant C_ℓ derived there.
+
 [Pre-registered](PREREG-107.md). This is an Artin-type question (the
 two-variable Artin problem of Moree–Stevenhagen is classical). From §106:
 * when B is odd, the 2-part of r(p) is full;
@@ -2378,6 +2381,9 @@ primes with r(p) = B. The exact part held: r(p) < B whenever B is even and
 pooled below 10⁶, gave +1.67 SE.
 
 ## 108 · The correction: q = ℓ is entangled with the square law (held out)
+
+> **Correction (§118):** the formula below is C_ℓ of §77, rediscovered. What
+> is new here is only the additional held-out data.
 
 Diagnosis (post hoc): the per-q rates were all 1/q. But ℓ | B forces
 p ≡ ±1 mod ℓ, so (ℓ/p) = 1, which already rules out r = B when B is even.
@@ -2466,6 +2472,9 @@ quartic law. This is a heuristic fit, not a theorem.
 
 ## 113 · No cubic law (measured, negative)
 
+> **Correction (§118):** this largely repeats the earlier finding that no
+> congruence forces z to be a q-th power for q = 3, 7 or 11.
+
 [Pre-registered](PREREG-113.md). At primes p < 2·10⁶ with 3 | B, the
 rate at which z is a cube in G was tabulated by εp mod ℓ and by p mod 9
 ([cubic_bit.py](cubic_bit.py)). Every class for ℓ = 13 (about 6,200 primes
@@ -2477,6 +2486,10 @@ entanglement of the §112 kind, consistent with the Artin factors fitting
 there.
 
 ## 114 · The square law for every ℓ, proved (Lean)
+
+> **Correction (§118):** this duplicates §78 (`gen_square_law_seven`,
+> `gen_square_law_one`, with `split_square_iff`). Phase114.lean adds nothing
+> beyond restating those theorems.
 
 [Pre-registered](PREREG-114.md). Phase 74 proved the square law only for
 g = 2+i. [Phase114.lean](Phase114.lean) proves it for every prime
@@ -2546,5 +2559,34 @@ theorem, except that "z is a fourth power" is a hypothesis. The quartic
 law of §101–§102 supplies that bit on paper, via Gauss's quartic
 reciprocity, which is not formalised. There were 2 failed compiles.
 Standard axioms only.
+
+## 118 · Correction: three recent phases duplicated earlier work
+
+A reread of this README and of [RAY_DEPTH.md](RAY_DEPTH.md) found that
+three of phases 99–117 repeat results already here. I designed them after
+a context reset and did not search the earlier sections first.
+
+* **§107–§108.** The maximal-depth density, with the q = ℓ / square-law
+  entanglement, is §75's (29/19)·A and §77's
+  C_ℓ = A·(1 + ℓ(ℓ−1)/(2(ℓ² − ℓ − 1))). This is algebraically the same
+  as §108's A₃·[½ + ¼/(1 − 1/(ℓ(ℓ−1)))], since A₃ = 2A. So §107's
+  "kill" was of a model the repository had already superseded, and §108
+  is a rediscovery. §109–§110 stand as further held-out confirmations of
+  C_ℓ, on ranges up to 6·10⁷.
+* **§113.** The cube-bit test largely repeats the earlier finding that no
+  congruence forces z to be a q-th power for q = 3, 7 or 11.
+* **§114.** `square_law_inert` and `square_law_split` restate §78's
+  `gen_square_law_seven` and `gen_square_law_one`; `split_square_iff`
+  already converted between the two forms.
+
+Checked against the archive and, as far as I can tell, not duplicated:
+* §99–§106: the unit order, ρ/r = gcd(ρ, 4) and its Lean proof, the
+  quartic law for 8 | p ∓ 1 and for B odd;
+* §111–§112: the average depth and its quartic entanglement;
+* §115–§117: the square law at every odd p, and the unit-order table in
+  Lean.
+
+Process change: before each new pre-registration, search README.md and
+RAY_DEPTH.md for the quantity in question.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
