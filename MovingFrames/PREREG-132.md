@@ -15,3 +15,12 @@ h̄/h = ḡ/g and h·h̄ = 4ℓ. This identification is stated, not formalised.
 * Budget: at most 5 failed compiles.
 
 Kill: budget exhausted.
+
+## Outcome (recorded after the proof)
+
+* **P216 held:** `square_law_eisenstein_split`, `square_law_eisenstein_inert`
+  (with `two_unit`, `four_mul_pow`), standard axioms.
+* 1 failed compile (an equation orientation, a cast after `simpa`, a
+  non-existent lemma name; fixed together).
+* The identification h = 2g: checked numerically (h̄·g = h·ḡ and
+  h·h̄ = 4ℓ) for all 1,681 pairs |a|, |b| ≤ 20; not formalised.

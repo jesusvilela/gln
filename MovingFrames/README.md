@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–131, including these two files.
+The combined check.sh now covers phases 01–132, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and thirty-one phases can be checked together with
+degrees at ramified places. All one hundred and thirty-two phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–131 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–132 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2831,5 +2831,17 @@ every d and any target ring of characteristic p (ℤ[√d]/p itself, or a
 residue field). The proof needs no factorisation of p and no class-number
 assumption. ℤ[ω] is not covered. There were 2 failed compiles, and only the
 standard axioms are used.
+
+## 132 · The square law for ℤ[ω] via ℤ[√−3] (Lean)
+
+[Pre-registered](PREREG-132.md). For g = a + bω, the element
+h = 2g = (2a − b) + b√−3 lies in ℤ[√−3], with h̄/h = ḡ/g and h·h̄ = 4ℓ.
+[Phase132.lean](Phase132.lean) proves `four_mul_pow` ((4ℓ)^{(p−1)/2} =
+ℓ^{(p−1)/2} in characteristic p), then `square_law_eisenstein_split` and
+`square_law_eisenstein_inert` from §130–§131 with d = −3. So the square law
+used for ℤ[ω] in §123–§129 is proved, up to the identification
+h = 2g. That identification is stated, not formalised, and was checked
+numerically for all |a|, |b| ≤ 20. There was 1 failed compile, and only
+the standard axioms are used.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
