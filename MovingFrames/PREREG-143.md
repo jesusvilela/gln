@@ -16,3 +16,15 @@ takes units as decimal strings; it reproduces the d = 2, 3 results).
   the deficit is not replicated, and §142's observation is retired as a
   chance selection. In between is inconclusive.
 * **P239 (control):** the C count lies in its central 99% interval.
+
+## Outcome (recorded after the run)
+
+* **P238 inconclusive:** I has 20 hits against λ = 31.69 (P(X ≤ 20) = 0.018).
+  That is between the registered thresholds, so the deficit is neither
+  replicated nor retired.
+* **P239 held:** C has 24 against λ = 32.54 (99% interval 19–48; P(X ≤ 24) = 0.074).
+* Exploratory: the control rings fall short too. Pooled over all 56 rings of
+  §142–§143 there are 108 hits against 137.3. By band: [5, 10²) 39 vs 50.3,
+  [10², 10⁴) 29 vs 38.0, [10⁴, 10⁶) 10 vs 22.7, [10⁶, 4·10⁹) 30 vs 26.3.
+  If real, this is a general shortfall against the 1/p heuristic at small
+  and medium p, not an index-3 effect. Tested on new rings in phase 144.
