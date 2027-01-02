@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–186, including these two files.
+The combined check.sh now covers phases 01–187, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and eighty-six phases can be checked together with
+degrees at ramified places. All one hundred and eighty-seven phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–186 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–187 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2870,7 +2870,7 @@ computed, nothing else about ε is needed. The maximal-depth share, about
 absorbs most of G. Whether an averaged constant exists (it would couple
 to Artin's problem for ε) is not addressed.
 
-**Summary of §139–§186.** [EISENSTEIN.md](EISENSTEIN.md) collects the
+**Summary of §139–§187.** [EISENSTEIN.md](EISENSTEIN.md) collects the
 Eisenstein-discriminant thread.
 
 **Summary of §121–§136.** [RINGS.md](RINGS.md) collects the five-ring
@@ -4016,5 +4016,18 @@ The best estimate stays β ≈ 1.2, about 5 SE above 1. The claims in §182–§
 that β "clearly" exceeds 1 rest on that combined figure, not on any single
 range. If the value drifted down at large d, the β > 1 excess would be a
 finite-range effect. One more range above 9·10⁸ would test that.
+
+## 187 · No drift at 1.1·10⁹ (held)
+
+[Pre-registered](PREREG-187.md). Fresh 1.1·10⁹ < d ≤ 1.18·10⁹ (8,105,649
+d; [eisenstein_ram_1p18e9.txt](eisenstein_ram_1p18e9.txt)):
+
+* **P318 held:** β = 1.14 (68% range 1.02–1.27). That is 1.1 half-widths
+  above 1 and 0.6 below 1.21. The kill did not fire.
+* Also: the within-ω slope is +3.0 SE from zero. Composites predict primes
+  to within −1.54 SE.
+* **Six-range summary:** β = 1.20 ± 0.04, with heterogeneity χ² 6.9 on 5 df.
+  The ranges are §175, §177, §174, §182, §186 and §187, from 2·10⁷ to
+  1.18·10⁹. §186's 0.94 now looks like a fluctuation and not a drift.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

@@ -1,0 +1,28 @@
+omega, d-bin (1, 0): 157232 d, mean L 0.0009, c = 0.109 +- 0.039
+omega, d-bin (1, 0): 218721 d, mean L 0.0010, c = 0.123 +- 0.033
+omega, d-bin (1, 0): 171691 d, mean L 0.0010, c = 0.109 +- 0.037
+omega, d-bin (1, 0): 211666 d, mean L 0.0010, c = 0.145 +- 0.033
+omega, d-bin (1, 0): 199678 d, mean L 0.0010, c = 0.149 +- 0.034
+omega, d-bin (2, 0): 519970 d, mean L 0.0665, c = 0.153 +- 0.021
+omega, d-bin (2, 0): 514325 d, mean L 0.1065, c = 0.169 +- 0.021
+omega, d-bin (2, 0): 524848 d, mean L 0.1341, c = 0.199 +- 0.021
+omega, d-bin (2, 0): 520549 d, mean L 0.1573, c = 0.180 +- 0.021
+omega, d-bin (2, 0): 520185 d, mean L 0.1764, c = 0.203 +- 0.021
+omega, d-bin (3, 0): 542428 d, mean L 0.2264, c = 0.176 +- 0.021
+omega, d-bin (3, 0): 542403 d, mean L 0.2676, c = 0.207 +- 0.021
+omega, d-bin (3, 0): 542377 d, mean L 0.2856, c = 0.210 +- 0.021
+omega, d-bin (3, 0): 542392 d, mean L 0.3073, c = 0.203 +- 0.021
+omega, d-bin (3, 0): 542541 d, mean L 0.3383, c = 0.241 +- 0.021
+omega, d-bin (4, 0): 280785 d, mean L 0.4042, c = 0.281 +- 0.029
+omega, d-bin (4, 0): 280791 d, mean L 0.4399, c = 0.273 +- 0.029
+omega, d-bin (4, 0): 280785 d, mean L 0.4637, c = 0.261 +- 0.029
+omega, d-bin (4, 0): 280791 d, mean L 0.4902, c = 0.204 +- 0.029
+omega, d-bin (4, 0): 280792 d, mean L 0.5212, c = 0.253 +- 0.029
+omega, d-bin (5, 0): 86136 d, mean L 0.5996, c = 0.212 +- 0.052
+omega, d-bin (5, 0): 86143 d, mean L 0.6365, c = 0.285 +- 0.052
+omega, d-bin (5, 0): 86133 d, mean L 0.6651, c = 0.299 +- 0.052
+omega, d-bin (5, 0): 86147 d, mean L 0.6979, c = 0.300 +- 0.052
+omega, d-bin (5, 0): 86140 d, mean L 0.8264, c = 0.453 +- 0.052
+model c = A exp(beta L): beta = 1.140 (68% range 1.015 .. 1.265), A = 0.1490, chi2 20.4 on 23 df; at beta = 1: chi2 21.6
+within-omega slope gamma = 0.408 +- 0.136 (+3.01 SE); proportional-model value ~ mean c = 0.213
+composite-only fit: beta 1.050 (0.910 .. 1.190), A 0.1552; prime cells: c = 0.1287 +- 0.0156; predicted 0.1554 +- 0.0076; difference -1.54 SE

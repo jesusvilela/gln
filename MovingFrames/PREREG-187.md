@@ -10,3 +10,7 @@ against a five-range mean of 1.21 ± 0.04. Fresh range:
   within 2 half-widths of 1.21.
 * **Kill for "β ≈ 1.2 at all scales":** β < 1 on this range as well. Two
   successive large-d ranges below 1 would favour a drift.
+
+## Outcome (recorded after the run)
+
+* **P318 held:** β = 1.140 (1.015–1.265). The kill did not fire.

@@ -1,4 +1,4 @@
-# Eisenstein discriminants: what phases 139–186 found
+# Eisenstein discriminants: what phases 139–187 found
 
 For squarefree d ≡ 5 mod 8, ℤ[√d] has unit index 1 or 3 in O_K. Index 1
 holds exactly when d is an **Eisenstein discriminant**: the fundamental unit
@@ -40,7 +40,8 @@ at a prime that is partially ramified in a cubic field.
   half-widths (§185).
 * **Range to range.** On 8·10⁸ < d ≤ 8.8·10⁸, β = 0.94. The five-range mean is
   1.21 ± 0.04, with heterogeneity χ² 6.7 on 4 df (§186). A downward drift at
-  large d is not excluded.
+  large d is not excluded. At 1.1·10⁹ (§187), β = 1.14. The six-range mean is
+  1.20 ± 0.04, with χ² 6.9 on 5 df, so there is no drift.
 
 How this relates to the literature: the abstract of
 [Breuer–Punch](https://arxiv.org/abs/2507.06579) calls the Eisenstein
@@ -196,4 +197,4 @@ relates unit residues to Scholz's theorem. It has not been read.
   (§159), and whether the step/slope difference of §157–§158 is the same
   phenomenon.
 
-Pre-registrations: [PREREG-139](PREREG-139.md) … [PREREG-186](PREREG-186.md).
+Pre-registrations: [PREREG-139](PREREG-139.md) … [PREREG-187](PREREG-187.md).
