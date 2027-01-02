@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–154, including these two files.
+The combined check.sh now covers phases 01–155, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and fifty-four phases can be checked together with
+degrees at ramified places. All one hundred and fifty-five phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–154 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–155 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -3313,5 +3313,30 @@ Eisenstein, and c roughly triples from v₃ = 0 to v₃ ≥ 2. Through Scholz
 reflection this is a statement about the 3-part of Cl(Q(√d)). It fits the
 Ext¹-heuristic picture of Breuer–Punch (§2.3), but no formula is derived,
 so this is measured only.
+
+## 155 · A joint model for the Eisenstein share (one prediction failed)
+
+[Pre-registered](PREREG-155.md). Fit on the §154 data: share =
+1/3 − c·d^{−1/6}, c = 0.070 + 0.057(ω − 1) + 0.130·min(v₃(h(−3d)), 2)
+([eisenstein_joint.py](eisenstein_joint.py)). Scored with the coefficients
+fixed on fresh 3·10⁶ < d ≤ 4.5·10⁶ (113,779 d in 13 cells;
+[eisenstein_joint_4p5e6.txt](eisenstein_joint_4p5e6.txt)):
+
+| model (fixed coefficients) | χ² on 13 cells | p |
+|---|---|---|
+| joint (ω and v₃) | 14.37 | 0.35 |
+| ω only | 36.48 | < 0.001 |
+| v₃ only | 17.07 | 0.20 |
+
+* **P260 held:** the joint model predicts every cell within 2 SE.
+* **P261 failed in part:** the ω-only model is worse by 22 (held), but the
+  v₃-only model is worse by only 2.7, short of the registered 10.
+
+So at d ≈ 4·10⁶ the 3-torsion variable carries most of the signal, and ω
+adds little that this sample can resolve. That is a weaker ω role than
+§150–§152 suggested at d ~ 10⁸ (where v₃ was not available), and the two
+ranges differ. Whether the ω trend is partly a proxy for 3-torsion at large
+d is open. Testing that needs class numbers at d ~ 10⁸, beyond the
+reduced-form counter used here.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

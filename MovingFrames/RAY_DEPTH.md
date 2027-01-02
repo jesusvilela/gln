@@ -2,7 +2,7 @@
 
 For the same questions in ℤ[ω], ℤ[√−2] and ℤ[√2], see [RINGS.md](RINGS.md).
 
-A standalone summary of phases 21–24 and 63–154. Every statement marked
+A standalone summary of phases 21–24 and 63–155. Every statement marked
 **proved** is a Lean theorem checked with only the standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`). Statements marked
 **measured** are computations, not proofs, and **conjectural** marks a
@@ -184,7 +184,8 @@ r(p) | B/4.
   either (§152: within ω = 2, 3, −0.6 and −1.5 SE). 3-torsion matters
   separately: d with 3 | h(−3d) are less often Eisenstein, 0.294 against
   0.319 (+7.2 SE in c, §153), with a dose-response in v₃(h(−3d)):
-  0.321, 0.310, 0.298, 0.296 (§154). Unit-Wieferich primes below 4·10⁹
+  0.321, 0.310, 0.298, 0.296 (§154). A joint ω + v₃ model predicts fresh
+  cells (χ² 14.4 on 13), though v₃ alone nearly does as well (§155). Unit-Wieferich primes below 4·10⁹
   in the 30 rings: 64 against λ = 73.0, controls exact (§142). A suspected
   shortfall (§143) was retired on 1,767 fresh rings: ratio 0.979, −1.2 SE
   (§144).
@@ -227,4 +228,4 @@ r(p) | B/4.
   * quartic reciprocity in Lean, the one classical input to the quartic law.
 
 Pre-registrations with outcomes and failed attempts:
-[PREREG-63](PREREG-63.md) … [PREREG-154](PREREG-154.md).
+[PREREG-63](PREREG-63.md) … [PREREG-155](PREREG-155.md).
