@@ -13,3 +13,8 @@ p ≡ 15 mod 16, and no general version exists.
 * Budget: at most 5 failed compiles.
 
 Kill: budget exhausted.
+
+## Outcome (recorded after the proof)
+
+* **P196 held:** `quartic_inert_all`, with the standard axioms.
+* 1 failed compile (a `set` hid an expression from `rw`).

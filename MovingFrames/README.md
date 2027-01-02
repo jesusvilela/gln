@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–120, including these two files.
+The combined check.sh now covers phases 01–121, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and twenty phases can be checked together with
+degrees at ramified places. All one hundred and twenty-one phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–120 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–121 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2626,5 +2626,20 @@ imbalance of Chebyshev type. Using the observed class shares in place of
 ½ and ⅛ reduces the deviations to +0.51, +0.70 and +0.64 SE. The
 imbalance accounts for about a quarter SE of each run; the rest is within
 noise.
+
+## 121 · The inert quartic reduction at every inert prime (Lean)
+
+[Pre-registered](PREREG-121.md), after checking that only Phase 94's
+p ≡ 15 mod 16 version existed. [Phase121.lean](Phase121.lean),
+`quartic_inert_all`: for every prime p ≡ 3 mod 4 with p ≠ ℓ, and z = ḡ·g⁻¹
+mod p,
+
+> z^{(p+1)/4} = 1 ⟺ g^{(p²−1)/4} = 1 in ℤ[i]/p.
+
+So at every inert prime, including p ≡ 7 mod 16 and B odd, the
+fourth-power bit that §117 takes as a hypothesis is exactly the quartic
+character of g in F_{p²}. Quartic reciprocity, which would evaluate that
+character through p mod ℓ, remains the one unformalised step. There was 1
+failed compile. Standard axioms only.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
