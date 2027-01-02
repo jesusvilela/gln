@@ -29,3 +29,9 @@ conditioning (z uniform).
 
 An implicit assumption is tested too: ℤ[√−2] has no fourth-power law and
 neither ring has an ℓ-power law. Kill: P208 or P209 failing.
+
+## Outcome (recorded after the run)
+
+* **P208 held:** −0.19, −0.17, −0.53, +0.12, +0.63, +0.18 SE.
+* **P209 held:** unconditional off by +14.68, +4.46, +49.49, +3.92 SE for
+  the four registered g (also +0.33 and +1.72 SE for the others).

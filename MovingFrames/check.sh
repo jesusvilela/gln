@@ -61,6 +61,7 @@ python3 MovingFrames/eisenstein_cubic.py 200000
 python3 MovingFrames/eisenstein_law.py 5 200000
 python3 MovingFrames/eisenstein_depth.py 200000 3 1
 python3 MovingFrames/sqrt2_depth.py 200000 3 1
+python3 MovingFrames/ring_mean.py run 200000 w 3 1
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
 mkdir -p "$out/MovingFrames"

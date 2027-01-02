@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–127, including these two files.
+The combined check.sh now covers phases 01–128, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and twenty-seven phases can be checked together with
+degrees at ramified places. All one hundred and twenty-eight phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–127 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–128 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2754,5 +2754,28 @@ are 48453023 (5+3√−2), 5963449 (6+ω) and 648841 (9+4ω); the full list is
 46, about −1.2 σ), as in ℤ[i] (27 against 30.4). That is within noise, and
 noted without interpretation. The heuristic predicts infinitely many in
 each ring; nothing here proves it.
+
+## 128 · Mean depth in ℤ[ω] and ℤ[√−2] (held)
+
+[Pre-registered](PREREG-128.md). A parameter-free model
+([ring_mean.py](ring_mean.py)) in place of §112's infinite products. For
+each prime, z is taken uniform in G, conditioned only on the known laws
+(the square law, plus the cubic law in ℤ[ω]). The expected r/m is computed
+exactly from the factorisation of n and averaged over the actual primes.
+1,270,603 primes below 2·10⁷:
+
+| g | ℓ | observed | conditional | unconditional |
+|---|---|---|---|---|
+| 3+ω | 7 | 0.725916 | 0.725978, −0.19 SE | +14.7 SE |
+| 4+ω | 13 | 0.722677 | 0.722731, −0.17 SE | +4.5 SE |
+| 7+3ω | 37 | 0.721371 | 0.721540, −0.53 SE | +0.3 SE |
+| 1+√−2 | 3 | 0.693782 | 0.693742, +0.12 SE | +49.5 SE |
+| 3+√−2 | 11 | 0.678110 | 0.677898, +0.63 SE | +3.9 SE |
+| 3+2√−2 | 17 | 0.677371 | 0.677311, +0.18 SE | +1.7 SE |
+
+So once the power laws the ring's roots of unity allow are imposed, the
+rest of z behaves as a uniform random element. That includes the
+fourth-power bit in ℤ[√−2] and any ℓ-power bit, for which the model assumes
+no law. This is a heuristic fit, not a proof of the mean's existence.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
