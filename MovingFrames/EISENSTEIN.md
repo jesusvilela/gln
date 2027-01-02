@@ -1,4 +1,4 @@
-# Eisenstein discriminants: what phases 139–176 found
+# Eisenstein discriminants: what phases 139–177 found
 
 For squarefree d ≡ 5 mod 8, ℤ[√d] has unit index 1 or 3 in O_K. Index 1
 holds exactly when d is an **Eisenstein discriminant**: the fundamental unit
@@ -101,6 +101,9 @@ and 0.148 are empirical, and their numbers are source-reported here.
   of factor size was underpowered (§174). With power and d-bins (§175), the
   within-ω slope is 0.274 ± 0.090, matching the model's 0.216 and excluding
   0 at 3 SE. Across ω, β = 1.26: about 25% stronger than the plain product.
+  Fitted on composites alone, the law predicts the prime coefficient (0.1516
+  against a measured 0.1528 ± 0.0106, §177). So c ≈ 0.15·∏_{p|d} r(p)^{1.2}
+  links Breuer–Punch's 0.148 (primes) and 0.201 (all d).
 
 ## Literature (§164)
 
@@ -128,4 +131,4 @@ relates unit residues to Scholz's theorem. It has not been read.
   (§159), and whether the step/slope difference of §157–§158 is the same
   phenomenon.
 
-Pre-registrations: [PREREG-139](PREREG-139.md) … [PREREG-176](PREREG-176.md).
+Pre-registrations: [PREREG-139](PREREG-139.md) … [PREREG-177](PREREG-177.md).

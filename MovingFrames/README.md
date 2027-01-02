@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–176, including these two files.
+The combined check.sh now covers phases 01–177, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and seventy-six phases can be checked together with
+degrees at ramified places. All one hundred and seventy-seven phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–176 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–177 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2870,7 +2870,7 @@ computed, nothing else about ε is needed. The maximal-depth share, about
 absorbs most of G. Whether an averaged constant exists (it would couple
 to Artin's problem for ε) is not addressed.
 
-**Summary of §139–§176.** [EISENSTEIN.md](EISENSTEIN.md) collects the
+**Summary of §139–§177.** [EISENSTEIN.md](EISENSTEIN.md) collects the
 Eisenstein-discriminant thread.
 
 **Summary of §121–§136.** [RINGS.md](RINGS.md) collects the five-ring
@@ -3791,5 +3791,22 @@ every unit of ZMod p is a cube when p ≡ 2 mod 3. This is the fact behind the
 goes. The norm-(±1) subgroups of 𝔽_{ℓ²}* used there are not formalised.
 Axioms: propext, Classical.choice, Quot.sound. 1 failed compile (argument
 order of `powCoprime`) against a budget of 3.
+
+## 177 · From composites to primes (held)
+
+[Pre-registered](PREREG-177.md). Fresh 1.2·10⁸ < d ≤ 2·10⁸ (8,105,706 d;
+[eisenstein_ram_2e8.txt](eisenstein_ram_2e8.txt)). Fitting c = A·exp(βL)
+on composite cells only gives β = 1.205 (68% range 1.11–1.30) and A = 0.151.
+
+* **P300 held:** extrapolated to the prime cells it predicts c = 0.1516 ±
+  0.0052. The measured value is 0.1528 ± 0.0106 (+0.10 SE). It is also
+  within 0.45 SE of Breuer–Punch's prime coefficient 0.148.
+* On the same data, all cells give β = 1.20, and the within-ω slope is
+  0.42 ± 0.11 (single d-bin, +3.8 SE).
+
+So one two-parameter law, c = A·∏_{p|d} r(p)^β with A ≈ 0.15 and β ≈ 1.2,
+connects the prime coefficient (0.148) and the all-d coefficient (0.201)
+through the Taniguchi–Thorne ramified local ratios. A and β are fitted. The
+law is not derived.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

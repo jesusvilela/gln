@@ -11,3 +11,7 @@ computed there.
 * **P300:** the prime c is within 2 SE (combined) of the composite-only
   prediction.
 * Also reported: whether the prime c is within 2 SE of Breuer–Punch's 0.148.
+
+## Outcome (recorded after the run)
+
+* **P300 held:** +0.10 SE. The measured prime c is 0.1528 ± 0.0106, +0.45 SE from 0.148.
