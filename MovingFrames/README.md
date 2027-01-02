@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–113, including these two files.
+The combined check.sh now covers phases 01–114, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and thirteen phases can be checked together with
+degrees at ramified places. All one hundred and fourteen phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–113 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–114 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2475,5 +2475,24 @@ vacuous. A plausible reading, not tested: the quartic law exists because
 ζ₄ = i lies in ℤ[i], and ζ₃ does not. So the odd-q bits carry no
 entanglement of the §112 kind, consistent with the Artin factors fitting
 there.
+
+## 114 · The square law for every ℓ, proved (Lean)
+
+[Pre-registered](PREREG-114.md). Phase 74 proved the square law only for
+g = 2+i. [Phase114.lean](Phase114.lean) proves it for every prime
+ℓ ≡ 1 mod 4 and every g with gḡ = ℓ, with p ≠ ℓ:
+
+* `square_law_inert` (p ≡ 7 mod 8): Coll g p ((p+1)/8) ↔ p is a square
+  mod ℓ;
+* `square_law_split` (p ≡ 1 mod 8): Coll g p ((p−1)/8) ↔ p is a square
+  mod ℓ.
+
+The inert case runs Phase 94's pattern with x^{p+1} = ℓ. The split case
+works modulo π with Fermat, as in Phase 74. Both finish with Euler's
+criterion and Mathlib's quadratic reciprocity. There were 2 failed
+compiles (both in `square_law_inert`; the split case compiled first
+time). Standard axioms only. The entanglements that §108 and §112 rely on
+now rest on a proved square law for every ℓ. The quartic law still rests
+on Gauss's reciprocity.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

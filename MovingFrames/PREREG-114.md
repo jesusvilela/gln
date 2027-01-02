@@ -13,3 +13,10 @@ proved the square law only for g = 2+i (ℓ = 5).
 * Budget: at most 8 failed compiles in total. Standard axioms only.
 
 Kill: budget exhausted without P188.
+
+## Outcome (recorded after the proof)
+
+* **P188 held:** `square_law_inert`, with the reduction `square_inert`.
+* **Stretch achieved:** `square_law_split`.
+* 2 failed compiles (a missing Nontrivial instance, then the direction of
+  the reciprocity rewrite), within the budget of 8. Standard axioms only.
