@@ -12,3 +12,7 @@ The smoke run on d ≤ 4·10⁵ gave χ²(X) − χ²(L) = +1.3 (seen). Fresh ra
 * **P304:** χ²(X) − χ²(L) > 9 (same number of parameters), i.e. the
   Taniguchi–Thorne shape is clearly better.
 * **Kill:** χ²(X) < χ²(L).
+
+## Outcome (recorded after the run)
+
+* **P304 held:** Δχ² = +25.0. The kill did not fire.

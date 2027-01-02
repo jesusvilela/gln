@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–179, including these two files.
+The combined check.sh now covers phases 01–180, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and seventy-nine phases can be checked together with
+degrees at ramified places. All one hundred and eighty phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–179 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–180 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2870,7 +2870,7 @@ computed, nothing else about ε is needed. The maximal-depth share, about
 absorbs most of G. Whether an averaged constant exists (it would couple
 to Artin's problem for ε) is not addressed.
 
-**Summary of §139–§179.** [EISENSTEIN.md](EISENSTEIN.md) collects the
+**Summary of §139–§180.** [EISENSTEIN.md](EISENSTEIN.md) collects the
 Eisenstein-discriminant thread.
 
 **Summary of §121–§136.** [RINGS.md](RINGS.md) collects the five-ring
@@ -3852,5 +3852,23 @@ As Taniguchi–Thorne's partially-ramified ratio predicts, the residue of p
 mod 3 does not change the per-factor exponent at this precision. That rules
 out the simplest Scholz-type (Q(√−3d)) route to β ≈ 1.2. The pooled
 exponent stays about 1.2–1.3.
+
+## 180 · The Taniguchi–Thorne shape beats a plain p^{−1/3} (held)
+
+[Pre-registered](PREREG-180.md). Fresh 3.6·10⁸ < d ≤ 4.4·10⁸ (8,105,667
+d; [eisenstein_shape_4p4e8.txt](eisenstein_shape_4p4e8.txt)). Both models
+were fitted on the same 57 cells (ω × L-quintile × X-tercile):
+
+* c = A·exp(βL), L = Σ log r(p): β = 1.32, χ² 34.2 on 55 df.
+* c = A·exp(βX), X = Σ p^{−1/3}: χ² 59.2 on 55 df.
+* **P304 held:** Δχ² = +25.0, well past the threshold of 9. The kill did
+  not fire.
+
+The naive p^{−1/3} weighting, which was the working hypothesis before
+reading the local densities, is clearly worse. The data prefer the specific
+shape of the Taniguchi–Thorne partially-ramified ratio, which gives small
+primes far less weight. This is evidence that the ω mechanism runs through
+that local factor and not just through some decreasing function of p. The
+exponent stays above 1 (1.32 here).
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
