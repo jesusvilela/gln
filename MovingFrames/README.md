@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–133, including these two files.
+The combined check.sh now covers phases 01–134, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and thirty-three phases can be checked together with
+degrees at ramified places. All one hundred and thirty-four phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–133 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–134 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2873,5 +2873,36 @@ to Artin's problem for ε) is not addressed.
 **Summary of §121–§133.** [RINGS.md](RINGS.md) collects the four-ring
 picture in one place: the roots-of-unity principle, what is proved in Lean,
 the per-prime model and its tests, and what remains open.
+
+## 134 · A closed-form constant for ℤ[√2] (held)
+
+[Pre-registered](PREREG-134.md). The derivation:
+
+* **Inert p.** N(ε) = −1 forces ε² to be a non-square in G, so the unit
+  image absorbs the 2-part.
+* **Split p.** ε² is a square in G. The 2-part of G/H_p is nontrivial
+  exactly when p ≡ 1 mod 8, and then the square law obstructs exactly when
+  (N(g)/p) = 1.
+* **Odd q.** Artin–Kummer factors 1 − 1/(q²(q−1)), entangled with the
+  2-part at q = ℓ.
+
+This gives C(N) in closed form ([real_constant.py](real_constant.py)).
+Away from ℓ it is (7/8)·∏_{q odd}(1 − 1/(q²(q−1))) = 0.813752. Tested on
+six new g over 10⁷ ≤ p < 4·10⁷ (1,769,075 primes each):
+
+| g | N | maximal share | C(N) | deviation |
+|---|---|---|---|---|
+| 1+2√2 | −7 | 0.814350 | 0.814148 | +0.69 SE |
+| 1+3√2 | −17 | 0.813868 | 0.813777 | +0.31 SE |
+| 9+2√2 | 73 | 0.813768 | 0.813752 | +0.05 SE |
+| 11+4√2 | 89 | 0.813916 | 0.813752 | +0.56 SE |
+| 11+3√2 | 103 | 0.813712 | 0.813752 | −0.14 SE |
+| 13+4√2 | 137 | 0.813721 | 0.813752 | −0.11 SE |
+
+The exact step held with no exceptions: 2 | [G : H_p] iff p ≡ 1 mod 8, at
+every one of the 1,769,075 primes, for each g. The ℓ-entanglement (about
+1.4 SE at ℓ = 7) is too small to resolve here. The constant rests on
+Artin-type independence, which is heuristic (unconditional results of this
+kind need GRH). It is of a classical kind, so no novelty is claimed.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

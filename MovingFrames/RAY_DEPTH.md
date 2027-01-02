@@ -2,7 +2,7 @@
 
 For the same questions in ℤ[ω], ℤ[√−2] and ℤ[√2], see [RINGS.md](RINGS.md).
 
-A standalone summary of phases 21–24 and 63–133. Every statement marked
+A standalone summary of phases 21–24 and 63–134. Every statement marked
 **proved** is a Lean theorem checked with only the standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`). Statements marked
 **measured** are computations, not proofs, and **conjectural** marks a
@@ -158,7 +158,9 @@ r(p) | B/4.
   0.63 SE for six g (§128), and the whole index distribution fits
   (χ² p = 0.988, 0.978; §129). In ℤ[√2], with infinitely many units, depth
   modulo the unit image H_p fits the same model with |H_p| computed per
-  prime: ten comparisons within 1.23 SE (§133).
+  prime: ten comparisons within 1.23 SE (§133). A closed-form constant,
+  (7/8)·∏_{q odd}(1 − 1/(q²(q−1))) = 0.813752 away from ℓ, fits six new g
+  on 10⁷ ≤ p < 4·10⁷ within 0.69 SE (§134).
 * The coprime factor 1, 2 or 4 occurs 1418, 678 and 966 times over 3062
   pairs with MN < 3000 ([factor_control.py](factor_control.py)).
 
@@ -198,4 +200,4 @@ r(p) | B/4.
   * quartic reciprocity in Lean, the one classical input to the quartic law.
 
 Pre-registrations with outcomes and failed attempts:
-[PREREG-63](PREREG-63.md) … [PREREG-133](PREREG-133.md).
+[PREREG-63](PREREG-63.md) … [PREREG-134](PREREG-134.md).

@@ -1,6 +1,6 @@
 # z = ḡ/g in four rings: what the roots of unity decide
 
-A standalone summary of phases 121–133. It sits alongside
+A standalone summary of phases 121–134. It sits alongside
 [RAY_DEPTH.md](RAY_DEPTH.md) (ℤ[i]) and [QUARTIC_LAW.md](QUARTIC_LAW.md).
 **Proved** means a Lean theorem with the standard axioms only; **measured**
 means a pre-registered computation. Everything here is what classical
@@ -62,6 +62,7 @@ parameter. Averaged over primes, it predicts:
 | mean depth | ℤ[ω], ℤ[√−2], six g | within 0.63 SE; unconditioned model up to +49.5 SE (§128) |
 | full index distribution | 3+ω, 1+√−2 | χ² p = 0.988, 0.978; unconditioned χ² ≈ 5,400 and 50,000 (§129) |
 | mean and maximal share modulo units | ℤ[√2], five g | ten comparisons within 1.23 SE (§133) |
+| closed-form maximal constant C(N) | ℤ[√2], six new g, 10⁷ ≤ p < 4·10⁷ | within 0.69 SE; exact step 2 ∣ [G : H_p] ⟺ p ≡ 1 mod 8 with 0 exceptions (§134) |
 
 The "entanglement" is concrete. If ℓ | n, then εp ≡ 1 mod ℓ, so the laws
 force z to be a square (and a cube in ℤ[ω]). That is why, for 3+ω, an
@@ -83,8 +84,8 @@ three imaginary rings:
   quartic and cubic laws.
 * Existence of the densities and the mean as limits. The models are
   heuristic fits, not theorems.
-* In ℤ[√2], an averaged constant, which would couple to Artin's problem
-  for ε = 1+√2.
+* In ℤ[√2], a proof of the constant of §134, which rests on Artin-type
+  independence for ε = 1+√2 (GRH-conditional at best).
 * Infinitely many Lucas–Wieferich primes in any of these rings.
 
-Pre-registrations: [PREREG-121](PREREG-121.md) … [PREREG-133](PREREG-133.md).
+Pre-registrations: [PREREG-121](PREREG-121.md) … [PREREG-134](PREREG-134.md).

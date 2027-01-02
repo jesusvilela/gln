@@ -24,3 +24,9 @@ phase 133 data (already seen, so not a test): +0.25 to +1.1 SE.
   (0.814148 vs 0.813752 at ℓ = 7) is about 1.4 SE and is not resolved.
 
 Kill: P221 or P222 failing.
+
+## Outcome (recorded after the run)
+
+* **P221 held:** +0.69, +0.31, +0.05, +0.56, −0.14, −0.11 SE
+  (SE 0.000293, 1,769,075 primes each).
+* **P222 held:** 0 exceptions for each of the six g.

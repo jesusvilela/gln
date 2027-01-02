@@ -64,6 +64,7 @@ python3 MovingFrames/sqrt2_depth.py 200000 3 1
 python3 MovingFrames/ring_mean.py run 200000 w 3 1
 python3 MovingFrames/ring_index.py run 200000 s 1 1
 python3 MovingFrames/real_depth.py run 200000 3 1
+python3 MovingFrames/real_constant.py 7 -7
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
 mkdir -p "$out/MovingFrames"
