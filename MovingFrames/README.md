@@ -3255,4 +3255,15 @@ is not supported at this power. The ω trend replicates a third time (0.153,
 0.18, 0.21, 0.26, 0.34). What carries it is still unknown. Neither the size of
 the prime factors (§151) nor the 2-rank split (§152) shows an effect.
 
+Literature check (after the run). Breuer–Punch (read in full through a
+fetching subagent; the quotes were not checked by hand) do not discuss ω(d),
+genus theory or the 2-part. Their only remark is that "primes p∈𝒟 are
+slightly more likely to be Eisenstein than are composite d∈𝒟" (§3.2). Both
+0.201 and 0.148 are empirical fits, and 0.148 = 4 × 0.037 is a rescaling of
+their eq. (5). Their Heuristic 2.7 is about the 3-torsion h*(d) = #Cl(O_K)[3]
+(the splitting of Cl(O) → Cl(O_K) has probability 1/h*(d)). It is not about
+the Eisenstein proportion itself. So the steady ω trend of §150–§152 is not
+in that paper. No wider literature search was done, so no novelty is
+claimed.
+
 Run `lake env bash MovingFrames/check.sh` from the repository root.

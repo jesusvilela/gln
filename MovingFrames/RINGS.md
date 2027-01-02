@@ -113,3 +113,6 @@ three imaginary rings:
 * Infinitely many Lucas–Wieferich primes in any of these rings.
 
 Pre-registrations: [PREREG-121](PREREG-121.md) … [PREREG-152](PREREG-152.md).
+* Why the Eisenstein coefficient grows with ω(d), from 0.15 for primes by
+  about 0.055 per extra factor (§150–§152). It is not the size of the
+  factors, and not the sign of N(ε_d). Breuer–Punch do not discuss ω(d).
