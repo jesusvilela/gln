@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–121, including these two files.
+The combined check.sh now covers phases 01–122, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and twenty-one phases can be checked together with
+degrees at ramified places. All one hundred and twenty-two phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–121 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–122 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2641,5 +2641,21 @@ fourth-power bit that §117 takes as a hypothesis is exactly the quartic
 character of g in F_{p²}. Quartic reciprocity, which would evaluate that
 character through p mod ℓ, remains the one unformalised step. There was 1
 failed compile. Standard axioms only.
+
+## 122 · The split quartic reduction at every split prime (Lean)
+
+[Pre-registered](PREREG-122.md), after checking that only Phase 95's
+p ≡ 1 mod 16 collision form existed. [Phase122.lean](Phase122.lean),
+`quartic_split_all`: for every prime p = ππ̄ with p ≠ ℓ and B = (p−1)/4,
+modulo π,
+
+> z^B = 1 ⟺ g^{2B} = ℓ^B,
+
+that is, (g mod π / p)₂ = (ℓ/p)₄. This is the §92 reduction, checked
+numerically there, now proved for every split prime. With §121, the
+fourth-power bit is reduced to a quadratic or quartic character at every
+odd p ≠ ℓ. Evaluating those characters through p mod ℓ is quartic
+reciprocity, still unformalised. It compiled first time, with standard
+axioms only.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

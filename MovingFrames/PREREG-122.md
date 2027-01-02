@@ -11,3 +11,8 @@ reduction (g mod π / p)₂ = (ℓ/p)₄ was checked numerically, not proved.
 * Budget: at most 5 failed compiles.
 
 Kill: budget exhausted.
+
+## Outcome (recorded after the proof)
+
+* **P197 held:** `quartic_split_all`, standard axioms, 0 failed compiles.
+  The exponent is stated as 2·B, which equals (p−1)/2 since 4 ∣ p − 1.
