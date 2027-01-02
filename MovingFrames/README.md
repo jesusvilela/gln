@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–104, including these two files.
+The combined check.sh now covers phases 01–105, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and four phases can be checked together with
+degrees at ramified places. All one hundred and five phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–104 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–105 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2331,5 +2331,18 @@ and 8 | B. Among them, the eighth-power bit showed no dependence on
 by (|x| mod 5, |y| mod 5, y mod 8), was equally flat (0.47–0.54). The
 representation-based rule that Q3 asked about was not found, so P174 is
 vacuous. This does not exclude a rule in other variables.
+
+## 105 · The undetermined unit orders follow the random model (measured)
+
+[Pre-registered](PREREG-105.md). In the 117,253 cases that §103 left
+undetermined (z a fourth power, v = v₂(4B) ≥ 3, twelve g, p < 10⁶), each
+further square root of z was modelled as a fair coin. That predicts
+ρ/r = 1 : 2 with probability ½ : ½ at v = 3, and P(1) = P(2) = 2^{−(v−2)}
+for v ≥ 4. [unit_random.py](unit_random.py) gives χ² p-values of 0.97,
+0.51, 0.97, 0.51 and 0.72 for v = 3, 4, 5, 6 and ≥ 7, and 0.95 pooled
+(χ² = 3.39 on 9 dof). So the unit order is the deterministic 2-adic rule
+of §100–§103 plus independent fair bits beyond the fourth power. This
+explains, for example, the ≈ 1/6 : 1/6 : 2/3 split of §99. A fit is not a
+proof that the bits are independent.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

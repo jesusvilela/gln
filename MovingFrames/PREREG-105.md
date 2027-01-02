@@ -14,3 +14,8 @@ geometric on {0, …, v − 2}, and ρ/r = min(4, 2^{v−s}) gives:
   p > 0.001 for each v bucket and for the pooled sum.
 
 Kill: any bucket, or the pooled statistic, with p < 0.001.
+
+## Outcome (recorded after the run)
+
+* **P175 held:** the p-values were 0.974 (v = 3), 0.514, 0.972, 0.511 and
+  0.718 (v ≥ 7), and 0.947 pooled (χ² = 3.39, 9 dof), over 117,253 cases.
