@@ -14,3 +14,9 @@ squareness of z itself needs no such condition, and §103's rule
 * Budget: at most 6 failed compiles. Standard axioms only.
 
 Kill: budget exhausted without (a) and (b).
+
+## Outcome (recorded after the proof)
+
+* **P189 held:** (a) `square_all_inert`, (b) `square_all_split`, both with
+  [propext, Classical.choice, Quot.sound].
+* 0 failed compiles.

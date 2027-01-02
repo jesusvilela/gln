@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–114, including these two files.
+The combined check.sh now covers phases 01–115, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and fourteen phases can be checked together with
+degrees at ramified places. All one hundred and fifteen phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–114 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–115 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2494,5 +2494,21 @@ compiles (both in `square_law_inert`; the split case compiled first
 time). Standard axioms only. The entanglements that §108 and §112 rely on
 now rest on a proved square law for every ℓ. The quartic law still rests
 on Gauss's reciprocity.
+
+## 115 · The square law at every odd prime (Lean)
+
+[Pre-registered](PREREG-115.md). §114 needed 8 | p ∓ 1 because it was
+phrased as a collision at depth (p ∓ 1)/8. [Phase115.lean](Phase115.lean)
+states squareness directly. For every prime ℓ ≡ 1 mod 4, every g with
+gḡ = ℓ, and every odd prime p ≠ ℓ:
+
+* `square_all_inert` (p ≡ 3 mod 4): ḡ^{(p+1)/2} ≡ g^{(p+1)/2} mod p iff p
+  is a square mod ℓ;
+* `square_all_split` (p ≡ 1 mod 4): ḡ^{(p−1)/2} ≡ g^{(p−1)/2} mod π iff p
+  is a square mod ℓ.
+
+So z is a square in its group exactly when (ℓ/p) = 1. This is the s = 0
+rule that §103 and §107–§112 used at every p, including B odd. It compiled
+first time, with 0 failed compiles and standard axioms only.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
