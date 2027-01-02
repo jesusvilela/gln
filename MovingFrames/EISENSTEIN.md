@@ -1,4 +1,4 @@
-# Eisenstein discriminants: what phases 139–159 found
+# Eisenstein discriminants: what phases 139–160 found
 
 For squarefree d ≡ 5 mod 8, ℤ[√d] has unit index 1 or 3 in O_K. Index 1
 holds exactly when d is an **Eisenstein discriminant**: the fundamental unit
@@ -50,7 +50,8 @@ and 0.148 are empirical, and their numbers are source-reported here.
 * **The rank jump, not real 3-torsion.** With h(d) of Q(√d) itself (§159),
   the share is 0.3225 with no 3-torsion, 0.3040 when only Q(√−3d) has it, and
   0.3129 when Q(√d) has it too. The registered 'proxy suffices' prediction
-  failed at −3.1 SE.
+  failed at −3.1 SE. It replicated on fresh 5·10⁶ < d ≤ 9·10⁶ (γ_R =
+  −0.100 ± 0.037, §160).
 
 ## Tools
 
@@ -73,4 +74,4 @@ and 0.148 are empirical, and their numbers are source-reported here.
   (§159), and whether the step/slope difference of §157–§158 is the same
   phenomenon.
 
-Pre-registrations: [PREREG-139](PREREG-139.md) … [PREREG-159](PREREG-159.md).
+Pre-registrations: [PREREG-139](PREREG-139.md) … [PREREG-160](PREREG-160.md).

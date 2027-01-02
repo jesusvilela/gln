@@ -1,6 +1,6 @@
 # z = ḡ/g in five rings: what the roots of unity decide
 
-A standalone summary of phases 121–159. It sits alongside
+A standalone summary of phases 121–160. It sits alongside
 [RAY_DEPTH.md](RAY_DEPTH.md) (ℤ[i]) and [QUARTIC_LAW.md](QUARTIC_LAW.md).
 **Proved** means a Lean theorem with the standard axioms only; **measured**
 means a pre-registered computation. Everything here is what classical
@@ -93,6 +93,7 @@ parameter. Averaged over primes, it predicts:
 | 3-torsion among primes | 298,070 primes, 10⁶ < p ≤ 2·10⁷ | c = 0.110, 0.216, 0.219 for v₃ = 0, 1, ≥ 2: a step; slope 0.066 ± 0.016, 3.4 SE below §156 (§157) |
 | step or slope, all d | 607,927 d, 1.16·10⁸ < d ≤ 1.24·10⁸ | slope: δ₁ = 0.150, δ₂ = 0.236 (δ₂ − δ₁ = 0.086 ± 0.042); primes and composites differ (§158) |
 | real 3-torsion 3 ∣ h(d) | 303,965 d, 10⁶ < d ≤ 5·10⁶ | γ_R = −0.098 ± 0.032 beyond the proxy: the effect sits with the Scholz rank jump (§159) |
+| rank-jump replication | 303,963 fresh d, 5·10⁶ < d ≤ 9·10⁶ | γ_R = −0.100 ± 0.037; shares 0.3248 / 0.3083 / 0.3161 (§160) |
 | fourth-power bit of u, given a square and 4 ∣ n | 30 d ≤ 50 | 1/2 within 1.06 SE (§139) |
 
 The "entanglement" is concrete. If ℓ | n, then εp ≡ 1 mod ℓ, so the laws
@@ -124,7 +125,7 @@ three imaginary rings:
   It is not a 3-torsion proxy: at d ~ 10⁸ its slope is the same with or
   without v₃(h(−3d)) (§156).
 
-The Eisenstein-discriminant thread (§139–§159) is summarised in
+The Eisenstein-discriminant thread (§139–§160) is summarised in
 [EISENSTEIN.md](EISENSTEIN.md).
 
-Pre-registrations: [PREREG-121](PREREG-121.md) … [PREREG-159](PREREG-159.md).
+Pre-registrations: [PREREG-121](PREREG-121.md) … [PREREG-160](PREREG-160.md).
