@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–183, including these two files.
+The combined check.sh now covers phases 01–184, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and eighty-three phases can be checked together with
+degrees at ramified places. All one hundred and eighty-four phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–183 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–184 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2870,7 +2870,7 @@ computed, nothing else about ε is needed. The maximal-depth share, about
 absorbs most of G. Whether an averaged constant exists (it would couple
 to Artin's problem for ε) is not addressed.
 
-**Summary of §139–§183.** [EISENSTEIN.md](EISENSTEIN.md) collects the
+**Summary of §139–§184.** [EISENSTEIN.md](EISENSTEIN.md) collects the
 Eisenstein-discriminant thread.
 
 **Summary of §121–§136.** [RINGS.md](RINGS.md) collects the five-ring
@@ -3942,5 +3942,29 @@ So 3-torsion changes the overall size of the deficit but not, at this
 precision, its per-prime exponent. Whether β > 1 survives in the
 3-torsion-free group is undecided. About 10⁷ d would settle it, but at the
 measured speed of h(−3d) that is roughly 4 hours.
+
+## 184 · The excess survives without 3-torsion (held)
+
+[Pre-registered](PREREG-184.md). h(−3d) was newly computed for
+1.6·10⁸ < d ≤ 2.8·10⁸, 3 ∤ d (9,118,893 d; about 5 h on 4 cores; the two
+kernels agree on every Eisenstein bit;
+[eisenstein_ram3_2p8e8.txt](eisenstein_ram3_2p8e8.txt)):
+
+| data | group | β (68% range) | A |
+|---|---|---|---|
+| new range | 3 ∤ h(−3d), 5.2·10⁶ d | 1.38 (1.20–1.56) | 0.093 |
+| new range | 3 \| h(−3d), 3.9·10⁶ d | 1.19 (1.09–1.29) | 0.222 |
+| with §183 | 3 ∤ h(−3d) | 1.35 (1.19–1.51) | 0.093 |
+| with §183 | 3 \| h(−3d) | 1.17 (1.09–1.25) | 0.224 |
+
+* **P311 held:** β₀ is 2.1 half-widths above 1 on the new range.
+* **P312 held:** pooled, β₀ is 2.2 half-widths above 1.
+* **P313 held:** pooled, β₀ − β₁ = +0.18 ± 0.18.
+
+So the exponent excess is not a 3-torsion mixing effect. It is present,
+and if anything larger, in d where 3 ∤ h(−3d), and so also 3 ∤ h(d)
+(Scholz). There the Eisenstein condition comes down to the 3-adic cube
+condition ε⁸ ≡ 1 mod 9 (§150s). 3-torsion sets A, which is 2.4 times
+larger when 3 | h(−3d), and leaves β essentially unchanged.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

@@ -11,3 +11,9 @@ files are cut to 4 columns first.
 * **P312:** pooled with the §183 rows, β₀ exceeds 1 by more than two
   half-widths.
 * **P313:** pooled, |β₀ − β₁| < 2 SE (the combined half-widths).
+
+## Outcome (recorded after the run)
+
+* **P311 held:** β₀ = 1.380 (1.195–1.560).
+* **P312 held:** pooled β₀ = 1.345 (1.185–1.505).
+* **P313 held:** +0.97 SE.
