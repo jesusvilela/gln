@@ -1,0 +1,2 @@
+37 cells; beta_small = 1.225 +- 0.135, beta_large = 1.175 +- 0.156, A = 0.1502, chi2 22.7 on 34 df
+beta_small - beta_large = +0.050 +- 0.196 (+0.26 SE)

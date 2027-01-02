@@ -16,3 +16,8 @@ seen in aggregate in §165. The smoke run on d ≤ 4·10⁵ printed the fit line
 * **P302:** βl > 1 by more than 1 SE. This tests whether large primes share
   the excess.
 * If P301 fails with βs > βl, that points to a missing small-p term.
+
+## Outcome (recorded after the run)
+
+* **P301 held:** +0.26 SE.
+* **P302 held:** βl = 1.175 ± 0.156, 1.12 SE above 1.

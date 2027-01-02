@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–177, including these two files.
+The combined check.sh now covers phases 01–178, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and seventy-seven phases can be checked together with
+degrees at ramified places. All one hundred and seventy-eight phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–177 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–178 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2870,7 +2870,7 @@ computed, nothing else about ε is needed. The maximal-depth share, about
 absorbs most of G. Whether an averaged constant exists (it would couple
 to Artin's problem for ε) is not addressed.
 
-**Summary of §139–§177.** [EISENSTEIN.md](EISENSTEIN.md) collects the
+**Summary of §139–§178.** [EISENSTEIN.md](EISENSTEIN.md) collects the
 Eisenstein-discriminant thread.
 
 **Summary of §121–§136.** [RINGS.md](RINGS.md) collects the five-ring
@@ -3808,5 +3808,25 @@ So one two-parameter law, c = A·∏_{p|d} r(p)^β with A ≈ 0.15 and β ≈ 1.
 connects the prime coefficient (0.148) and the all-d coefficient (0.201)
 through the Taniguchi–Thorne ramified local ratios. A and β are fitted. The
 law is not derived.
+
+## 178 · One exponent for small and large primes (held)
+
+[Pre-registered](PREREG-178.md). Fresh 2·10⁸ < d ≤ 2.8·10⁸ (8,105,689 d;
+[eisenstein_ram2.py](eisenstein_ram2.py),
+[eisenstein_ram2_2p8e8.txt](eisenstein_ram2_2p8e8.txt)). Composite d were
+fitted with c = A·exp(βs·Ls + βl·Ll), where Ls sums over prime factors
+below 30 and Ll over the rest. The fit uses 37 cells, χ² 22.7 on 34 df.
+
+* **P301 held:** βs = 1.225 ± 0.135 and βl = 1.175 ± 0.156. The difference
+  is +0.05 ± 0.20.
+* **P302 held, narrowly:** βl is 1.1 SE above 1.
+
+So the excess β ≈ 1.2 is not concentrated in small primes. A missing
+lower-order local term growing like p^{−2/3} is disfavoured, though not
+excluded at this precision. The data are consistent with every prime factor's
+Taniguchi–Thorne ratio entering raised to the same power of about 1.2. One
+guess, not tested: the Eisenstein share depends on the cubic-field count
+nonlinearly (through 1 − m(4d) or the 3-rank distribution), so its
+log-derivative is a fixed multiple of the count's.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
