@@ -43,3 +43,17 @@ for i in range(k):
 gam, segam = A_[k-1][k], A_[k-1][k+1+k-1]**.5
 cbar = sum(c/se**2 for w, L, c, se, n in cells if w[0] >= 2)/sum(1/se**2 for w, L, c, se, n in cells if w[0] >= 2)
 print(f'within-omega slope gamma = {gam:.3f} +- {segam:.3f} ({gam/segam:+.2f} SE); proportional-model value ~ mean c = {cbar:.3f}')
+# Phase 177: fit c = A exp(beta L) on composite cells (omega >= 2) only; predict the omega = 1 (prime) cells.
+comp = [c_ for c_ in cells if (c_[0][0] if isinstance(c_[0], tuple) else c_[0]) >= 2]
+prim = [c_ for c_ in cells if (c_[0][0] if isinstance(c_[0], tuple) else c_[0]) == 1]
+def fitc(beta):
+    x = [math.exp(beta*L) for _, L, *_ in comp]; wt = [1/se**2 for *_, se, _ in comp]; y = [c for _, _, c, _, _ in comp]
+    A = sum(wi*xi*yi for wi, xi, yi in zip(wt, x, y))/sum(wi*xi*xi for wi, xi in zip(wt, x)); return sum(wi*(yi - A*xi)**2 for wi, xi, yi in zip(wt, x, y)), A
+chc = [fitc(b)[0] for b in grid]; j0 = min(range(len(grid)), key=chc.__getitem__); bc = grid[j0]; Ac = fitc(bc)[1]
+okb = [b for b, c in zip(grid, chc) if c <= chc[j0] + 1]
+if prim:
+    wsum = sum(1/se**2 for *_, se, _ in prim); cp = sum(c/se**2 for _, _, c, se, _ in prim)/wsum; sp = wsum**-.5
+    Lp = sum(L/se**2 for _, L, _, se, _ in prim)/wsum
+    preds = [fitc(b)[1]*math.exp(b*Lp) for b in okb]
+    pr = Ac*math.exp(bc*Lp); spr = (max(preds) - min(preds))/2
+    print(f'composite-only fit: beta {bc:.3f} ({min(okb):.3f} .. {max(okb):.3f}), A {Ac:.4f}; prime cells: c = {cp:.4f} +- {sp:.4f}; predicted {pr:.4f} +- {spr:.4f}; difference {(cp-pr)/(sp**2+spr**2)**.5:+.2f} SE')
