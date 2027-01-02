@@ -1,6 +1,6 @@
 # The collision depth of Gaussian ray labels
 
-A standalone summary of phases 21–24 and 63–106. Every statement marked
+A standalone summary of phases 21–24 and 63–108. Every statement marked
 **proved** is a Lean theorem checked with only the standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`). Statements marked
 **measured** are computations, not proofs, and **conjectural** marks a
@@ -115,6 +115,10 @@ r(p) | B/4.
   where the next 2-adic bit is free. Explained by ρ/r = gcd(ρ, 4), a
   fact proved in Lean for any field (`coll_least`, §106; checked in all
   primes below 10⁶, §100).
+* **Maximal depth** (*measured*, §107–§108). The proportion of primes with
+  r(p) = B fits A₃·[½ + ¼/(1 − 1/(ℓ(ℓ−1)))], an Artin-type constant
+  corrected for the entanglement of q = ℓ with the square law. The
+  uncorrected constant was killed at +16.6 SE for ℓ = 5.
   With the square and quartic laws this predicts ρ/r for every ℓ wherever
   the 2-adic position is fixed: 825,099 cases, no exceptions (§103). The
   remaining cases fit independent fair higher bits (χ² p ≈ 0.95, §105).
@@ -157,4 +161,4 @@ r(p) | B/4.
   * quartic reciprocity in Lean, the one classical input to the quartic law.
 
 Pre-registrations with outcomes and failed attempts:
-[PREREG-63](PREREG-63.md) … [PREREG-106](PREREG-106.md).
+[PREREG-63](PREREG-63.md) … [PREREG-108](PREREG-108.md).

@@ -20,3 +20,13 @@ hoc and does not count.
   than 3 SE away, so the test can tell the two formulas apart.
 
 Kill: any of (a)–(c) outside 3 SE of D(ℓ).
+
+## Outcome (recorded after the run)
+
+* **P179 held:** (a) ℓ = 5 on [10⁷, 3·10⁷): 0.57120 vs 0.57077, +0.94 SE;
+  (b) ℓ = 13: 0.56215 vs 0.56214, +0.01 SE; (c) ℓ = 17: 0.56150 vs
+  0.56162, −0.21 SE.
+* **P180 failed:** the uncorrected value is only +1.99 SE off for ℓ = 13.
+* **Deviation:** the D(13) and D(17) values above were mis-computed by hand.
+  The correct values of the pre-registered formula are 0.562140 and
+  0.561624; these were used in the test.

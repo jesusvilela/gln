@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–106, including these two files.
+The combined check.sh now covers phases 01–108, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and six phases can be checked together with
+degrees at ramified places. All one hundred and eight phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–106 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–108 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2362,5 +2362,45 @@ Cyclicity is not needed. The four units are the fourth roots of unity in
 a domain, which is Phase 94's `coll_iff_pow_four`. There were 2 failed
 compiles, both on the arithmetic lemma. All three theorems use only the
 standard axioms.
+
+## 107 · How often the depth is maximal (prediction killed)
+
+[Pre-registered](PREREG-107.md). This is an Artin-type question (the
+two-variable Artin problem of Moree–Stevenhagen is classical). From §106:
+* when B is odd, the 2-part of r(p) is full;
+* when B is even, it is full only if (ℓ/p) = −1;
+* each odd prime q | B survives with probability 1 − 1/q.
+
+That predicts a proportion ¾ · ∏_{q≥3}(1 − 1/(q(q−1))) = 0.56093 of
+primes with r(p) = B. The exact part held: r(p) < B whenever B is even and
+(ℓ/p) = 1 (P178, no exceptions). The density was **killed for ℓ = 5**:
+0.57105 over 664,577 primes below 10⁷, +16.6 SE. The other eleven ℓ,
+pooled below 10⁶, gave +1.67 SE.
+
+## 108 · The correction: q = ℓ is entangled with the square law (held out)
+
+Diagnosis (post hoc): the per-q rates were all 1/q. But ℓ | B forces
+p ≡ ±1 mod ℓ, so (ℓ/p) = 1, which already rules out r = B when B is even.
+So the q = ℓ factor must be removed from the B-even branch:
+
+> D(ℓ) = A₃ · [½ + ¼ / (1 − 1/(ℓ(ℓ−1)))],  A₃ = 0.747912.
+
+[Pre-registered](PREREG-108.md) on fresh data
+([max_depth.py](max_depth.py)):
+
+| sample | primes | observed | D(ℓ) | deviation | uncorrected |
+|---|---|---|---|---|---|
+| ℓ = 5, [10⁷, 3·10⁷) | 1,193,280 | 0.57120 | 0.57077 | +0.94 SE | +22.6 SE |
+| ℓ = 13, p < 10⁷ | 664,577 | 0.56215 | 0.56214 | +0.01 SE | +1.99 SE |
+| ℓ = 17, p < 10⁷ | 664,577 | 0.56150 | 0.56162 | −0.21 SE | +0.93 SE |
+
+The corrected formula held in all three (P179). The discriminating
+prediction P180, that ℓ = 13 would separate the formulas by more than
+3 SE, **failed**: at ℓ = 13 the correction is 1/156 and the test was
+underpowered. Only ℓ = 5 discriminates. The D(13) and D(17) values
+written in the pre-registration were mis-computed by hand; the
+pre-registered formula, which the script evaluates, was used for the test.
+This remains a heuristic density, not a theorem; even the existence of
+the density is unproved.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
