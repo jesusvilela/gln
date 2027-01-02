@@ -2870,4 +2870,8 @@ computed, nothing else about ε is needed. The maximal-depth share, about
 absorbs most of G. Whether an averaged constant exists (it would couple
 to Artin's problem for ε) is not addressed.
 
+**Summary of §121–§133.** [RINGS.md](RINGS.md) collects the four-ring
+picture in one place: the roots-of-unity principle, what is proved in Lean,
+the per-prime model and its tests, and what remains open.
+
 Run `lake env bash MovingFrames/check.sh` from the repository root.

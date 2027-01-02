@@ -1,0 +1,90 @@
+# z = ḡ/g in four rings: what the roots of unity decide
+
+A standalone summary of phases 121–133. It sits alongside
+[RAY_DEPTH.md](RAY_DEPTH.md) (ℤ[i]) and [QUARTIC_LAW.md](QUARTIC_LAW.md).
+**Proved** means a Lean theorem with the standard axioms only; **measured**
+means a pre-registered computation. Everything here is what classical
+power reciprocity and Chebotarev density predict, so no novelty is claimed.
+The value is in the checks and the formal pieces.
+
+## Setting
+
+Take g in a quadratic ring O, let ℓ = N(g) be prime, and let p ∤ ℓ·disc be
+an odd prime with ε = ±1 according as p splits or is inert. Then
+z = ḡ/g mod p lies in the cyclic group G of norm-one elements, of order
+n = p − ε. The *depth* of z is its order modulo the image of the units of
+O, and it is *maximal* when z generates that quotient.
+
+## One principle
+
+A power law for z (a congruence rule, in terms of p mod ℓ, deciding whether
+z is a k-th power) appears exactly for the k with ζ_k ∈ O. Every other bit
+of z behaves like a fair random choice.
+
+| ring | roots of unity | laws for z | evidence |
+|---|---|---|---|
+| ℤ[i] | ±1, ±i | square, quartic | §78, §101–§102; no cubic law (§113) |
+| ℤ[ω] | sixth roots | square, cubic | cubic: 0 exceptions in 6,187,752 held-out cases (§124); no quartic law (§123) |
+| ℤ[√−2] | ±1 | square only | cube rates 0.325–0.342 in every class (§126) |
+| ℤ[√2] | ±1, plus infinitely many units | square only | §133 |
+
+The cubic law in ℤ[ω]: write g = ω^m·g₀ with g₀ ≡ ±1 mod 3, and let k be
+the cubic character of εp mod ℓ. Then z^{(p−ε)/3} = ω^j, with
+j ≡ m·(p−ε)/3 − ε·k mod 3 (§124, measured).
+
+## What is proved in Lean
+
+* The **square law** in every ℤ[√d]: z^{(p−ε)/2} = (ℓ/p), at inert primes
+  (`frob_star`, `square_law_inert_sqrtd`, §130) and split primes
+  (`frob_trivial`, `square_law_split_sqrtd`, §131). Both are stated for any
+  ring hom into a ring of characteristic p, so no class-number assumption
+  is needed.
+* The square law for **ℤ[ω]**, through h = 2g ∈ ℤ[√−3] (§132). The
+  identification h = 2g is stated and checked numerically, not
+  formalised.
+* In **ℤ[i]**, the fourth-power bit reduced to a quartic character at every
+  inert prime (`quartic_inert_all`, §121) and at every split prime
+  (`quartic_split_all`, §122). Evaluating that character through p mod ℓ is
+  quartic reciprocity, which is not formalised.
+* Not proved: the cubic law, and anything about densities.
+
+## One model for all the statistics
+
+For each actual prime, take z uniform in G, conditioned only on the laws
+above, and reduce it modulo the unit image. The expected depth statistic
+then follows exactly from the factorisation of n, with no fitted
+parameter. Averaged over primes, it predicts:
+
+| statistic | ring | result |
+|---|---|---|
+| maximal-depth density | ℤ[ω], ℓ = 7 … 37 | within 0.7 SE; unentangled model +17 SE at ℓ = 7 (§125) |
+| maximal-depth density | ℤ[√−2], ℓ = 3 … 41 | within 0.7 SE; unentangled model +86 SE at ℓ = 3 (§126) |
+| mean depth | ℤ[ω], ℤ[√−2], six g | within 0.63 SE; unconditioned model up to +49.5 SE (§128) |
+| full index distribution | 3+ω, 1+√−2 | χ² p = 0.988, 0.978; unconditioned χ² ≈ 5,400 and 50,000 (§129) |
+| mean and maximal share modulo units | ℤ[√2], five g | ten comparisons within 1.23 SE (§133) |
+
+The "entanglement" is concrete. If ℓ | n, then εp ≡ 1 mod ℓ, so the laws
+force z to be a square (and a cube in ℤ[ω]). That is why, for 3+ω, an
+index of exactly 7 occurs about half as often as for a uniformly random
+z (§129).
+
+## Lucas–Wieferich primes
+
+These are primes with z^{p−ε} ≡ 1 mod p². The 1/p heuristic fits in all
+three imaginary rings:
+
+* ℤ[i]: 27 found against 30.4 expected, up to the bounds of §87.
+* ℤ[ω] and ℤ[√−2]: 38 found below 10⁸ for twenty g, against 46.1 expected
+  (99% interval [30, 65], §127).
+
+## Open
+
+* Quartic and cubic reciprocity in Lean: the one classical input to the
+  quartic and cubic laws.
+* Existence of the densities and the mean as limits. The models are
+  heuristic fits, not theorems.
+* In ℤ[√2], an averaged constant, which would couple to Artin's problem
+  for ε = 1+√2.
+* Infinitely many Lucas–Wieferich primes in any of these rings.
+
+Pre-registrations: [PREREG-121](PREREG-121.md) … [PREREG-133](PREREG-133.md).
