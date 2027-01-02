@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–188, including these two files.
+The combined check.sh now covers phases 01–189, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and eighty-eight phases can be checked together with
+degrees at ramified places. All one hundred and eighty-nine phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–188 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–189 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2870,7 +2870,7 @@ computed, nothing else about ε is needed. The maximal-depth share, about
 absorbs most of G. Whether an averaged constant exists (it would couple
 to Artin's problem for ε) is not addressed.
 
-**Summary of §139–§188.** [EISENSTEIN.md](EISENSTEIN.md) collects the
+**Summary of §139–§189.** [EISENSTEIN.md](EISENSTEIN.md) collects the
 Eisenstein-discriminant thread.
 
 **Summary of §121–§136.** [RINGS.md](RINGS.md) collects the five-ring
@@ -4054,5 +4054,28 @@ both carry r(p). So "β clearly above 1" holds for d ≤ 10⁹, but it is not
 established as an asymptotic statement. Telling the two apart needs either
 much smaller d (where the lower-order terms may not be controlled) or far
 larger samples above 10⁹.
+
+## 189 · 5·10⁷ d above 10⁹: the effective β falls, and the asymptote is consistent with 1 (held)
+
+[Pre-registered](PREREG-189.md). Fresh 1.2·10⁹ < d ≤ 1.7·10⁹ (50,660,611
+d; [eisenstein_ram_1p7e9.txt](eisenstein_ram_1p7e9.txt)):
+
+* β = 1.115 (68% range 1.065–1.165), between the drift prediction (1.15)
+  and the constant one (1.21). Also: the within-ω slope is +4.5 SE from zero,
+  and composites predict primes to within −1.30 SE.
+* **P322 held:** β is 2.3 half-widths above 1 on this range.
+* **P321 held:** over eight ranges from 2·10⁵ to 1.7·10⁹, the free line
+  β = a + k·d^{−1/6} gives a = 0.97 ± 0.10 and k = 5.3 ± 2.4 (χ² 6.1 on
+  6 df).
+* The drift-to-1 model (k = 4.65 ± 0.70, χ² 6.1 on 7 df) is now preferred
+  over a constant β (1.18, χ² 10.9 on 7 df) by Δχ² = 4.8.
+
+Revised reading of §175–§189: per prime factor, the Eisenstein deficit
+carries the Taniguchi–Thorne ramified ratio r(p). Its effective exponent is
+above 1 at accessible d (1.3 near 10⁷, 1.1 near 1.5·10⁹) and falls like
+d^{−1/6}, toward the first-order value 1 (asymptote 0.97 ± 0.10). This is
+what one second-order term ∝ ∏r(p)²·d^{−1/3} would do. That term is a
+heuristic guess, not derived. So the "unexplained β ≈ 1.2" is, on present
+evidence, a finite-d effect and not a new asymptotic exponent.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

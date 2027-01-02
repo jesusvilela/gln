@@ -1,0 +1,28 @@
+omega, d-bin (1, 0): 1151494 d, mean L 0.0008, c = 0.146 +- 0.015
+omega, d-bin (1, 0): 1211131 d, mean L 0.0009, c = 0.153 +- 0.015
+omega, d-bin (1, 0): 1170084 d, mean L 0.0009, c = 0.126 +- 0.015
+omega, d-bin (1, 0): 1175480 d, mean L 0.0009, c = 0.139 +- 0.014
+omega, d-bin (1, 0): 1219066 d, mean L 0.0009, c = 0.153 +- 0.014
+omega, d-bin (2, 0): 3227442 d, mean L 0.0643, c = 0.170 +- 0.009
+omega, d-bin (2, 0): 3224192 d, mean L 0.1051, c = 0.159 +- 0.009
+omega, d-bin (2, 0): 3227276 d, mean L 0.1336, c = 0.177 +- 0.009
+omega, d-bin (2, 0): 3231048 d, mean L 0.1568, c = 0.182 +- 0.009
+omega, d-bin (2, 0): 3227557 d, mean L 0.1762, c = 0.178 +- 0.009
+omega, d-bin (3, 0): 3391808 d, mean L 0.2239, c = 0.193 +- 0.009
+omega, d-bin (3, 0): 3391448 d, mean L 0.2646, c = 0.194 +- 0.009
+omega, d-bin (3, 0): 3392274 d, mean L 0.2832, c = 0.227 +- 0.009
+omega, d-bin (3, 0): 3391353 d, mean L 0.3060, c = 0.202 +- 0.009
+omega, d-bin (3, 0): 3392404 d, mean L 0.3375, c = 0.238 +- 0.009
+omega, d-bin (4, 0): 1772430 d, mean L 0.4007, c = 0.217 +- 0.012
+omega, d-bin (4, 0): 1772426 d, mean L 0.4369, c = 0.247 +- 0.012
+omega, d-bin (4, 0): 1772442 d, mean L 0.4613, c = 0.250 +- 0.012
+omega, d-bin (4, 0): 1772473 d, mean L 0.4877, c = 0.269 +- 0.012
+omega, d-bin (4, 0): 1772451 d, mean L 0.5179, c = 0.255 +- 0.012
+omega, d-bin (5, 0): 554848 d, mean L 0.5958, c = 0.308 +- 0.021
+omega, d-bin (5, 0): 554880 d, mean L 0.6336, c = 0.310 +- 0.021
+omega, d-bin (5, 0): 554867 d, mean L 0.6617, c = 0.325 +- 0.021
+omega, d-bin (5, 0): 554869 d, mean L 0.6949, c = 0.344 +- 0.021
+omega, d-bin (5, 0): 554868 d, mean L 0.8248, c = 0.342 +- 0.021
+model c = A exp(beta L): beta = 1.115 (68% range 1.065 .. 1.165), A = 0.1505, chi2 27.7 on 23 df; at beta = 1: chi2 32.6
+within-omega slope gamma = 0.249 +- 0.056 (+4.49 SE); proportional-model value ~ mean c = 0.212
+composite-only fit: beta 1.085 (1.030 .. 1.140), A 0.1526; prime cells: c = 0.1434 +- 0.0065; predicted 0.1527 +- 0.0030; difference -1.30 SE

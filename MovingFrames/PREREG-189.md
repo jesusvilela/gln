@@ -12,3 +12,10 @@ seven-range line fit.
 * **P322:** on this range alone, β > 1 by more than one half-width.
 * Reported either way: the new asymptote and its SE, and the Δχ² between
   the constant and drift-to-1 models.
+
+## Outcome (recorded after the run)
+
+* β = 1.115 (1.065–1.165). **P322 held:** 2.3 half-widths above 1.
+* **P321 held:** asymptote 0.970 ± 0.100.
+* The constant fit gives χ² 10.89 on 7 df; the drift-to-1 fit χ² 6.14 on
+  7 df (k = 4.65 ± 0.70).
