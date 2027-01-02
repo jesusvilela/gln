@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–155, including these two files.
+The combined check.sh now covers phases 01–156, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and fifty-five phases can be checked together with
+degrees at ramified places. All one hundred and fifty-six phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–155 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–156 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -3338,5 +3338,29 @@ adds little that this sample can resolve. That is a weaker ω role than
 ranges differ. Whether the ω trend is partly a proxy for 3-torsion at large
 d is open. Testing that needs class numbers at d ~ 10⁸, beyond the
 reduced-form counter used here.
+
+## 156 · The ω trend is not a 3-torsion proxy (held)
+
+[Pre-registered](PREREG-156.md). [eisenstein_h3b.c](eisenstein_h3b.c)
+computes h(−3d) by divisor enumeration, agreeing line for line with §153's
+counter on d ≤ 2·10⁵. On 10⁸ < d ≤ 1.16·10⁸ (1,215,866 d, 15 cells;
+[eisenstein_beta_1p16e8.txt](eisenstein_beta_1p16e8.txt)), fitted by WLS
+([eisenstein_beta.py](eisenstein_beta.py)):
+
+| model | intercept | ω slope β | v₃ slope γ | χ² |
+|---|---|---|---|---|
+| joint | 0.072 ± 0.018 | 0.0370 ± 0.0096 | 0.120 ± 0.012 | 11.1 on 12 df |
+| ω only | 0.143 ± 0.016 | 0.0365 ± 0.0096 | — | 106.6 on 13 df |
+
+* **P263 held:** β_J and β_ω agree (difference 0.0005, far inside 2 SE).
+  The ω slope does not shrink when 3-torsion is included, so ω and v₃ act
+  independently. P262 (proxy) fails.
+* The ω slope, 0.037 ± 0.010, is 1.9 SE below the §150–§152 value of 0.055.
+  It is also below the §154 joint value (0.057 ± 0.015), which may mean it
+  shrinks with d. The v₃ slope is stable (0.130 → 0.120).
+
+This resolves §155's question. The additive model fits at both sizes
+(χ² 9.2 on 10 df at d ~ 2·10⁶, 11.1 on 12 df at d ~ 10⁸). §155's weak ω
+role was a power issue at the smaller range. Neither slope is derived.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

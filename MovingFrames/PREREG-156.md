@@ -16,3 +16,8 @@ standard errors.
 * **P263 (independent):** |β_ω − β_J| < 2·SE(β_J). Then ω acts on its own.
 * Neither: inconclusive. Also reported: whether β_ω is within 2 SE of the
   §150–§152 slope of about 0.055.
+
+## Outcome (recorded after the run)
+
+* **P263 held:** β_J = 0.0370 ± 0.0096, β_ω = 0.0365 ± 0.0096. P262 failed.
+* β_ω is 1.93 SE below 0.055. γ = 0.1196 ± 0.0122. The joint χ² is 11.1 on 12 df.
