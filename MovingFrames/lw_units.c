@@ -15,9 +15,10 @@ static void rpow(u64 x,u64 y,u64 n,u64*ra,u64*rb){ u64 a=1,b=0; while(n){ if(n&1
 static int jac(long long x,long long n){ x%=n; if(x<0) x+=n; int r=1;
   while(x){ while(x%2==0){ x/=2; if(n%8==3||n%8==5) r=-r; } long long t=x; x=n; n=t; if(x%4==3&&n%4==3) r=-r; x%=n; }
   return n==1?r:0; }
+static u64 smod(const char*s){ u64 r=0; for(;*s;s++) r=(mm(r,10)+(u64)(*s-'0'))%M; return r; }
 int main(int argc,char**argv){
   int modp=getenv("LW_MODP")!=0;
-  long long D=atoll(argv[1]); u64 ua=strtoull(argv[2],0,10), ub=strtoull(argv[3],0,10);
+  long long D=atoll(argv[1]); const char*sa=argv[2],*sb=argv[3];   /* phase 143: decimal strings, reduced mod p^2 */
   u64 lo=strtoull(argv[4],0,10), hi=strtoull(argv[5],0,10);
   u64 sq=1; while(sq*sq<hi) sq++;
   char*small=calloc(sq+1,1); for(u64 i=2;i<=sq;i++) if(!small[i]) for(u64 j=i*i;j<=sq;j+=i) small[j]=1;
@@ -28,7 +29,7 @@ int main(int argc,char**argv){
     for(u64 p=base;p<top;p++){
       if(p<5||seg[p-base]||D%(long long)p==0) continue;
       M = modp ? p : p*p; DD=(u64)D%M; tested++; lam+=1.0/p;
-      u64 n=p-jac(D,(long long)p), a,b; rpow(ua%M,ub%M,n,&a,&b);
+      u64 n=p-jac(D,(long long)p), a,b; rpow(smod(sa),smod(sb),n,&a,&b);
       if(a==1&&b==0){ printf("%llu\n",(unsigned long long)p); count++; }
     }
   }
