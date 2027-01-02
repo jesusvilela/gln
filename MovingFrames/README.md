@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–160, including these two files.
+The combined check.sh now covers phases 01–161, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and sixty phases can be checked together with
+degrees at ramified places. All one hundred and sixty-one phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–160 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–161 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2870,7 +2870,7 @@ computed, nothing else about ε is needed. The maximal-depth share, about
 absorbs most of G. Whether an averaged constant exists (it would couple
 to Artin's problem for ε) is not addressed.
 
-**Summary of §139–§160.** [EISENSTEIN.md](EISENSTEIN.md) collects the
+**Summary of §139–§161.** [EISENSTEIN.md](EISENSTEIN.md) collects the
 Eisenstein-discriminant thread.
 
 **Summary of §121–§136.** [RINGS.md](RINGS.md) collects the five-ring
@@ -3445,5 +3445,26 @@ variable was measuring the reflection jump rather than real 3-torsion.
   and both is +2.83 SE.
 * Scholz again holds with no exception. The ω slope (0.065 ± 0.013) and γ_I
   (0.148 ± 0.018) also replicate.
+
+## 161 · The rank jump among primes (held)
+
+[Pre-registered](PREREG-161.md). Primes p ≡ 5 mod 8 from the §159–§160 data
+(131,089 primes; [eisenstein_jump_primes.py](eisenstein_jump_primes.py),
+[eisenstein_jump_primes_9e6.txt](eisenstein_jump_primes_9e6.txt)):
+
+| 3 ∣ h(−3p) | 3 ∣ h(p) | primes | Eisenstein share |
+|---|---|---|---|
+| no | no | 75,519 | 0.3262 |
+| yes | no | 36,604 | 0.3118 |
+| yes | yes | 18,966 | 0.3211 |
+
+* **P273 held:** the "both" cell is higher by +0.0093 (+2.23 SE).
+* Deviation: I expected the "both" cell to hold a few thousand primes. It
+  holds 18,966 (14% of primes), so the test had more power than planned.
+
+Among primes, where 3-torsion sits in the real field too, the share is close
+to the torsion-free value (0.321 against 0.326). The deficit is concentrated
+in the rank-jump cell. That fits §157's step: for primes, a second factor of
+3 adds no further rank jump. This is not tested.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

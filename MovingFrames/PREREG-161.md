@@ -9,3 +9,8 @@ only been looked at in aggregate over all ω. Restrict it to primes
 * **Kill:** the gap is negative by more than 2 SE.
 * The prime "both" cell is expected to be small (a few thousand), so a gap
   within 2 SE of 0 counts as inconclusive, not as held.
+
+## Outcome (recorded after the run)
+
+* **P273 held:** +0.0093 (+2.23 SE).
+* Deviation: the "both" cell held 18,966 primes, not a few thousand.
