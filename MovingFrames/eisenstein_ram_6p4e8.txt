@@ -1,0 +1,27 @@
+omega 1: 83729 d, mean L 0.0012, c = 0.086 +- 0.048
+omega 1: 100270 d, mean L 0.0012, c = 0.191 +- 0.044
+omega 1: 98336 d, mean L 0.0012, c = 0.127 +- 0.044
+omega 1: 96887 d, mean L 0.0012, c = 0.162 +- 0.044
+omega 1: 114559 d, mean L 0.0012, c = 0.121 +- 0.041
+omega 2: 264620 d, mean L 0.0724, c = 0.182 +- 0.027
+omega 2: 261316 d, mean L 0.1109, c = 0.155 +- 0.027
+omega 2: 265762 d, mean L 0.1354, c = 0.131 +- 0.027
+omega 2: 266667 d, mean L 0.1584, c = 0.144 +- 0.027
+omega 2: 264742 d, mean L 0.1771, c = 0.195 +- 0.027
+omega 3: 270961 d, mean L 0.2328, c = 0.181 +- 0.026
+omega 3: 270957 d, mean L 0.2754, c = 0.200 +- 0.026
+omega 3: 270804 d, mean L 0.2921, c = 0.212 +- 0.026
+omega 3: 271103 d, mean L 0.3110, c = 0.218 +- 0.026
+omega 3: 270993 d, mean L 0.3410, c = 0.192 +- 0.026
+omega 4: 136498 d, mean L 0.4134, c = 0.276 +- 0.037
+omega 4: 136499 d, mean L 0.4472, c = 0.295 +- 0.037
+omega 4: 136496 d, mean L 0.4707, c = 0.242 +- 0.037
+omega 4: 136503 d, mean L 0.4963, c = 0.271 +- 0.037
+omega 4: 136505 d, mean L 0.5304, c = 0.229 +- 0.037
+omega 5: 39723 d, mean L 0.6091, c = 0.301 +- 0.069
+omega 5: 39722 d, mean L 0.6439, c = 0.242 +- 0.069
+omega 5: 39724 d, mean L 0.6738, c = 0.283 +- 0.069
+omega 5: 39723 d, mean L 0.7066, c = 0.418 +- 0.069
+omega 5: 39724 d, mean L 0.8302, c = 0.277 +- 0.069
+model c = A exp(beta L): beta = 1.135 (68% range 0.970 .. 1.295), A = 0.1439, chi2 18.4 on 23 df; at beta = 1: chi2 19.1
+within-omega slope gamma = -0.022 +- 0.181 (-0.12 SE); proportional-model value ~ mean c = 0.204

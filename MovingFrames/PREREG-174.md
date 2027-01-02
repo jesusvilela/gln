@@ -20,3 +20,10 @@ printed the two fit lines (seen, tiny data).
 * **P297:** in c = A·exp(βL) over all cells, β = 1 lies inside the Δχ² = 1
   range widened to 2 SE, i.e. |β − 1| < 2 × (half-width).
 * **Kill for the model:** γ within 1 SE of 0.
+
+## Outcome (recorded after the run)
+
+* **P297 held:** β = 1.135 (0.970–1.295).
+* **P296 failed; kill fired:** γ = −0.022 ± 0.181. The model value was about
+  0.20, so the test was underpowered. No power calculation was done in
+  advance.

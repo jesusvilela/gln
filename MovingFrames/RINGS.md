@@ -1,6 +1,6 @@
 # z = ḡ/g in five rings: what the roots of unity decide
 
-A standalone summary of phases 121–173. It sits alongside
+A standalone summary of phases 121–174. It sits alongside
 [RAY_DEPTH.md](RAY_DEPTH.md) (ℤ[i]) and [QUARTIC_LAW.md](QUARTIC_LAW.md).
 **Proved** means a Lean theorem with the standard axioms only; **measured**
 means a pre-registered computation. Everything here is what classical
@@ -106,6 +106,7 @@ parameter. Averaged over primes, it predicts:
 | genus split orientation, d = pq | 1,187,608 fresh d, 4.5·10⁸ < d ≤ 5·10⁸ | pooled −0.77 SE (none); (5,1) vs (1,5) −2.94 SE, exploratory (§171) |
 | (5,1) orientation, fresh | 2,365,031 d, 5·10⁸ < d ≤ 6·10⁸ | +1.49 SE: kill fired; genus split has no effect (§172) |
 | 4-rank > 0 at fixed ω | 455,938 d, 9·10⁶ < d ≤ 1.5·10⁷ | −0.86 SE: kill fired; 2-torsion beyond genus does not matter (§173) |
+| cubic-field ramified factor | 4,052,823 fresh d, 6·10⁸ < d ≤ 6.4·10⁸ | across ω β = 1.14 (model 1); within ω γ = −0.02 ± 0.18, underpowered (model 0.20) (§174) |
 | fourth-power bit of u, given a square and 4 ∣ n | 30 d ≤ 50 | 1/2 within 1.06 SE (§139) |
 
 The "entanglement" is concrete. If ℓ | n, then εp ≡ 1 mod ℓ, so the laws
@@ -137,7 +138,7 @@ three imaginary rings:
   It is not a 3-torsion proxy: at d ~ 10⁸ its slope is the same with or
   without v₃(h(−3d)) (§156).
 
-The Eisenstein-discriminant thread (§139–§173) is summarised in
+The Eisenstein-discriminant thread (§139–§174) is summarised in
 [EISENSTEIN.md](EISENSTEIN.md).
 
-Pre-registrations: [PREREG-121](PREREG-121.md) … [PREREG-173](PREREG-173.md).
+Pre-registrations: [PREREG-121](PREREG-121.md) … [PREREG-174](PREREG-174.md).

@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–173, including these two files.
+The combined check.sh now covers phases 01–174, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and seventy-three phases can be checked together with
+degrees at ramified places. All one hundred and seventy-four phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–173 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–174 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2870,7 +2870,7 @@ computed, nothing else about ε is needed. The maximal-depth share, about
 absorbs most of G. Whether an averaged constant exists (it would couple
 to Artin's problem for ε) is not addressed.
 
-**Summary of §139–§173.** [EISENSTEIN.md](EISENSTEIN.md) collects the
+**Summary of §139–§174.** [EISENSTEIN.md](EISENSTEIN.md) collects the
 Eisenstein-discriminant thread.
 
 **Summary of §121–§136.** [RINGS.md](RINGS.md) collects the five-ring
@@ -3729,5 +3729,25 @@ fixed ω (2^ω | h⁺, 4-rank > 0) changes the share by −0.0015 (−0.86 SE,
 pooled over ω = 2..5). **Kill fired.** So the ω trend is not "more 2-torsion
 lowers the share", the way 3-torsion does. It belongs to the genus part, or
 to ω itself.
+
+## 174 · A cubic-field model for the ω trend: kill fired, but underpowered
+
+[Pre-registered](PREREG-174.md). The model is that the Eisenstein
+coefficient inherits the cubic-field secondary term, so c(d) ∝ ∏_{p|d} r(p).
+Here r(p) is the Taniguchi–Thorne ratio of secondary to main local density at
+a partially ramified p (1.157 at p = 5, tending to 1). Fresh 6·10⁸ < d ≤
+6.4·10⁸ (4,052,823 d; [eisenstein_ram.c](eisenstein_ram.c),
+[eisenstein_ram.py](eisenstein_ram.py),
+[eisenstein_ram_6p4e8.txt](eisenstein_ram_6p4e8.txt)):
+
+* **P297 held:** across all 25 cells, c = A·exp(βL) fits with β = 1.14
+  (68% range 0.97–1.30), A = 0.144, χ² 18.4 on 23 df. But this is driven by
+  ω, and any model that rises with ω would fit it.
+* **P296 failed, and the kill fired by rule:** within ω the slope of c on L
+  is γ = −0.02 ± 0.18. The model predicted about 0.20, which is only 1.2 SE
+  away. So the test could not separate "factor size matters, as the model
+  says" from "only the count matters". In substance it is inconclusive. The
+  spread of L within ω is small (about 0.1), and the design should have
+  checked power first. §175 repeats it with the power to decide.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

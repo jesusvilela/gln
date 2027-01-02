@@ -1,4 +1,4 @@
-# Eisenstein discriminants: what phases 139–173 found
+# Eisenstein discriminants: what phases 139–174 found
 
 For squarefree d ≡ 5 mod 8, ℤ[√d] has unit index 1 or 3 in O_K. Index 1
 holds exactly when d is an **Eisenstein discriminant**: the fundamental unit
@@ -95,6 +95,9 @@ and 0.148 are empirical, and their numbers are source-reported here.
   removes cube conditions, so K masks part of the ω effect. Nor is it the
   genus split of ε for d = pq (§171–§172, no effect). The narrow 2-rank is
   ω − 1, but extra 2-power (4-rank > 0) at fixed ω has no effect (§173).
+* **A cubic-field candidate.** c ∝ ∏_{p|d} r(p), with r the Taniguchi–Thorne
+  ramified local ratio, fits across ω (β = 1.14, model 1). The within-ω test
+  of factor size was underpowered (§174).
 
 ## Literature (§164)
 
@@ -119,4 +122,4 @@ relates unit residues to Scholz's theorem. It has not been read.
   (§159), and whether the step/slope difference of §157–§158 is the same
   phenomenon.
 
-Pre-registrations: [PREREG-139](PREREG-139.md) … [PREREG-173](PREREG-173.md).
+Pre-registrations: [PREREG-139](PREREG-139.md) … [PREREG-174](PREREG-174.md).
