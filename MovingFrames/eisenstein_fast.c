@@ -2,16 +2,17 @@
    states (P + sqrt d)/Q, (2h - k)^2 - d k^2 = +-2 Q_{n+1}; the fundamental unit eps_d = (2h - k + k sqrt d)/2
    is reached the first time Q = 2 again, and d is Eisenstein iff k is even. Only k mod 2 is tracked.
    Prints per-range: count of squarefree d = 5 mod 8, Eisenstein count, and S = sum d^(-1/6).
-   Build: gcc -O2 -o eis MovingFrames/eisenstein_fast.c -lm; run: ./eis DLO DHI [--list] */
+   Build: gcc -O2 -o eis MovingFrames/eisenstein_fast.c -lm; run: ./eis DLO DHI [--list|--primes] */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <math.h>
 typedef long long ll;
 int main(int argc,char**argv){
-  ll lo=atoll(argv[1]), hi=atoll(argv[2]); int list=argc>3;
+  ll lo=atoll(argv[1]), hi=atoll(argv[2]); int list=argc>3&&!strcmp(argv[3],"--list"), primes=argc>3&&!strcmp(argv[3],"--primes");  /* phase 149: --primes */
   char*sq=malloc(hi+1); memset(sq,1,hi+1);
-  for(ll k=3;k*k<=hi;k+=2) for(ll j=k*k;j<=hi;j+=k*k) sq[j]=0;
+  if(primes){ for(ll k=2;k*k<=hi;k++) if(sq[k]) for(ll j=k*k;j<=hi;j+=k) sq[j]=0; }
+  else for(ll k=3;k*k<=hi;k+=2) for(ll j=k*k;j<=hi;j+=k*k) sq[j]=0;
   ll n=0,e=0; double S=0;
   for(ll d=lo+((5-lo)%8+8)%8; d<=hi; d+=8){
     if(!sq[d]) continue;
