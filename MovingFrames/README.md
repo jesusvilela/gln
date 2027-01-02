@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–99, including these two files.
+The combined check.sh now covers phases 01–100, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All ninety-nine phases can be checked together with
+degrees at ramified places. All one hundred phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–99 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–100 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2251,10 +2251,27 @@ tabulates it by (p mod 16, p mod 5) for ℓ = 5.
   often. In each, the free choice is the next 2-adic bit (the random
   eighth-power bit of §96, or whether r(p) is even).
 
-Reading (tentative, not derived): ρ/r is a function of the 2-adic
+Reading, derived in §100: ρ/r is a function of the 2-adic
 position of r(p) inside B. The square and quartic laws fix that position
 except in these four classes. This also explains why the coprime factors
 of §76 are far from uniform. The rule above is a measured table, not a
 theorem.
+
+## 100 · Why the unit order is what it is (derived, checked)
+
+[Pre-registered](PREREG-100.md). z lies in a cyclic group of order 4B:
+F_p^× when p splits, the norm-one group when p is inert. μ₄ is its unique
+subgroup of order 4, and the least k with z^k ∈ μ₄ is ρ/gcd(ρ, 4). Hence
+
+> ρ(p)/r(p) = gcd(ρ(p), 4), with v₂(ρ) = v₂(4B) − s,
+
+where s is the number of times z can be square-rooted, up to v₂(4B). This
+identity held in all 78,496 primes below 10⁶. It explains the §99 table:
+ρ/r is 4 exactly when 4 | ρ. It is deterministic wherever the square and
+quartic laws fix s, and mixed where s is free. One consequence was checked
+directly: at p ≡ 9 mod 16, p ≡ 1 mod 5, z is always a fourth power in
+F_p (2,447 of 2,447), which is why ρ/r is never 4 there. That case is not
+covered by the quartic law's 4 | B hypothesis, and its proof is not given
+here.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

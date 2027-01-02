@@ -14,3 +14,8 @@ power in G.
   off the derivation and checked directly.
 
 Kill: any exception.
+
+## Outcome (recorded after the run)
+
+* **P168 held:** 0 exceptions in 78,496 primes.
+* **P169 held:** 2,447 of 2,447.
