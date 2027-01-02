@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–118, including these two files.
+The combined check.sh now covers phases 01–119, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and eighteen phases can be checked together with
+degrees at ramified places. All one hundred and nineteen phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–118 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–119 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2588,5 +2588,21 @@ Checked against the archive and, as far as I can tell, not duplicated:
 
 Process change: before each new pre-registration, search README.md and
 RAY_DEPTH.md for the quantity in question.
+
+## 119 · Maximal depth for two ℓ at once (prediction held)
+
+[Pre-registered](PREREG-119.md), after searching this README for any
+earlier joint study (none). g₁ = 2+i and g₂ = 2+3i share B. Model:
+* each odd q | B makes z₁ and z₂ q-th powers independently, costing
+  (2q−1)/(q²(q−1));
+* B even needs (5/p) = (13/p) = −1, which excludes 5 | B and 13 | B.
+
+This gives D = ½F + ⅛F/(f(5)f(13)) = 0.37667. Below 2·10⁷, 479,001 of
+1,270,604 primes have maximal depth for both: 0.37699, **+0.74 SE**
+([joint_depth.py](joint_depth.py)). Treating the two ℓ as independent
+(C₅·C₁₃ = 0.32086) is off by +130.6 SE. The shared B makes the two
+depths strongly positively correlated, and the joint model accounts for
+the correlation. This is multi-variable Artin-type territory, so no
+novelty is claimed.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

@@ -21,3 +21,8 @@ independent would give C₅·C₁₃ = 0.320855.
 * **P193:** it is more than 10 SE from the independence value 0.320855.
 
 Kill: P192 outside 3 SE.
+
+## Outcome (recorded after the run)
+
+* **P192 held:** 0.37699 vs 0.37667, +0.74 SE (1,270,604 primes).
+* **P193 held:** the independence value is +130.6 SE away.
