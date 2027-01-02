@@ -4078,4 +4078,13 @@ what one second-order term ∝ ∏r(p)²·d^{−1/3} would do. That term is a
 heuristic guess, not derived. So the "unexplained β ≈ 1.2" is, on present
 evidence, a finite-d effect and not a new asymptotic exponent.
 
+*Exploratory follow-up, on seen numbers only.* If the fading term is
+A·B·∏r(p)²·d^{−1/3}, then the coefficient for primes (L ≈ 0) should drift too,
+as c_p = A(1 + B·d^{−1/6}) with B ≈ 4.7. The five prime-cell values from
+§177, §182 and §187–§189 give B = 2.8 ± 2.5. That is consistent with 4.7 and
+also with 0. So it does not tell apart a term that vanishes at L = 0 from
+one that does not. Breuer–Punch's fit up to 10¹¹ (0.148·p^{−1/6} for
+primes) would be the sharper constraint. Their per-range residuals are not
+available here.
+
 Run `lake env bash MovingFrames/check.sh` from the repository root.
