@@ -55,6 +55,7 @@ python3 MovingFrames/quartic_odd.py 100000
 python3 MovingFrames/unit_predict.py 50000
 python3 MovingFrames/unit_random.py 200000
 python3 MovingFrames/max_depth.py 200000 2 1
+python3 MovingFrames/mean_depth.py 200000 2 1
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
 mkdir -p "$out/MovingFrames"

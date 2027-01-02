@@ -22,3 +22,9 @@ predictions: **0.697202 (ℓ = 5)**, **0.691652 (ℓ = 17)**,
   than 3 SE away.
 
 Kill: any of (a)–(c) outside 3 SE, or P186 failing.
+
+## Outcome (recorded after the run)
+
+* **P185 held:** (a) ℓ = 5: 0.697272 vs 0.697202, +0.25 SE (1,730,527
+  primes); (b) ℓ = 17: −0.12 SE; (c) ℓ = 29: +0.97 SE.
+* **P186 held:** the §111 model is +4.59 SE off on (a).

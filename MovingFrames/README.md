@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–110, including these two files.
+The combined check.sh now covers phases 01–112, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and ten phases can be checked together with
+degrees at ramified places. All one hundred and twelve phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–110 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–112 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2430,5 +2430,38 @@ noted: at this sample size (2.29 million primes per ℓ) the uncorrected
 Artin-type constant is +3.72 SE (ℓ = 13) and +3.43 SE (ℓ = 17) off. The
 corrected formula is −0.04… +1.32 SE off, so the separation that §108's
 P180 failed to reach appears with more data.
+
+## 111 · The average depth (prediction killed)
+
+[Pre-registered](PREREG-111.md). This is a Stephens-type constant (the
+average multiplicative order is classical). The model combines:
+* the Artin local factors 1 − q/(q³ − 1) for odd q ≠ ℓ;
+* the §108 entanglement for q = ℓ;
+* the 2-adic rule of §106 with the random higher bits of §105, which have
+  mean 3/7.
+
+It predicted E[r/B] = 0.695992 for ℓ = 5. The observed mean was 0.697581
+over 1,270,605 primes below 2·10⁷, **+4.89 SE**. ℓ = 13 held (+0.45 SE).
+
+## 112 · The quartic bit is entangled with ℓ | B (held out)
+
+Diagnosis (post hoc): ℓ | B means εp ≡ 1 mod ℓ, and 1 is a fourth power,
+so by §101 z is a fourth power whenever ℓ | B and 8 | p − ε. The revised
+model conditions the 2-adic bits on ℓ-divisibility: when ℓ ∤ B and
+(ℓ/p) = 1, z is a fourth power with probability
+((ℓ−1)/4 − 1)/((ℓ−1)/2 − 1), which is 0 for ℓ = 5.
+[Pre-registered](PREREG-112.md) on data where no mean had been computed
+([mean_depth.py](mean_depth.py)):
+
+| sample | primes | mean r/B | §112 model | §111 model |
+|---|---|---|---|---|
+| ℓ = 5, [2·10⁷, 5·10⁷) | 1,730,527 | 0.697272 | 0.697202, +0.25 SE | 0.695992, +4.59 SE |
+| ℓ = 17, p < 10⁷ | 664,577 | 0.691597 | 0.691652, −0.12 SE | 0.691552, +0.10 SE |
+| ℓ = 29, p < 10⁷ | 664,577 | 0.691757 | 0.691323, +0.97 SE | 0.691289, +1.04 SE |
+
+All three held (P185), and the ℓ = 5 sample rejects the §111 model
+(P186). So the ray depth r(p) behaves like an Artin-type order with two
+explicit entanglements: q = ℓ with the square law, and q = ℓ with the
+quartic law. This is a heuristic fit, not a theorem.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
