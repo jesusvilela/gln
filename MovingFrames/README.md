@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–149, including these two files.
+The combined check.sh now covers phases 01–150, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and forty-nine phases can be checked together with
+degrees at ramified places. All one hundred and fifty phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–149 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–150 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -3180,5 +3180,33 @@ Unlike §148, the single-term fit already holds at these sizes for primes.
 The prime share is closer to 1/3 than the squarefree share. A heuristic
 reading is that composite d carry larger 3-parts of the class group, but
 that was not tested here. This is a replication, so no novelty is claimed.
+
+## 150 · The Eisenstein share by number of prime factors (one prediction failed)
+
+[Pre-registered](PREREG-150.md). Held-out squarefree d ≡ 5 mod 8,
+10⁷ < d ≤ 5·10⁷ (4,052,856 d; [eisenstein_omega_5e7.txt](eisenstein_omega_5e7.txt)).
+Here c_ω = (n/3 − E)/Σ d^{−1/6}:
+
+| ω(d) | d | Eisenstein share | c_ω |
+|---|---|---|---|
+| 1 | 584,229 | 0.3247 | 0.150 ± 0.011 |
+| 2 | 1,454,529 | 0.3234 | 0.172 ± 0.007 |
+| 3 | 1,332,285 | 0.3203 | 0.227 ± 0.007 |
+| 4 | 563,449 | 0.3172 | 0.281 ± 0.011 |
+| 5 | 109,995 | 0.3137 | 0.342 ± 0.025 |
+| 6 | 8,242 | 0.3119 | 0.38 ± 0.09 |
+
+* **P251 held:** c_1 = 0.150, +0.14 SE from the prime value 0.148.
+* **P252 failed as stated.** The registered rule needed each step to exceed
+  2 SE. The step ω = 1 → 2 is +1.83 SE. The steps 2 → 3 (+5.6 SE), 3 → 4
+  (+4.2 SE) and 4 → 5 (+2.3 SE) clear it.
+
+By the registered rule the heuristic is not confirmed. The measured fact
+stands: the share falls steadily with ω, and c_ω roughly gains 0.055 per
+extra prime factor from ω = 2 on. No mechanism has been derived. Genus theory
+governs the 2-part of the class group, and the Eisenstein condition is a
+3-part question (the ring class group of conductor 2). So the link to ω is
+unexplained here, and the single d^{−1/6} term of §146–§148 averages over
+these strata.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

@@ -15,3 +15,11 @@ coefficient is c_ω = (n/3 − E)/Σ d^{−1/6}.
 * **P252 (directional):** c_1 < c_2 < c_3, each step by more than 2 SE of the
   difference. If this fails, the heuristic is retired.
 * The values of c_4 and above are reported. No prediction is made for them.
+
+## Outcome (recorded after the run)
+
+* **P251 held:** c_1 = 0.1495 ± 0.0106 (+0.14 SE from 0.148).
+* **P252 failed as stated:** c_2 − c_1 = +1.83 SE (needed > 2). The steps
+  c_3 − c_2 (+5.59 SE), c_4 − c_3 (+4.21 SE) and c_5 − c_4 (+2.30 SE) were
+  not required by the rule. So the heuristic is not confirmed, but the
+  monotone trend is measured.
