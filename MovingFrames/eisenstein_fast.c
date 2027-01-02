@@ -9,19 +9,23 @@
 #include <math.h>
 typedef long long ll;
 int main(int argc,char**argv){
-  ll lo=atoll(argv[1]), hi=atoll(argv[2]); int list=argc>3&&!strcmp(argv[3],"--list"), primes=argc>3&&!strcmp(argv[3],"--primes");  /* phase 149: --primes */
+  ll lo=atoll(argv[1]), hi=atoll(argv[2]); int list=argc>3&&!strcmp(argv[3],"--list"), primes=argc>3&&!strcmp(argv[3],"--primes"), byomega=argc>3&&!strcmp(argv[3],"--omega");  /* phase 150: --omega */  /* phase 149: --primes */
   char*sq=malloc(hi+1); memset(sq,1,hi+1);
   if(primes){ for(ll k=2;k*k<=hi;k++) if(sq[k]) for(ll j=k*k;j<=hi;j+=k) sq[j]=0; }
   else for(ll k=3;k*k<=hi;k+=2) for(ll j=k*k;j<=hi;j+=k*k) sq[j]=0;
   ll n=0,e=0; double S=0;
+  unsigned char*om=0; ll on[16]={0}, oe[16]={0}; double oS[16]={0};
+  if(byomega){ om=calloc(hi+1,1); for(ll q=2;q<=hi;q++) if(!om[q]) { for(ll j=q;j<=hi;j+=q) om[j]++; } }
   for(ll d=lo+((5-lo)%8+8)%8; d<=hi; d+=8){
     if(!sq[d]) continue;
     ll s=(ll)sqrtl((long double)d); while(s*s>d) s--; while((s+1)*(s+1)<=d) s++;
     ll P=1,Q=2; int k0=1,k1=0; /* k mod 2 */
     for(;;){ ll a=(P+s)/Q; int kn=(int)((a&1)*k1 ^ k0); k0=k1; k1=kn; P=a*Q-P; Q=(d-P*P)/Q; if(Q==2) break; }
     n++; e+= (k1==0); S+=pow((double)d,-1.0/6);
+    if(byomega){ int w=om[d]<15?om[d]:15; on[w]++; oe[w]+=(k1==0); oS[w]+=pow((double)d,-1.0/6); }
     if(list) printf("%lld %d\n",d,k1==0);
   }
   printf("range %lld..%lld: %lld d, %lld Eisenstein, S = %.6f\n",lo,hi,n,e,S);
+  if(byomega) for(int w=1;w<16;w++) if(on[w]) printf("  omega %d: %lld d, %lld Eisenstein, S = %.6f\n",w,on[w],oe[w],oS[w]);
   return 0;
 }
