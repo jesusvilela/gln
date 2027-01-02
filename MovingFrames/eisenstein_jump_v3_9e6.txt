@@ -1,0 +1,12 @@
+all: v3 0, 3|h(d) 0: 353787 d, share 0.3236
+all: v3 1, 3|h(d) 0: 113268 d, share 0.3076
+all: v3 1, 3|h(d) 1: 51023 d, share 0.3184
+all: v3 2+, 3|h(d) 0: 56069 d, share 0.3033
+all: v3 2+, 3|h(d) 1: 33781 d, share 0.3086
+primes: v3 0, 3|h(d) 0: 75519 d, share 0.3262
+primes: v3 1, 3|h(d) 0: 24365 d, share 0.3115
+primes: v3 1, 3|h(d) 1: 11409 d, share 0.3218
+primes: v3 2+, 3|h(d) 0: 12239 d, share 0.3124
+primes: v3 2+, 3|h(d) 1: 7557 d, share 0.3201
+primes, rank-jump cells: v3>=2 minus v3=1 = +0.0009 (+0.18 SE)
+all, rank-jump cells: v3>=2 minus v3=1 = -0.0043 (-1.80 SE)
