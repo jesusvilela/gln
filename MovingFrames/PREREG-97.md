@@ -14,3 +14,9 @@ iff v = 0.
 Kill: either χ² p < 0.001. That would be a bias the heuristic ignores.
 The unit u is fixed by the collision; the choice of π (via a square root of
 −1) is made once per p, and it does not change whether v is uniform.
+
+## Outcome (recorded after the run)
+
+* **P163 held:** χ² = 16.6, p ≈ 0.61.
+* **P164 held:** χ² = 22.4, p ≈ 0.27. The single v = 0 is p = 73,
+  agreeing with §80.
