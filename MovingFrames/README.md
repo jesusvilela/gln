@@ -3775,4 +3775,10 @@ counts to the Eisenstein share is heuristic (Breuer–Punch's δ(d) = 1 −
 m(4d)), and β ≈ 1.26 against 1 is unexplained. §151's failed smallest-factor
 test and §174 were underpowered for an effect of this size.
 
+Exploratory, after the run, on the same data: β by sub-range is 1.10, 1.35,
+1.35 and 1.27 for the four quarters of (2·10⁷, 1.2·10⁸], and 1.14 on §174's
+6·10⁸ data. Each has a 68% half-width of about 0.13. There is no monotone
+drift, so the idea that β > 1 comes from a fading lower-order term is not
+supported. The excess looks steady at about 1.2–1.3, but that is not tested.
+
 Run `lake env bash MovingFrames/check.sh` from the repository root.

@@ -118,7 +118,8 @@ relates unit residues to Scholz's theorem. It has not been read.
   about d^{−1/6} from there to 10⁹ on fresh data (§167–§169). Whether the
   limit is zero is open.
 * Why the per-factor effect is about 25% above the Taniguchi–Thorne product
-  (β ≈ 1.26, §175), and how to derive the map from cubic-field counts.
+  (β ≈ 1.26, §175; no drift with d, exploratory), and how to derive the map
+  from cubic-field counts.
 * Why ω(d) matters (now fitted by the cubic-field product, §175), and whether its slope shrinks with d (0.057 at ~2·10⁶,
   0.037 at ~10⁸).
 * Why 3-torsion acts as a step for primes but a slope for composite d.
