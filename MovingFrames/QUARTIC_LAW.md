@@ -1,6 +1,7 @@
 # The quartic law: a paper proof from Gauss's quartic reciprocity
 
-Status: **derived on paper, not formalised.** It uses Gauss's quartic
+Status: **derived on paper, not formalised**, except for the inert
+reduction, which is the Lean theorem `quartic_inert` (Phase 94). It uses Gauss's quartic
 reciprocity law (Eisenstein's form) as a black box, and the step from π to
 p in the split case is taken from `lift_pi_gen` (Phase 78). Each reduction
 step was checked numerically (§92, §93).

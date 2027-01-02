@@ -10,3 +10,11 @@ Written 2027-01-01 at de752adac, before the proof.
   domain ℤ[i]/p.
 
 Kill: extra hypotheses needed.
+
+## Outcome (recorded after the run)
+
+* **P159 held** as stated. Standard axioms only.
+* Failed compiles: four. A `map_pow` needed explicit arguments; the
+  `CharP` instance had to be created before `set M`; rewriting p inside
+  a dependent type was fixed with an abstract `pow_eq_self_iff`; a
+  `show` was needed to unfold `x`.

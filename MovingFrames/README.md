@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–93, including these two files.
+The combined check.sh now covers phases 01–94, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All ninety-three phases can be checked together with
+degrees at ramified places. All ninety-four phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–93 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–94 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2160,5 +2160,18 @@ hypothesis (ℓ/p) = 1 is unnecessary; 124,414 unfiltered cases below
 
 Status: proved on paper modulo classical quartic reciprocity, not
 formalised. It is very likely known.
+
+## 94 · The inert quartic reduction in Lean
+
+[Pre-registered](PREREG-94.md). [Phase94](Phase94.lean):
+
+* `coll_iff_pow_four`: in a domain quotient of ℤ[i] where i² = −1, a
+  collision at depth j iff ḡ^{4j} = g^{4j}.
+* `quartic_inert`: for a prime p ≡ 15 mod 16 and g·ḡ = ℓ prime with
+  ℓ ≠ p, a collision mod p at depth (p+1)/16 iff g^{(p²−1)/4} ≡ 1 mod p.
+
+This formalises the reciprocity-free half of the inert case of
+[QUARTIC_LAW.md](QUARTIC_LAW.md). What remains for the quartic law is
+quartic reciprocity itself, (g₀/−p)₄ = (−p/g₀)₄, which Mathlib lacks.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
