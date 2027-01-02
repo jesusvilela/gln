@@ -14,3 +14,9 @@ about 3.5 SE in the pooled share.
 
 Run with [eisenstein_disc.py](eisenstein_disc.py) (optional third argument
 C1), once with C1 = 0.201 and once with 0.220.
+
+## Outcome (recorded after the run)
+
+* **P245 held:** −1.94 SE from the 0.201 formula.
+* **P246 inconclusive:** +1.70 SE from 0.220, so neither coefficient is excluded.
+  Fitted coefficient on this range: 0.2111 ± 0.0052.

@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–146, including these two files.
+The combined check.sh now covers phases 01–147, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and forty-six phases can be checked together with
+degrees at ramified places. All one hundred and forty-seven phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–146 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–147 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -3129,5 +3129,17 @@ slightly below the formula (pooled −2.2 SE). Fitting the coefficient here
 gives 0.220 ± 0.009 instead of 0.201, which is plausible from the
 O(x^{2/3}) terms at small d. Of the three units ℤ[√d] can miss, this
 confirms the 2/3 majority that gave §139 its surprise.
+
+## 147 · Which coefficient, 0.201 or 0.220? (inconclusive)
+
+[Pre-registered](PREREG-147.md). On the held-out range 3·10⁶ < d ≤ 2·10⁷
+(1,722,467 squarefree d ≡ 5 mod 8, 549,406 Eisenstein; counts in
+[eisenstein_disc_2e7.txt](eisenstein_disc_2e7.txt)), the pooled count is
+−1.94 SE from 1/3 − 0.201/d^{1/6} (P245 held) and +1.70 SE from the §146
+fit 0.220. Both are within 3 SE, so P246 is inconclusive, as registered. The
+coefficient fitted on this range alone is 0.211 ± 0.005, between the two.
+Together with §146 (0.220 ± 0.009 on smaller d), the effective coefficient
+drifts toward Breuer–Punch's value as d grows. That is what a further
+lower-order term would produce. No claim beyond that is made.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

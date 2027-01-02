@@ -1,6 +1,6 @@
 # z = ḡ/g in five rings: what the roots of unity decide
 
-A standalone summary of phases 121–146. It sits alongside
+A standalone summary of phases 121–147. It sits alongside
 [RAY_DEPTH.md](RAY_DEPTH.md) (ℤ[i]) and [QUARTIC_LAW.md](QUARTIC_LAW.md).
 **Proved** means a Lean theorem with the standard axioms only; **measured**
 means a pre-registered computation. Everything here is what classical
@@ -80,6 +80,7 @@ parameter. Averaged over primes, it predicts:
 | unit-Wieferich primes, p < 4·10⁹ | 30 ℤ[√d], d ≤ 50 | 64 against λ = 73.0; Pell–Wieferich and Wall–Sun–Sun controls exact (§142) |
 | the 1/p rate | 1,767 fresh ℤ[√d], p < 10⁶ | 3,415 against 3,486.7 (−1.2 SE); the index-3 deficit of §142–§143 retired (§144) |
 | share of index 1 (Eisenstein d) | 302,943 squarefree d ≡ 5 mod 8, 10⁴ < d ≤ 3·10⁶ | matches 1/3 − 0.201/d^{1/6} (Breuer–Punch) within 1.5 SE per bin; flat 1/3 off by 25 SE (§146) |
+| the d^{−1/6} coefficient | 1,722,467 d, 3·10⁶ < d ≤ 2·10⁷ | 0.211 ± 0.005: −1.9 SE from 0.201, +1.7 SE from 0.220; inconclusive (§147) |
 | fourth-power bit of u, given a square and 4 ∣ n | 30 d ≤ 50 | 1/2 within 1.06 SE (§139) |
 
 The "entanglement" is concrete. If ℓ | n, then εp ≡ 1 mod ℓ, so the laws
@@ -106,4 +107,4 @@ three imaginary rings:
   independence for ε = 1+√2 (GRH-conditional at best).
 * Infinitely many Lucas–Wieferich primes in any of these rings.
 
-Pre-registrations: [PREREG-121](PREREG-121.md) … [PREREG-146](PREREG-146.md).
+Pre-registrations: [PREREG-121](PREREG-121.md) … [PREREG-147](PREREG-147.md).
