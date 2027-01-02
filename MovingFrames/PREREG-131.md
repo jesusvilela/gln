@@ -11,3 +11,10 @@ inert primes only.
 * Budget: at most 6 failed compiles.
 
 Kill: budget exhausted.
+
+## Outcome (recorded after the proof)
+
+* **P214 held:** `frob_trivial`, standard axioms.
+* **P215 held:** `square_law_split_sqrtd`, standard axioms.
+* 2 failed compiles: a non-existent lemma name and an `rfl` pattern on a
+  non-variable; then a rewrite order.

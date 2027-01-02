@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–130, including these two files.
+The combined check.sh now covers phases 01–131, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and thirty phases can be checked together with
+degrees at ramified places. All one hundred and thirty-one phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–130 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–131 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2815,6 +2815,21 @@ So the square law used in §126–§129 for ℤ[√−2] is now proved at inert
 primes, and the same holds for ℤ[√−5] and other rings of class number > 1
 (for principal g). The split case and ℤ[ω], which is not of the form
 ℤ[√d], are not covered. There were 3 failed compiles, and only the
+standard axioms are used.
+
+## 131 · The split square law in every ℤ[√d] (Lean)
+
+[Pre-registered](PREREG-131.md). [Phase131.lean](Phase131.lean):
+
+* `frob_trivial`: if (d mod p)^{(p−1)/2} = 1, every ring hom φ from ℤ[√d]
+  to a ring of characteristic p satisfies φ(x)^p = φ(x).
+* `square_law_split_sqrtd`: for g·ḡ = ℓ ∈ ℤ with φ(ℓ) a unit,
+  (φ(ḡ)/φ(g))^{(p−1)/2} = φ(ℓ)^{(p−1)/2}.
+
+With §130 the square law now holds in Lean at every odd prime p ∤ dℓ, for
+every d and any target ring of characteristic p (ℤ[√d]/p itself, or a
+residue field). The proof needs no factorisation of p and no class-number
+assumption. ℤ[ω] is not covered. There were 2 failed compiles, and only the
 standard axioms are used.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
