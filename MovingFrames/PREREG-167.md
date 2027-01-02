@@ -13,3 +13,11 @@ d^{−1/6} (high), about 2.2.
 
 * **P284:** the ratio is within 2 SE of that prediction.
 * **P285 (kill for "constant effect"):** the ratio exceeds 1 by more than 3 SE.
+
+## Outcome (recorded after the run)
+
+* **P285 held:** ratio 2.285 ± 0.078 (+16.5 SE from 1).
+* **P284 failed:** the prediction 2.030 is 3.3 SE low; θ = 0.1945 ± 0.0080.
+* The "about 2.2" in the text above was an estimate made before computing.
+  The criterion used is the computed 2.030. The exponent print line of the
+  script was fixed after the run; its numbers are unchanged.

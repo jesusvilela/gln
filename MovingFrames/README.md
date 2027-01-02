@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–166, including these two files.
+The combined check.sh now covers phases 01–167, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and sixty-six phases can be checked together with
+degrees at ramified places. All one hundred and sixty-seven phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–166 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–167 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2870,7 +2870,7 @@ computed, nothing else about ε is needed. The maximal-depth share, about
 absorbs most of G. Whether an averaged constant exists (it would couple
 to Artin's problem for ε) is not addressed.
 
-**Summary of §139–§166.** [EISENSTEIN.md](EISENSTEIN.md) collects the
+**Summary of §139–§167.** [EISENSTEIN.md](EISENSTEIN.md) collects the
 Eisenstein-discriminant thread.
 
 **Summary of §121–§136.** [RINGS.md](RINGS.md) collects the five-ring
@@ -3600,5 +3600,29 @@ at 43. A guess, not tested: this is a secondary-term effect of the
 Kummer-field family K(ε^{1/3}), K = Q(√d, √−3). In that family, splitting at
 2 and at ℓ would be biased together, at a size that fades like d^{−1/6}. That
 would fit Stevenhagen's limit 1/3 with independence in the limit.
+
+## 167 · The cube effect fades, faster than d^{−1/6} (one prediction failed)
+
+[Pre-registered](PREREG-167.md). Slope of the Eisenstein bit on K, the
+number of the ten primes at which ε is a cube
+([eisenstein_scale.py](eisenstein_scale.py),
+[eisenstein_scale.txt](eisenstein_scale.txt)):
+
+| range | d | slope per cube | mean d^{−1/6} |
+|---|---|---|---|
+| 10⁶ < d ≤ 1.1·10⁷ (fresh) | 1,013,219 | −0.01480 ± 0.00041 | 0.0765 |
+| 3·10⁸ < d ≤ 4·10⁸ (§166) | 10,132,129 | −0.00648 ± 0.00013 | 0.0377 |
+
+* **P285 held:** the effect is not constant. The ratio 2.285 ± 0.078 is
+  16.5 SE above 1.
+* **P284 failed:** the d^{−1/6} prediction 2.030 is 3.3 SE low. The implied
+  exponent is θ = 0.195 ± 0.008, against 1/6.
+
+So the anti-correlation is a finite-d effect and fades, consistent with
+independence in the limit and with Stevenhagen's 1/3. It fades faster than a
+pure d^{−1/6} term. An exponent of about 1/5 fits, and so would a d^{−1/6}
+term plus a smaller d^{−1/3} one; two ranges cannot tell these apart. (The
+registration text's "about 2.2" was a rough guess. The registered criterion
+is the computed ratio 2.030.)
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

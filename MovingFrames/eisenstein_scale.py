@@ -17,4 +17,4 @@ for name, (n, b, se, m6) in (('low', lo), ('high', hi)):
 R = lo[1]/hi[1]; seR = abs(R)*((lo[2]/lo[1])**2 + (hi[2]/hi[1])**2)**.5; P = lo[3]/hi[3]
 print(f'ratio low/high {R:.3f} +- {seR:.3f}; d^(-1/6) prediction {P:.3f} ({(R-P)/seR:+.2f} SE); constant effect 1 ({(R-1)/seR:+.2f} SE)')
 from math import log
-print(f'implied exponent {log(R)/log(P)/6 if R > 0 else float("nan"):.3f} x (1/6) units: theta = {log(R)/log(P)*(1/6):.4f}')
+th = log(R)/(6*log(P)); print(f'implied exponent theta = {th:.4f} +- {seR/R/(6*log(P)):.4f} (d^-1/6 model: 0.1667)')

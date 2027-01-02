@@ -2,7 +2,7 @@
 
 For the same questions in ℤ[ω], ℤ[√−2] and ℤ[√2], see [RINGS.md](RINGS.md).
 
-A standalone summary of phases 21–24 and 63–166. Every statement marked
+A standalone summary of phases 21–24 and 63–167. Every statement marked
 **proved** is a Lean theorem checked with only the standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`). Statements marked
 **measured** are computations, not proofs, and **conjectural** marks a
@@ -196,7 +196,7 @@ r(p) | B/4.
   share does not depend on v₃ (§162, again in §163). The effect is one case
   of a wider pattern: ε a local cube at ℓ = 3, 7 or 13 lowers the share
   (§165), and so does every nontrivial cube condition at ℓ ≤ 43, with a dose
-  (§166). Unit-Wieferich primes below 4·10⁹
+  (§166). The effect fades with d, faster than d^{−1/6} (θ ≈ 0.195, §167). Unit-Wieferich primes below 4·10⁹
   in the 30 rings: 64 against λ = 73.0, controls exact (§142). A suspected
   shortfall (§143) was retired on 1,767 fresh rings: ratio 0.979, −1.2 SE
   (§144).
@@ -239,4 +239,4 @@ r(p) | B/4.
   * quartic reciprocity in Lean, the one classical input to the quartic law.
 
 Pre-registrations with outcomes and failed attempts:
-[PREREG-63](PREREG-63.md) … [PREREG-166](PREREG-166.md).
+[PREREG-63](PREREG-63.md) … [PREREG-167](PREREG-167.md).
