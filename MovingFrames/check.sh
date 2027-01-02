@@ -48,6 +48,7 @@ python3 MovingFrames/quartic_law.py 3 200000 2 3
 python3 MovingFrames/quartic_reduce.py 200000
 python3 MovingFrames/octic_classes.py 2000000
 python3 MovingFrames/quotient_uniform.py 200000 2 3
+python3 MovingFrames/quotient_uniform.py 200000 2 1 inert
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
 mkdir -p "$out/MovingFrames"

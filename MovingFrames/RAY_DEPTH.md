@@ -1,6 +1,6 @@
 # The collision depth of Gaussian ray labels
 
-A standalone summary of phases 21–24 and 63–97. Every statement marked
+A standalone summary of phases 21–24 and 63–98. Every statement marked
 **proved** is a Lean theorem checked with only the standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`). Statements marked
 **measured** are computations, not proofs, and **conjectural** marks a
@@ -120,7 +120,7 @@ r(p) | B/4.
   mod p. Below 4·10⁹ that predicts Σ 1/p ≈ 2.66 exceptional primes; seeing
   at most one has Poisson probability 0.26 (computed after the search was
   known). Its assumption, that the Wieferich quotient is uniform, passes
-  a direct χ² test at split primes for ℓ = 5 and 13 (§97). The heuristic
+  a direct χ² test at split and inert primes for ℓ = 5 and 13 (§97, §98). The heuristic
   predicts infinitely many, growing like log log x.
   Nothing here proves that.
 * **Literature.** Primes of maximal rank and densities of primes with
@@ -144,4 +144,4 @@ r(p) | B/4.
   * quartic reciprocity in Lean, the one classical input to the quartic law.
 
 Pre-registrations with outcomes and failed attempts:
-[PREREG-63](PREREG-63.md) … [PREREG-97](PREREG-97.md).
+[PREREG-63](PREREG-63.md) … [PREREG-98](PREREG-98.md).

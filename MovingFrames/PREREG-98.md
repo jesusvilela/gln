@@ -12,3 +12,9 @@ every p.
   primes below 2·10⁶: 463 for ℓ = 5, and none for ℓ = 13 (73 is split).
 
 Kill: χ² p < 0.001, or P166 failing.
+
+## Outcome (recorded after the run)
+
+* **P165 held:** χ² p ≈ 0.90 (ℓ = 5) and 0.68 (ℓ = 13). The line relation
+  held at every p.
+* **P166 held:** zeros [463] for ℓ = 5, none for ℓ = 13.

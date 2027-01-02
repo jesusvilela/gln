@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–97, including these two files.
+The combined check.sh now covers phases 01–98, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All ninety-seven phases can be checked together with
+degrees at ramified places. All ninety-eight phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–97 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–98 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2216,7 +2216,20 @@ iff v = 0. [quotient_uniform.py](quotient_uniform.py) tests this on the
   known exceptional prime.
 
 So the assumption behind the heuristic passes a direct test, not only
-the count of hits. Inert primes were not tested; their quotient lives in
-a one-dimensional subspace of F_{p²} and needs a different coordinate.
+the count of hits. Inert primes are §98.
+
+## 98 · The Wieferich quotient at inert primes (measured)
+
+[Pre-registered](PREREG-98.md). At an inert p, D = −u·D̄ puts the
+quotient on a line over F_p. That relation was asserted at every p, and
+the coordinate is D.im if u = 1 and D.re otherwise
+(`quotient_uniform.py N a b inert`). Over the 74,515 inert primes below
+2·10⁶:
+
+* ℓ = 5: χ² = 11.8 on 19 df (p ≈ 0.90); the only zero is at p = 463.
+* ℓ = 13: χ² = 15.7 on 19 df (p ≈ 0.68); no zero.
+
+With §97, the quotient behind the 1/p heuristic is uniform at both split
+and inert primes, and its zeros are exactly the known exceptional primes.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
