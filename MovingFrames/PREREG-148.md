@@ -15,3 +15,10 @@ Held-out range: 2·10⁷ < d ≤ 2·10⁸ (about 1.8·10⁷ d). The coefficients
   from 0.220, the §146 drift is retired as a small-d effect. The reverse would
   mean the Breuer–Punch constant fails here. Otherwise it is inconclusive. The
   fitted coefficient is reported either way.
+
+## Outcome (recorded after the run)
+
+* **P247 held (narrowly):** −2.89 SE from 0.201.
+* **P248:** +5.27 SE from 0.220, so the §146 value is retired.
+* Fitted coefficient 0.2077 ± 0.0023; sub-bins 0.2073, 0.2050, 0.2048, 0.2145
+  (± about 0.005).

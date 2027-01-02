@@ -2,7 +2,7 @@
 
 For the same questions in ℤ[ω], ℤ[√−2] and ℤ[√2], see [RINGS.md](RINGS.md).
 
-A standalone summary of phases 21–24 and 63–147. Every statement marked
+A standalone summary of phases 21–24 and 63–148. Every statement marked
 **proved** is a Lean theorem checked with only the standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`). Statements marked
 **measured** are computations, not proofs, and **conjectural** marks a
@@ -174,7 +174,8 @@ r(p) | B/4.
   constant rejected by 283 SE (§141). Index 1 is the Eisenstein case:
   its share among d ≡ 5 mod 8 follows Breuer–Punch's 1/3 − 0.201/d^{1/6}
   within 1.5 SE per bin on 3·10⁵ held-out d (§146), and −1.9 SE on
-  1.7·10⁶ d up to 2·10⁷ (§147; effective coefficient 0.211 ± 0.005). Unit-Wieferich primes below 4·10⁹
+  1.7·10⁶ d up to 2·10⁷ (§147; effective coefficient 0.211 ± 0.005), and
+  −2.9 SE on 1.8·10⁷ d up to 2·10⁸ (§148; 0.208 ± 0.002, drifting toward 0.201). Unit-Wieferich primes below 4·10⁹
   in the 30 rings: 64 against λ = 73.0, controls exact (§142). A suspected
   shortfall (§143) was retired on 1,767 fresh rings: ratio 0.979, −1.2 SE
   (§144).
@@ -217,4 +218,4 @@ r(p) | B/4.
   * quartic reciprocity in Lean, the one classical input to the quartic law.
 
 Pre-registrations with outcomes and failed attempts:
-[PREREG-63](PREREG-63.md) … [PREREG-147](PREREG-147.md).
+[PREREG-63](PREREG-63.md) … [PREREG-148](PREREG-148.md).

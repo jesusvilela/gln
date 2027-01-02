@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–147, including these two files.
+The combined check.sh now covers phases 01–148, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and forty-seven phases can be checked together with
+degrees at ramified places. All one hundred and forty-eight phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–147 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–148 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -3141,5 +3141,25 @@ coefficient fitted on this range alone is 0.211 ± 0.005, between the two.
 Together with §146 (0.220 ± 0.009 on smaller d), the effective coefficient
 drifts toward Breuer–Punch's value as d grows. That is what a further
 lower-order term would produce. No claim beyond that is made.
+
+## 148 · The Eisenstein coefficient at d ≤ 2·10⁸ (the §146 drift retired)
+
+[Pre-registered](PREREG-148.md). [eisenstein_fast.c](eisenstein_fast.c) uses
+(2h − k)² − dk² = ±2·Q_{n+1}. The fundamental unit is reached when Q = 2
+again, so only k mod 2 is needed (d is Eisenstein iff k is even). It agrees
+per d with the exact script on d ≤ 2·10⁵ and reproduces every §146–§147
+count. On the held-out 2·10⁷ < d ≤ 2·10⁸ (18,237,827 d, 5,901,042 Eisenstein;
+[eisenstein_fast_2e8.txt](eisenstein_fast_2e8.txt)):
+
+* −2.89 SE from 1/3 − 0.201/d^{1/6} (P247 held, narrowly) and +5.27 SE from
+  0.220. So P248 retires the §146 coefficient as a small-d effect.
+* Fitted coefficient 0.2077 ± 0.0023. Across the three ranges it has gone
+  0.220 ± 0.009 (d ≤ 3·10⁶), 0.211 ± 0.005 (≤ 2·10⁷), 0.208 ± 0.002
+  (≤ 2·10⁸), decreasing toward Breuer–Punch's 0.201 (fit to 10¹¹). The four
+  sub-bins give 0.207, 0.205, 0.205, 0.215, each ± 0.005.
+
+A single d^{−1/6} term is not the whole story at these sizes. This matches
+the O(x^{2/3+ε}) error in the Bhargava–Shankar–Taniguchi–Thorner–Tsimmerman
+count that Breuer–Punch cite (source-reported). No novelty is claimed.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

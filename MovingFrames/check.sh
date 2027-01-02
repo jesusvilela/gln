@@ -73,6 +73,7 @@ python3 MovingFrames/unit_higher.py 100000 2 13
 python3 MovingFrames/unit_index.py 2 50
 python3 MovingFrames/cube_witness.py | tail -1
 python3 MovingFrames/eisenstein_disc.py 5 20000
+gcc -O2 -o /tmp/eis_check MovingFrames/eisenstein_fast.c -lm && /tmp/eis_check 5 20000
 python3 MovingFrames/real_constant5.py 11
 python3 MovingFrames/real_depth_d.py run 200000 4 1 3 5 9 4
 gcc -O2 -o /tmp/lwu_check MovingFrames/lw_units.c && /tmp/lwu_check 2 3 2 0 2000000
