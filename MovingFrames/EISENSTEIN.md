@@ -1,4 +1,4 @@
-# Eisenstein discriminants: what phases 139–187 found
+# Eisenstein discriminants: what phases 139–188 found
 
 For squarefree d ≡ 5 mod 8, ℤ[√d] has unit index 1 or 3 in O_K. Index 1
 holds exactly when d is an **Eisenstein discriminant**: the fundamental unit
@@ -12,7 +12,8 @@ results are pre-registered. Failures are listed with the rest.
 Write the Eisenstein share as 1/3 − c(d)/d^{1/6}. Then, on about 10⁸
 fresh d from 2·10⁷ to 1.18·10⁹,
 
-  c(d) ≈ A · ∏_{p | d} r(p)^β,  A ≈ 0.15,  β = 1.20 ± 0.04,
+  c(d) ≈ A · ∏_{p | d} r(p)^β,  A ≈ 0.15,  β = 1.20 ± 0.04 (effective, for d ≤ 10⁹;
+  the asymptotic value is consistent with 1, see §188),
   r(p) = (1+x)²(1−x)(1+1/p+1/p²) / ((1−p^{−5/3})(1+1/p)), x = p^{−1/3}.
 
 Here r(p) is the Taniguchi–Thorne ratio of secondary to main local density
@@ -41,7 +42,10 @@ at a prime that is partially ramified in a cubic field.
 * **Range to range.** On 8·10⁸ < d ≤ 8.8·10⁸, β = 0.94. The five-range mean is
   1.21 ± 0.04, with heterogeneity χ² 6.7 on 4 df (§186). A downward drift at
   large d is not excluded. At 1.1·10⁹ (§187), β = 1.14. The six-range mean is
-  1.20 ± 0.04, with χ² 6.9 on 5 df, so there is no drift.
+  1.20 ± 0.04, with χ² 6.9 on 5 df, so there is no drift. But with small d
+  added (§188, β = 1.33), a fit β = a + k·d^{−1/6} gives the asymptote
+  a = 1.02 ± 0.13. So β → 1 (the first-order heuristic) is not excluded, and is
+  mildly preferred.
 
 How this relates to the literature: the abstract of
 [Breuer–Punch](https://arxiv.org/abs/2507.06579) calls the Eisenstein
@@ -206,4 +210,4 @@ relates unit residues to Scholz's theorem. It has not been read.
   (§159), and whether the step/slope difference of §157–§158 is the same
   phenomenon.
 
-Pre-registrations: [PREREG-139](PREREG-139.md) … [PREREG-187](PREREG-187.md).
+Pre-registrations: [PREREG-139](PREREG-139.md) … [PREREG-188](PREREG-188.md).

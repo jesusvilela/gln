@@ -16,3 +16,10 @@ constant model 1.20.
 * **P320 (drift):** |β − 1.36| < 2 half-widths.
 * If exactly one of P319 and P320 holds, that model is preferred. If both
   hold, the test is inconclusive, and the half-width is reported.
+
+## Outcome (recorded after the run)
+
+* β = 1.325 (1.220–1.425). **P319 held and P320 held:** inconclusive as
+  registered.
+* Exploratory, seven ranges: the constant fit gives χ² 8.27 on 6 df, the
+  drift-to-1 fit χ² 5.78, and the free line an asymptote of 1.015 ± 0.131.

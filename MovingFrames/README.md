@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–187, including these two files.
+The combined check.sh now covers phases 01–188, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and eighty-seven phases can be checked together with
+degrees at ramified places. All one hundred and eighty-eight phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–187 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–188 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2870,7 +2870,7 @@ computed, nothing else about ε is needed. The maximal-depth share, about
 absorbs most of G. Whether an averaged constant exists (it would couple
 to Artin's problem for ε) is not addressed.
 
-**Summary of §139–§187.** [EISENSTEIN.md](EISENSTEIN.md) collects the
+**Summary of §139–§188.** [EISENSTEIN.md](EISENSTEIN.md) collects the
 Eisenstein-discriminant thread.
 
 **Summary of §121–§136.** [RINGS.md](RINGS.md) collects the five-ring
@@ -4029,5 +4029,30 @@ d; [eisenstein_ram_1p18e9.txt](eisenstein_ram_1p18e9.txt)):
 * **Six-range summary:** β = 1.20 ± 0.04, with heterogeneity χ² 6.9 on 5 df.
   The ranges are §175, §177, §174, §182, §186 and §187, from 2·10⁷ to
   1.18·10⁹. §186's 0.94 now looks like a fluctuation and not a drift.
+
+## 188 · Small d: β = 1.33, and the asymptotic exponent is consistent with 1 (inconclusive as registered)
+
+[Pre-registered](PREREG-188.md). 2·10⁵ < d ≤ 2·10⁷ (2,006,163 d; L never
+computed there before; [eisenstein_ram_2e7.txt](eisenstein_ram_2e7.txt)):
+
+* β = 1.325 (68% range 1.22–1.43). At β = 1 the χ² is 28.8, against 19.6 at
+  the best fit.
+* **P319 held** (within 2 half-widths of the constant value 1.20), and
+  **P320 held** (within 2 half-widths of the drift value 1.36). As
+  registered, the test is inconclusive.
+* **Seven ranges, 2·10⁵ to 1.18·10⁹ (exploratory):**
+  * constant β = 1.21: χ² 8.3 on 6 df;
+  * β = 1 + k·d^{−1/6}: k = 4.9 ± 0.8, χ² 5.8 on 6 df;
+  * a free line β = a + k·d^{−1/6}: asymptote a = 1.02 ± 0.13 and
+    k = 4.5 ± 2.9.
+
+This revises how §182–§187 should be read. The data do not distinguish a
+constant β ≈ 1.2 from β → 1 as d → ∞, with a fading term of order d^{−1/6}.
+The drift model is mildly preferred (Δχ² = 2.5). β → 1 is what the
+first-order cubic-field heuristic gives: fields of discriminant d and 4d
+both carry r(p). So "β clearly above 1" holds for d ≤ 10⁹, but it is not
+established as an asymptotic statement. Telling the two apart needs either
+much smaller d (where the lower-order terms may not be controlled) or far
+larger samples above 10⁹.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

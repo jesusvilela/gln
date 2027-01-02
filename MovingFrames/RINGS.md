@@ -1,6 +1,6 @@
 # z = ḡ/g in five rings: what the roots of unity decide
 
-A standalone summary of phases 121–187. It sits alongside
+A standalone summary of phases 121–188. It sits alongside
 [RAY_DEPTH.md](RAY_DEPTH.md) (ℤ[i]) and [QUARTIC_LAW.md](QUARTIC_LAW.md).
 **Proved** means a Lean theorem with the standard axioms only; **measured**
 means a pre-registered computation. Everything here is what classical
@@ -119,6 +119,7 @@ parameter. Averaged over primes, it predicts:
 | estimator check on synthetic bits | real d, ω, L of the §182 range; 15 seeds at true β = 1 | fitted β mean 0.963 ± 0.021, SD 0.083 ≈ half-width; no upward bias (§185) |
 | β by d mod 3; new range | 8,105,701 fresh d, 8·10⁸ < d ≤ 8.8·10⁸ | β 0.92 / 1.18 / 0.76 for d ≡ 0/1/2 mod 3 (agree); pooled 0.94; five-range mean 1.21 ± 0.04, χ² 6.7/4 (§186) |
 | β at 1.1·10⁹ | 8,105,649 fresh d, 1.1·10⁹ < d ≤ 1.18·10⁹ | β = 1.14 (1.02–1.27); six-range mean 1.20 ± 0.04, χ² 6.9/5 (§187) |
+| β at small d; drift model | 2,006,163 d, 2·10⁵ < d ≤ 2·10⁷ | β = 1.33 (1.22–1.43); seven-range free line: asymptote 1.02 ± 0.13 (§188) |
 | fourth-power bit of u, given a square and 4 ∣ n | 30 d ≤ 50 | 1/2 within 1.06 SE (§139) |
 
 The "entanglement" is concrete. If ℓ | n, then εp ≡ 1 mod ℓ, so the laws
@@ -150,7 +151,7 @@ three imaginary rings:
   It is not a 3-torsion proxy: at d ~ 10⁸ its slope is the same with or
   without v₃(h(−3d)) (§156).
 
-The Eisenstein-discriminant thread (§139–§187) is summarised in
+The Eisenstein-discriminant thread (§139–§188) is summarised in
 [EISENSTEIN.md](EISENSTEIN.md).
 
-Pre-registrations: [PREREG-121](PREREG-121.md) … [PREREG-187](PREREG-187.md).
+Pre-registrations: [PREREG-121](PREREG-121.md) … [PREREG-188](PREREG-188.md).
