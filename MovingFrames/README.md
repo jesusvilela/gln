@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–171, including these two files.
+The combined check.sh now covers phases 01–172, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and seventy-one phases can be checked together with
+degrees at ramified places. All one hundred and seventy-two phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–171 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–172 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2870,7 +2870,7 @@ computed, nothing else about ε is needed. The maximal-depth share, about
 absorbs most of G. Whether an averaged constant exists (it would couple
 to Artin's problem for ε) is not addressed.
 
-**Summary of §139–§171.** [EISENSTEIN.md](EISENSTEIN.md) collects the
+**Summary of §139–§172.** [EISENSTEIN.md](EISENSTEIN.md) collects the
 Eisenstein-discriminant thread.
 
 **Summary of §121–§136.** [RINGS.md](RINGS.md) collects the five-ring
@@ -3710,5 +3710,13 @@ d₁ = gcd(A − 2, d) ([eisenstein_split.c](eisenstein_split.c),
   and (7, 3) − (3, 7) is +0.0006 (+0.62 SE); the heterogeneity is about
   2.9 SE. Pooling may have hidden a real effect in the first pair. That
   needs a fresh test (§172).
+
+## 172 · The (5,1) orientation was noise (killed)
+
+[Pre-registered](PREREG-172.md). Fresh 5·10⁸ < d ≤ 6·10⁸ (2,365,031 d;
+[eisenstein_split_6e8.txt](eisenstein_split_6e8.txt)): (5, 1) − (1, 5) is
++0.0020 (+1.49 SE), the opposite sign from §171. **Kill fired.** The pooled
+orientation effect is +0.24 SE. The genus split of ε for d = pq has no
+detectable effect on the Eisenstein share, so it is not the ω mechanism.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
