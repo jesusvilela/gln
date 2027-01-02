@@ -1,6 +1,6 @@
 # z = ḡ/g in five rings: what the roots of unity decide
 
-A standalone summary of phases 121–152. It sits alongside
+A standalone summary of phases 121–153. It sits alongside
 [RAY_DEPTH.md](RAY_DEPTH.md) (ℤ[i]) and [QUARTIC_LAW.md](QUARTIC_LAW.md).
 **Proved** means a Lean theorem with the standard axioms only; **measured**
 means a pre-registered computation. Everything here is what classical
@@ -86,6 +86,7 @@ parameter. Averaged over primes, it predicts:
 | Eisenstein share by ω(d) | 4,052,856 d, 10⁷ < d ≤ 5·10⁷ | c_ω = 0.150, 0.172, 0.227, 0.281, 0.342 (ω = 1..5); first step +1.8 SE, registered bar 2 SE not met (§150) |
 | the same by smallest factor | 5,066,033 d, 5·10⁷ < d ≤ 10⁸ | ω trend replicates; within ω = 2 no dependence on the smallest factor (3 | d: −0.4 SE vs factors > 1000) (§151) |
 | the same by N(ε_d) | 5,066,092 d, 10⁸ < d ≤ 1.5·10⁸ | no difference within ω = 2, 3 (−0.6, −1.5 SE); the ω trend is unexplained (§152) |
+| the same by 3 ∣ h(−3d) | 74,463 d, 2·10⁴ < d ≤ 10⁶, 3 ∤ d | share 0.294 against 0.319 (+7.2 SE in c); the ω trend persists inside each stratum (§153) |
 | fourth-power bit of u, given a square and 4 ∣ n | 30 d ≤ 50 | 1/2 within 1.06 SE (§139) |
 
 The "entanglement" is concrete. If ℓ | n, then εp ≡ 1 mod ℓ, so the laws
@@ -115,4 +116,4 @@ three imaginary rings:
   about 0.055 per extra factor (§150–§152). It is not the size of the
   factors, and not the sign of N(ε_d). Breuer–Punch do not discuss ω(d).
 
-Pre-registrations: [PREREG-121](PREREG-121.md) … [PREREG-152](PREREG-152.md).
+Pre-registrations: [PREREG-121](PREREG-121.md) … [PREREG-153](PREREG-153.md).

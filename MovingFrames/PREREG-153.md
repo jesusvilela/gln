@@ -15,3 +15,10 @@ coefficient is c = (n/3 − E)/Σ d^{−1/6}.
 * **P257 (mediation):** within the stratum 3 ∤ h(−3d), c(ω = 3) − c(ω = 1)
   is still above 2 SE. If it is not, the ω trend may be carried by 3-torsion.
   Power is limited at this range, and that is noted in advance.
+
+## Outcome (recorded after the run)
+
+* **P256 held:** c = 0.126 ± 0.018 (3 ∤ h) against 0.334 ± 0.022 (3 | h),
+  +7.16 SE.
+* **P257 held (barely):** c₃ − c₁ = 0.112 (+2.13 SE) within 3 ∤ h, and 0.153
+  (+2.41 SE) within 3 | h.

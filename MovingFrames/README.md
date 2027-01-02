@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–152, including these two files.
+The combined check.sh now covers phases 01–153, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and fifty-two phases can be checked together with
+degrees at ramified places. All one hundred and fifty-three phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–152 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–153 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -3265,5 +3265,30 @@ their eq. (5). Their Heuristic 2.7 is about the 3-torsion h*(d) = #Cl(O_K)[3]
 the Eisenstein proportion itself. So the steady ω trend of §150–§152 is not
 in that paper. No wider literature search was done, so no novelty is
 claimed.
+
+## 153 · The Eisenstein bit against 3-torsion (held)
+
+[Pre-registered](PREREG-153.md). The proxy is 3 | h(−3d), the class number
+of Q(√−3d) from reduced forms. By Scholz reflection its 3-rank is within 1
+of the 3-rank of Q(√d). [eisenstein_h3.c](eisenstein_h3.c) covers squarefree
+d ≡ 5 mod 8, 3 ∤ d, 2·10⁴ < d ≤ 10⁶ (74,463 d;
+[eisenstein_h3_1e6.txt](eisenstein_h3_1e6.txt)):
+
+| stratum | d | Eisenstein share | c |
+|---|---|---|---|
+| 3 ∤ h(−3d) | 44,256 | 0.3185 | 0.13 ± 0.02 |
+| 3 ∣ h(−3d) | 30,207 | 0.2941 | 0.33 ± 0.02 |
+
+* **P256 held:** d with 3 | h(−3d) are markedly less often Eisenstein
+  (+7.2 SE in c).
+* **P257 held, barely:** within 3 ∤ h(−3d), c(ω = 3) − c(ω = 1) = 0.11
+  (+2.1 SE). Within 3 | h(−3d) it is 0.15 (+2.4 SE). The share of d with
+  3 | h(−3d) hardly moves with ω (0.41, 0.41, 0.40 for ω = 1, 2, 3). So the
+  3-torsion effect and the ω trend look like separate effects. Neither
+  carries the other.
+
+The direction fits the Breuer–Punch picture, in which the Eisenstein case
+adds a Z/3 to Cl(O) and interacts with the 3-torsion already present. No
+formula is derived here, and the proxy is indirect. No novelty is claimed.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
