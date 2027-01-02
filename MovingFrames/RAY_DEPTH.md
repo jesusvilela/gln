@@ -49,24 +49,31 @@ a prime p ≡ ±1 mod 4.
 | The same criterion for every split ℓ, without orders: a collision mod p² at a depth 0 < B < p where p collides makes the collision depths mod p and p² coincide | [`gen_exceptional_iff`](Phase81.lean) |
 | r(463) = r(463²) = 116, and r(463^(k+2)) = 463^k·116 for all k | [`exceptional_463`](Phase69.lean), [`depth_463`](Phase72.lean) |
 
-**The square law**
+**The square and quartic laws**
 
 | Statement | Lean |
 |---|---|
-| If 2 divides B, then r(p) divides B/2 iff p ≡ ±1 mod 5 | [`square_law_seven`, `square_law_one`](Phase74.lean) |
-| Inert quartic reduction: at p ≡ 15 mod 16, r_ℓ(p) ∣ (p+1)/16 iff g^{(p²−1)/4} ≡ 1 mod p | [`quartic_inert`](Phase94.lean) |
-| Split quartic reduction: at p ≡ 1 mod 16, r_ℓ(p) ∣ (p−1)/16 iff g^{(p−1)/4} ≡ ḡ^{(p−1)/4} mod π | [`quartic_split`](Phase95.lean) |
+| Square law: if 2 divides B, then r(p) divides B/2 iff p ≡ ±1 mod 5 | [`square_law_seven`, `square_law_one`](Phase74.lean) |
 | For every split ℓ = gḡ: if 2 divides B, then r_ℓ(p) divides B/2 iff ℓ is a square mod p | [`gen_square_law_seven`, `gen_square_law_one`](Phase78.lean) |
+| Quartic reduction, inert: at p ≡ 15 mod 16, r_ℓ(p) ∣ B/4 iff g^{(p²−1)/4} ≡ 1 mod p | [`quartic_inert`](Phase94.lean) |
+| Quartic reduction, split: at p ≡ 1 mod 16, r_ℓ(p) ∣ B/4 iff g^{(p−1)/4} ≡ ḡ^{(p−1)/4} mod π | [`quartic_split`](Phase95.lean) |
+
+The quartic reductions plus Gauss's quartic reciprocity, which is classical
+but not in Mathlib, give the **quartic law**: if 4 | B, then r_ℓ(p) | B/4
+iff εp is a fourth power mod ℓ, where p ≡ ε mod 4. For ℓ = 5 it reads:
+iff p ≡ ±1 mod 80. The paper proof is [QUARTIC_LAW.md](QUARTIC_LAW.md).
 
 Together: r(M) is fixed by the depths at the primes dividing M, by whether
 each prime is exceptional (r(p²) = r(p)), and by the local units that fix
 the factor 1, 2 or 4 between coprime parts. At a prime, r(p) lies between
-about log₅ p and B, and the square law says exactly when r(p) | B/2.
+about log₅ p and B, and the square and quartic laws say exactly when r(p) | B/2 and
+r(p) | B/4.
 
 ## What is measured
 
 * **463 is the only odd prime below 4·10⁹, other than 5, with
-  r(p²) = r(p).** [wss_search.c](wss_search.c) covers 189,961,810 primes
+  r(p²) = r(p)**, equivalently the only Lucas–Wieferich prime of U(4, 5)
+  there (proved equivalence, §85). [wss_search.c](wss_search.c) covers 189,961,810 primes
   and runs the proved criterion of Phase 70; only the C program itself is
   unverified. It agrees with an independent Python search below 10⁶
   ([power_control.py](power_control.py)).
@@ -90,18 +97,14 @@ about log₅ p and B, and the square law says exactly when r(p) | B/2.
   ℓ = 13, 17, 29 and 37, and to 0.22% on six held-out ℓ from 53 to
   101 (§86); it tends to 1.5·A ([split_primes.py](split_primes.py)).
   No congruence forces z to be a q-th power for q = 3, 7 or 11.
-* **Quartic law** (*measured*, §89–§91; *derived on paper from Gauss's
-  quartic reciprocity*, [QUARTIC_LAW.md](QUARTIC_LAW.md), §93). If
-  4 | B (the hypothesis (ℓ/p) = 1 turns out unnecessary), then
-  r_ℓ(p) | B/4 iff εp is a fourth power mod ℓ, where p ≡ ε mod 4. There
-  were no exceptions in about 3.7·10⁵ cases across twelve ℓ. For ℓ = 5 this
-  reads: iff p ≡ ±1 mod 80. It was found post hoc, after a pre-registered
-  model failed (§89), then held on held-out primes and held-out ℓ. It is
-  likely a consequence of Burde-type rational quartic reciprocity. For
-  p ≡ 1 mod 16 it reduces (derived, checked in 111,140 cases, §92) to
-  (g mod π / p)₂ · (ℓ/p)₄ = (p/ℓ)₄. Eighth
-  powers look random: no dependence on p mod 800 across 93,559 primes
-  (§96).
+* **The quartic law, empirically** (§89–§91). It was found post hoc,
+  after a pre-registered model of the index k = B/r(p) failed (§89). It
+  then held with no exceptions on held-out primes and on ten held-out ℓ,
+  about 3.7·10⁵ cases in all. With both the square and quartic bits fixed,
+  the index distribution fits every k ≤ 12
+  ([index_dist.py](index_dist.py)). The next bit, eighth powers, looks
+  random: there is no dependence on p mod 800 across 93,559 primes
+  ([octic_classes.py](octic_classes.py), §96).
 * The coprime factor 1, 2 or 4 occurs 1418, 678 and 966 times over 3062
   pairs with MN < 3000 ([factor_control.py](factor_control.py)).
 
@@ -124,15 +127,19 @@ about log₅ p and B, and the square law says exactly when r(p) | B/2.
   last paper, which gives the Kummer entanglement for norm-one elements.
   The constant (29/19)·A and the lists of exceptional primes were not
   found in what was read (abstracts, and about 40% of that paper). They
-  are recorded as likely known in principle. No novelty is claimed; see
-  README §75 for links.
+  are recorded as likely known in principle. The term Lucas–Wieferich prime
+  is due to McIntosh and Roettger (2007); that paper could not be accessed.
+  The quartic law follows from Gauss's quartic reciprocity and is close to
+  Burde's rational quartic reciprocity, so it is very likely known. No
+  novelty is claimed; see README §75, §83 and §91 for links.
 * **Not proved:**
   * any formula for r(p) itself;
   * that the density of primes attaining the bound exists (a GRH-type
     statement);
   * the full step law for ℓ ≠ 5 (the §80 criterion no longer needs it:
     §81);
-  * whether there are infinitely many primes like 463.
+  * whether there are infinitely many primes like 463;
+  * quartic reciprocity in Lean, the one classical input to the quartic law.
 
 Pre-registrations with outcomes and failed attempts:
 [PREREG-63](PREREG-63.md) … [PREREG-96](PREREG-96.md).
