@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–102, including these two files.
+The combined check.sh now covers phases 01–103, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and two phases can be checked together with
+degrees at ramified places. All one hundred and three phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–102 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–103 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2305,5 +2305,20 @@ none for the six with b even, exactly as predicted.
 
 With §101, the fourth-power bit of z is now determined, on paper, for
 every odd prime p ≠ ℓ at which z is a square.
+
+## 103 · Predicting ρ(p)/r(p) for every ℓ (derived, checked)
+
+[Pre-registered](PREREG-103.md). Three ingredients predict the unit order
+ρ/r without computing it:
+* ρ/r = min(4, 2^{v₂(4B)−s}) (§100);
+* the square law (s = 0 iff (ℓ/p) = −1);
+* the fourth-power laws of §101–§102.
+
+This leaves ρ/r undetermined only when z is a fourth power and
+8 | p ∓ 1. [unit_predict.py](unit_predict.py) compares the prediction with
+a direct computation of ρ and r for twelve g and all p < 10⁶. There were
+**825,099 determined cases and no exceptions**. The undetermined share is
+12.5% per g, the expected ½ · ½ · ½. The §99 table was measured for
+ℓ = 5 only; this tests the theory on the eleven other ℓ as well.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

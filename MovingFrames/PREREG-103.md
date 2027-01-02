@@ -18,3 +18,8 @@ The fourth-power bit comes from §101 (v ≥ 3) or §102 (v = 2).
   exceptions.
 
 Kill: any exception.
+
+## Outcome (recorded after the run)
+
+* **P173 held:** 0 exceptions in 825,099 determined cases; 12.5%
+  undetermined per g, as expected.

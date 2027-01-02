@@ -52,6 +52,7 @@ python3 MovingFrames/quotient_uniform.py 200000 2 1 inert
 python3 MovingFrames/unit_order.py 3 100000
 python3 MovingFrames/quartic_eight.py 100000
 python3 MovingFrames/quartic_odd.py 100000
+python3 MovingFrames/unit_predict.py 50000
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
 mkdir -p "$out/MovingFrames"

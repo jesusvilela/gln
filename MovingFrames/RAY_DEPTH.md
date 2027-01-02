@@ -1,6 +1,6 @@
 # The collision depth of Gaussian ray labels
 
-A standalone summary of phases 21–24 and 63–102. Every statement marked
+A standalone summary of phases 21–24 and 63–103. Every statement marked
 **proved** is a Lean theorem checked with only the standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`). Statements marked
 **measured** are computations, not proofs, and **conjectural** marks a
@@ -113,6 +113,8 @@ r(p) | B/4.
   exception in 236,316 held-out primes. The four mixed classes are those
   where the next 2-adic bit is free. Explained by ρ/r = gcd(ρ, 4), a
   fact about cyclic groups (derived, checked in all primes below 10⁶, §100).
+  With the square and quartic laws this predicts ρ/r for every ℓ wherever
+  the 2-adic position is fixed: 825,099 cases, no exceptions (§103).
 * The coprime factor 1, 2 or 4 occurs 1418, 678 and 966 times over 3062
   pairs with MN < 3000 ([factor_control.py](factor_control.py)).
 
@@ -152,4 +154,4 @@ r(p) | B/4.
   * quartic reciprocity in Lean, the one classical input to the quartic law.
 
 Pre-registrations with outcomes and failed attempts:
-[PREREG-63](PREREG-63.md) … [PREREG-102](PREREG-102.md).
+[PREREG-63](PREREG-63.md) … [PREREG-103](PREREG-103.md).
