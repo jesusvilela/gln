@@ -15,3 +15,9 @@ hypothesis; the quartic law of §101–§102 would supply it.
 Budget: at most 6 failed compiles.
 
 Kill: budget exhausted.
+
+## Outcome (recorded after the proof)
+
+* **P191 held:** (i) `gcd_two_of_square`, (ii) `gcd_four_of_square_even`,
+  (iii) `gcd_one_of_fourth`, all with the standard axioms.
+* 2 failed compiles, within the budget of 6.

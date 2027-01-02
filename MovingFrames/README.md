@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–116, including these two files.
+The combined check.sh now covers phases 01–117, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and sixteen phases can be checked together with
+degrees at ramified places. All one hundred and seventeen phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–116 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–117 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2528,5 +2528,23 @@ for every ℓ and g. The inverse is Mathlib's `Ring.inverse`, not a field
 structure on ℤ[i]/p as the pre-registration said; this is a deviation in
 method, not in content. There was 1 failed compile (a let-bound field
 instance, and a gcd rewrite). Standard axioms only.
+
+## 117 · The unit-order table, modulo the quartic bit (Lean)
+
+[Pre-registered](PREREG-117.md). [Phase117.lean](Phase117.lean) proves,
+for z in any monoid with z^{4B} = 1, the value of gcd(orderOf z, 4). By
+§106 this is the order of the unit at the first collision.
+
+| z | B odd | B even |
+|---|---|---|
+| not a square | 4 (§116) | 4 (§116) |
+| square, not a fourth power | 2 (`gcd_two_of_square`) | 4 (`gcd_four_of_square_even`) |
+| fourth power | 1 (`gcd_one_of_fourth`) | not determined |
+
+With §115 (square ⟺ (ℓ/p) = 1), every deterministic rule of §103 is now a
+theorem, except that "z is a fourth power" is a hypothesis. The quartic
+law of §101–§102 supplies that bit on paper, via Gauss's quartic
+reciprocity, which is not formalised. There were 2 failed compiles.
+Standard axioms only.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
