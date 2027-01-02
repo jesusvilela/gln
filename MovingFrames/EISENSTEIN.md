@@ -1,0 +1,69 @@
+# Eisenstein discriminants: what phases 139–158 found
+
+For squarefree d ≡ 5 mod 8, ℤ[√d] has unit index 1 or 3 in O_K. Index 1
+holds exactly when d is an **Eisenstein discriminant**: the fundamental unit
+satisfies ε_d ≡ 1 mod 2O_K, i.e. x² − dy² = 4 has no odd solution.
+Stevenhagen conjectured that a third of such d are Eisenstein. This thread
+reached the question from unit statistics (§139) and then measured it. All
+results are pre-registered. Failures are listed with the rest.
+
+## How the question arose
+
+* §139: the unit of ℤ[√d] was a cube at every prime for d = 5, 13, 21, 29.
+  The cause is unit index 3 (ε = ±η³, with η a half-integer unit).
+* §140: the rule held on all 13 index-3 d in [51, 200]; 78 others gave 1/3.
+* §141: in ℤ[√5] the depth constant drops to 0.719 as predicted (generic
+  value off by 283 SE).
+* §145 (Lean): `cube_index_inert`, `cube_index_split` prove the rule from an
+  explicit witness x^{3k} = 8^k·u, x·x̄ = 4σ.
+
+## The proportion
+
+| phase | data | finding |
+|---|---|---|
+| §146 | 302,943 d ≤ 3·10⁶ | matches Breuer–Punch 1/3 − 0.201/d^{1/6} per bin; flat 1/3 off by 25 SE |
+| §147 | 1.7·10⁶ d ≤ 2·10⁷ | coefficient 0.211 ± 0.005; inconclusive between 0.201 and 0.220 |
+| §148 | 1.8·10⁷ d ≤ 2·10⁸ | 0.2077 ± 0.0023; the small-d value 0.220 retired (+5.3 SE) |
+| §149 | 2.75·10⁶ primes ≤ 2·10⁸ | prime formula 1/3 − 0.148/p^{1/6} within 0.3 SE |
+
+[Breuer–Punch](https://arxiv.org/abs/2507.06579) fit to 10¹¹. Their 0.201
+and 0.148 are empirical, and their numbers are source-reported here.
+
+## What the share depends on (new measurements, no mechanism)
+
+* **Number of prime factors.** The coefficient rises with ω(d): 0.145, 0.171,
+  0.224, 0.276, 0.367 for ω = 1..5 at d ~ 10⁸ (§150–§151). The registered
+  2 SE bar was missed once, at ω = 1 → 2. It does not depend on the size of
+  the factors (§151) or on the sign of N(ε_d) (§152). Breuer–Punch do not
+  discuss ω(d).
+* **3-torsion.** The proxy is v₃ of h(−3d); by Scholz reflection its 3-rank is
+  within 1 of that of Q(√d). d with 3 | h(−3d) are less often Eisenstein
+  (0.294 against 0.319, §153), with a dose-response (0.321, 0.310, 0.298,
+  0.296 for v₃ = 0, 1, 2, ≥ 3, §154).
+* **The two are independent.** At d ~ 10⁸ the ω slope is 0.037 ± 0.010 with
+  or without v₃ in the model (§156). The joint model fits there (χ² 11.1 on
+  12 df). At d ~ 4·10⁶, v₃ alone nearly sufficed (§155, one registered
+  comparison failed).
+* **Primes against composites.** Among primes, 3-torsion acts as a step
+  (c = 0.110, 0.216, 0.219, §157; the registered slope match failed). For
+  all d it is a slope (§158: the second factor of 3 adds 0.086 ± 0.042).
+
+## Tools
+
+* [eisenstein_disc.py](eisenstein_disc.py): exact ε_d by continued fraction,
+  norm checked.
+* [eisenstein_fast.c](eisenstein_fast.c): parity-only kernel, validated per d.
+  Options `--primes`, `--omega` (with smallest-factor class and norm sign).
+* [eisenstein_h3.c](eisenstein_h3.c), [eisenstein_h3b.c](eisenstein_h3b.c):
+  with h(−3d), the second by divisor enumeration (reaches 10⁸).
+* [eisenstein_joint.py](eisenstein_joint.py), [eisenstein_beta.py](eisenstein_beta.py),
+  [eisenstein_v3.py](eisenstein_v3.py), [eisenstein_v3p.py](eisenstein_v3p.py): fits.
+
+## Open
+
+* Why ω(d) matters, and whether its slope shrinks with d (0.057 at ~2·10⁶,
+  0.037 at ~10⁸).
+* Why 3-torsion acts as a step for primes but a slope for composite d.
+* Whether the v₃ proxy can be replaced by the 3-rank of Cl(Q(√d)) itself.
+
+Pre-registrations: [PREREG-139](PREREG-139.md) … [PREREG-158](PREREG-158.md).

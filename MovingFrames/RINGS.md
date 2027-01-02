@@ -123,4 +123,7 @@ three imaginary rings:
   It is not a 3-torsion proxy: at d ~ 10⁸ its slope is the same with or
   without v₃(h(−3d)) (§156).
 
+The Eisenstein-discriminant thread (§139–§158) is summarised in
+[EISENSTEIN.md](EISENSTEIN.md).
+
 Pre-registrations: [PREREG-121](PREREG-121.md) … [PREREG-158](PREREG-158.md).

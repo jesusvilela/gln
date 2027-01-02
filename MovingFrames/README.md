@@ -2870,6 +2870,9 @@ computed, nothing else about ε is needed. The maximal-depth share, about
 absorbs most of G. Whether an averaged constant exists (it would couple
 to Artin's problem for ε) is not addressed.
 
+**Summary of §139–§158.** [EISENSTEIN.md](EISENSTEIN.md) collects the
+Eisenstein-discriminant thread.
+
 **Summary of §121–§136.** [RINGS.md](RINGS.md) collects the five-ring
 picture in one place: the roots-of-unity principle, what is proved in Lean,
 the per-prime model and its tests, and what remains open.
