@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–108, including these two files.
+The combined check.sh now covers phases 01–109, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and eight phases can be checked together with
+degrees at ramified places. All one hundred and nine phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–108 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–109 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2402,5 +2402,22 @@ written in the pre-registration were mis-computed by hand; the
 pre-registered formula, which the script evaluates, was used for the test.
 This remains a heuristic density, not a theorem; even the existence of
 the density is unproved.
+
+## 109 · The density branch by branch (held out)
+
+[Pre-registered](PREREG-109.md). The §108 formula mixes two branches,
+and a compensating entanglement could hide inside it. So each branch was
+tested separately on fresh ranges ([max_depth.py](max_depth.py)):
+
+| sample | B odd (pred. A₃ = 0.74791) | B even, (ℓ/p) = −1 | B even, (ℓ/p) = +1 |
+|---|---|---|---|
+| ℓ = 5, [3·10⁷, 6·10⁷) | 0.74780, −0.24 SE | 0.78715 vs 0.78728, −0.21 SE | 0 exceptions |
+| ℓ = 13, [10⁷, 2·10⁷) | 0.74796, +0.07 SE | 0.75461 vs 0.75274, +1.69 SE | 0 exceptions |
+| ℓ = 17, [10⁷, 2·10⁷) | 0.74791, +0.00 SE | 0.75210 vs 0.75067, +1.29 SE | 0 exceptions |
+
+All branches are within 3 SE (P181, P182). The two small-ℓ B-even
+branches are both high. That is not significant and not explained; it is
+noted as a watch item. The total for ℓ = 5 over 1.70 million primes is
+−0.07 SE from the corrected formula and +25.8 SE from the uncorrected one.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

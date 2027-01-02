@@ -14,3 +14,12 @@ it. Branch predictions (A₃ = 0.747912):
 * **P182:** the same for ℓ = 13 and ℓ = 17 on [10⁷, 2·10⁷).
 
 Kill: any branch outside 3 SE, or any exception in the zero branch.
+
+## Outcome (recorded after the run)
+
+* **P181 held** (ℓ = 5, 1,704,256 primes): B odd −0.24 SE; B even with
+  (ℓ/p) = −1 −0.21 SE; zero branch 0 exceptions.
+* **P182 held:** ℓ = 13: +0.07 SE and +1.69 SE; ℓ = 17: +0.00 SE and
+  +1.29 SE; zero branch 0 exceptions.
+* Not pre-registered: both small-ℓ B-even branches deviate upward. This
+  is recorded, not interpreted.

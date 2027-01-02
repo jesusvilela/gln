@@ -33,6 +33,7 @@ for q in range(3, N + 1):
     if sv[q]: A3 *= 1 - 1 / (q * (q - 1))
 pred = 0.75 * A3
 n = hit = bad178 = 0
+br = {'odd': [0, 0], 'even, (l/p) = -1': [0, 0]}
 for (a, b) in gs:
     l = a*a + b*b
     for p in range(max(LO, 3), N + 1):
@@ -40,8 +41,16 @@ for (a, b) in gs:
         B = (p + 1) // 4 if p % 4 == 3 else (p - 1) // 4
         full = not any(coll(a, b, B // q, p) for q in pf(B))
         n += 1; hit += full
+        sq = pow(l, (p - 1) // 2, p) == 1
+        if B % 2: br['odd'][0] += 1; br['odd'][1] += full
+        elif not sq: br['even, (l/p) = -1'][0] += 1; br['even, (l/p) = -1'][1] += full
         if full and B % 2 == 0 and pow(l, (p - 1) // 2, p) == 1: bad178 += 1
 corr = sum(A3 * (0.5 + 0.25 / (1 - 1 / ((a*a+b*b) * (a*a+b*b-1))) ) for a, b in gs) / len(gs)
 obs = hit / n; se = math.sqrt(pred * (1 - pred) / n)
 print(f'g = {gs}: {n} primes, r = B in {hit}, proportion {obs:.5f}; predicted {pred:.5f}; '
       f'deviation {(obs - pred) / se:+.2f} SE; corrected {corr:.5f}, deviation {(obs - corr) / se:+.2f} SE; P178 exceptions {bad178}')
+if len(gs) == 1:
+    l = gs[0][0] ** 2 + gs[0][1] ** 2
+    for k, pr in (('odd', A3), ('even, (l/p) = -1', A3 / (1 - 1 / (l * (l - 1))))):
+        m, h = br[k]; se = math.sqrt(pr * (1 - pr) / m)
+        print(f'  branch B {k}: {m} primes, {h / m:.5f} vs {pr:.5f}, {(h / m - pr) / se:+.2f} SE')
