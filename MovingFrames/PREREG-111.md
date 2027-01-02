@@ -23,3 +23,10 @@ Evaluated numerically (primes q < 10⁷): **0.695992 for ℓ = 5** and
   the sample standard deviation.
 
 Kill: either outside 3 SE.
+
+## Outcome (recorded immediately after the runs, before diagnosis)
+
+* **P184 killed for ℓ = 5:** the mean r/B was 0.697581 over 1,270,605
+  primes below 2·10⁷, against 0.695992 predicted, **+4.89 SE**
+  (SE 0.000325).
+* ℓ = 13 held: 0.692038 vs 0.691838, +0.45 SE (664,577 primes).
