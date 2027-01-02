@@ -17,3 +17,15 @@ order p − ε.
   between 0.2 and 0.8, for ℓ = 7 and 13).
 
 Kill: any P198 exception (then report the table instead), or P199 failing.
+
+## Outcome (recorded after the run, p < 2·10⁶)
+
+* **P198 held:** 0 exceptions over 49,602–49,603 primes with 9 | p − ε for
+  each of the five g.
+* **P199 held:** every fourth-power class rate lies in [0.483, 0.513].
+* **Q5, exploratory (found after seeing the tables, not pre-registered):**
+  the 0.5 rates are mixtures. Writing z^{(p−ε)/3} = ω^j and
+  (εp)^{(ℓ−1)/3} ≡ w^k mod ℓ, where w ≡ ω mod g, the data fit
+  j ≡ c_g·(p−ε)/3 − ε·k mod 3 with no exceptions, c_g = 1, 2, 0 for
+  3+ω, 4+ω, 7+3ω. 7+3ω is primary (≡ 1 mod 3), and c_g looks like the
+  unit twist g = ω^m·g₀. Tested on held-out data in phase 124.
