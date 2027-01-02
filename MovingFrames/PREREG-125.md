@@ -23,3 +23,12 @@ reproduces the known ℤ[i] constant C_ℓ to six digits for ℓ = 5, 13, 17.
   decisive test.
 
 Kill: P201 outside 3 SE for any g, or P202 failing.
+
+## Outcome (recorded after the run)
+
+* **Deviation:** before the full run, a smoke test on p < 2·10⁵ for 3+ω
+  was printed (0.611346, +1.57 SE). It lies inside the registered range.
+  Nothing was changed after it.
+* **P201 held:** +0.34, +0.32, +0.69, −0.04 SE (1,270,603 primes each).
+* **P202 held:** unentangled model off by +17.17 SE at ℓ = 7 (also +4.76,
+  +2.71, +0.47 SE for ℓ = 13, 19, 37, close to the predicted gaps).

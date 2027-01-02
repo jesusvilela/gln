@@ -1,6 +1,6 @@
 # The collision depth of Gaussian ray labels
 
-A standalone summary of phases 21–24 and 63–124. Every statement marked
+A standalone summary of phases 21–24 and 63–125. Every statement marked
 **proved** is a Lean theorem checked with only the standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`). Statements marked
 **measured** are computations, not proofs, and **conjectural** marks a
@@ -143,7 +143,9 @@ r(p) | B/4.
   j = m·(p−ε)/3 − ε·k, where m is the unit twist of g and k the cubic
   character of εp mod ℓ. 0 exceptions in 6.19 million held-out cases. This
   is what cubic reciprocity predicts, and it explains §113's missing cubic
-  law in ℤ[i].
+  law in ℤ[i]. The maximal-depth density in ℤ[ω] fits an a-priori model
+  entangling both laws (within 0.7 SE for ℓ = 7 to 37; the unentangled
+  model is off by 17 SE at ℓ = 7; §125).
 * The coprime factor 1, 2 or 4 occurs 1418, 678 and 966 times over 3062
   pairs with MN < 3000 ([factor_control.py](factor_control.py)).
 
@@ -183,4 +185,4 @@ r(p) | B/4.
   * quartic reciprocity in Lean, the one classical input to the quartic law.
 
 Pre-registrations with outcomes and failed attempts:
-[PREREG-63](PREREG-63.md) … [PREREG-124](PREREG-124.md).
+[PREREG-63](PREREG-63.md) … [PREREG-125](PREREG-125.md).

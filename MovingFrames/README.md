@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–124, including these two files.
+The combined check.sh now covers phases 01–125, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and twenty-four phases can be checked together with
+degrees at ramified places. All one hundred and twenty-five phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–124 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–125 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2686,5 +2686,29 @@ three values of m), 2·10⁶ < p < 10⁷: 6,187,752 cases, 0 exceptions.
 This is the behaviour cubic reciprocity predicts for the character of ḡ/g,
 so I claim no novelty. It confirms §113's explanation: the law appears
 exactly when the root of unity lies in the ring.
+
+## 125 · Maximal depth in ℤ[ω] (held)
+
+[Pre-registered](PREREG-125.md). The Eisenstein analogue of C_ℓ: how often
+z = ḡ/g generates G/μ₆ modulo p. The model
+([eisenstein_model.py](eisenstein_model.py)) was derived before any ℤ[ω]
+depth data. It has an obstruction at 2 from the square law, at 3 from the
+cubic law (§123), at ℓ with probability 1/ℓ, and Artin factors at every
+q ≥ 5, with the 2, 3 and ℓ events averaged exactly over p mod 36ℓ. The same
+recipe reproduces the ℤ[i] constant C_ℓ to six digits.
+[eisenstein_depth.py](eisenstein_depth.py), 1,270,603 primes below 2·10⁷:
+
+| g | ℓ | maximal | model | unentangled |
+|---|---|---|---|---|
+| 3+ω | 7 | 0.605775 | 0.605626, +0.34 SE | 0.598329, +17.2 SE |
+| 4+ω | 13 | 0.600399 | 0.600259, +0.32 SE | +4.8 SE |
+| 5+2ω | 19 | 0.599506 | 0.599207, +0.69 SE | +2.7 SE |
+| 7+3ω | 37 | 0.598535 | 0.598554, −0.04 SE | +0.5 SE |
+
+So the cubic law enters the density just as the quartic law does in ℤ[i].
+One deviation: a smoke test on p < 2·10⁵ for 3+ω ran before the full run.
+It is inside the registered range and is reported in the pre-registration.
+This is a heuristic Artin-type model fitted to nothing, not a theorem, and
+such constants are classical in form, so no novelty is claimed.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
