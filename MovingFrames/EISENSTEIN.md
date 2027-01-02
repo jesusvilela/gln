@@ -1,4 +1,4 @@
-# Eisenstein discriminants: what phases 139–174 found
+# Eisenstein discriminants: what phases 139–175 found
 
 For squarefree d ≡ 5 mod 8, ℤ[√d] has unit index 1 or 3 in O_K. Index 1
 holds exactly when d is an **Eisenstein discriminant**: the fundamental unit
@@ -97,7 +97,9 @@ and 0.148 are empirical, and their numbers are source-reported here.
   ω − 1, but extra 2-power (4-rank > 0) at fixed ω has no effect (§173).
 * **A cubic-field candidate.** c ∝ ∏_{p|d} r(p), with r the Taniguchi–Thorne
   ramified local ratio, fits across ω (β = 1.14, model 1). The within-ω test
-  of factor size was underpowered (§174).
+  of factor size was underpowered (§174). With power and d-bins (§175), the
+  within-ω slope is 0.274 ± 0.090, matching the model's 0.216 and excluding
+  0 at 3 SE. Across ω, β = 1.26: about 25% stronger than the plain product.
 
 ## Literature (§164)
 
@@ -115,11 +117,13 @@ relates unit residues to Scholz's theorem. It has not been read.
   what its decay is. It is faster than d^{−1/6} between 5·10⁶ and 3.5·10⁸, and
   about d^{−1/6} from there to 10⁹ on fresh data (§167–§169). Whether the
   limit is zero is open.
-* Why ω(d) matters, and whether its slope shrinks with d (0.057 at ~2·10⁶,
+* Why the per-factor effect is about 25% above the Taniguchi–Thorne product
+  (β ≈ 1.26, §175), and how to derive the map from cubic-field counts.
+* Why ω(d) matters (now fitted by the cubic-field product, §175), and whether its slope shrinks with d (0.057 at ~2·10⁶,
   0.037 at ~10⁸).
 * Why 3-torsion acts as a step for primes but a slope for composite d.
 * Why the Scholz rank jump, rather than 3-torsion in Q(√d), carries the effect
   (§159), and whether the step/slope difference of §157–§158 is the same
   phenomenon.
 
-Pre-registrations: [PREREG-139](PREREG-139.md) … [PREREG-174](PREREG-174.md).
+Pre-registrations: [PREREG-139](PREREG-139.md) … [PREREG-175](PREREG-175.md).

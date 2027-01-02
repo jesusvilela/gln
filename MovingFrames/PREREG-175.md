@@ -11,3 +11,10 @@ uses one intercept per (ω, bin) ([eisenstein_ram.py](eisenstein_ram.py)
 * **P298 (model):** |γ − mean c| < 2 SE.
 * **P299 (count only):** |γ| < 2 SE.
 * If both hold, or neither, it is inconclusive, and the actual SE is reported.
+
+## Outcome (recorded after the run)
+
+* **P298 held:** γ = 0.274 ± 0.090 against 0.216.
+* **P299 failed:** +3.04 SE from 0.
+* Across cells β = 1.255 (1.185–1.320). The χ² at β = 1 is 120.6, against
+  107.3 at the best fit.

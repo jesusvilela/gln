@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–174, including these two files.
+The combined check.sh now covers phases 01–175, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and seventy-four phases can be checked together with
+degrees at ramified places. All one hundred and seventy-five phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–174 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–175 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2870,7 +2870,7 @@ computed, nothing else about ε is needed. The maximal-depth share, about
 absorbs most of G. Whether an averaged constant exists (it would couple
 to Artin's problem for ε) is not addressed.
 
-**Summary of §139–§174.** [EISENSTEIN.md](EISENSTEIN.md) collects the
+**Summary of §139–§175.** [EISENSTEIN.md](EISENSTEIN.md) collects the
 Eisenstein-discriminant thread.
 
 **Summary of §121–§136.** [RINGS.md](RINGS.md) collects the five-ring
@@ -3749,5 +3749,30 @@ a partially ramified p (1.157 at p = 5, tending to 1). Fresh 6·10⁸ < d ≤
   says" from "only the count matters". In substance it is inconclusive. The
   spread of L within ω is small (about 0.1), and the design should have
   checked power first. §175 repeats it with the power to decide.
+
+## 175 · Factor size matters as the cubic-field model says (held)
+
+[Pre-registered](PREREG-175.md). Fresh 2·10⁷ < d ≤ 1.2·10⁸ (10,132,121 d).
+Cells are ω × 4 d-bins × L-quintiles, with one intercept per (ω, bin), so
+the drift of c with d cannot fake a slope
+([eisenstein_ram_1p2e8.txt](eisenstein_ram_1p2e8.txt)):
+
+* **P298 held:** the within-(ω, bin) slope of c on
+  L = Σ_{p|d} log r(p) is γ = 0.274 ± 0.090. The model value is mean
+  c = 0.216, 0.6 SE away.
+* **P299 failed:** γ is +3.0 SE from 0. At fixed ω, small prime factors
+  raise c, as the Taniguchi–Thorne partially-ramified ratio r(p) predicts.
+* Across all 100 cells, c = A·exp(βL) gives β = 1.26 (68% range 1.19–1.32),
+  χ² 107.3 on 98 df. At the model's β = 1 it is 120.6. So the per-factor
+  effect is about 25% stronger than the plain product of local ratios.
+  The SE on γ was 0.09, not the 0.07 planned.
+
+The ω trend is therefore fitted, to first order, by a product over prime
+factors of d of the cubic-field secondary-to-main local ratio at a partially
+ramified prime. That is a mechanism in the sense of a quantitative model
+from published local densities. It is not derived: the map from cubic-field
+counts to the Eisenstein share is heuristic (Breuer–Punch's δ(d) = 1 −
+m(4d)), and β ≈ 1.26 against 1 is unexplained. §151's failed smallest-factor
+test and §174 were underpowered for an effect of this size.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

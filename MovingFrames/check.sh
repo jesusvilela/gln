@@ -81,6 +81,7 @@ gcc -O2 -o /tmp/eh3b_check MovingFrames/eisenstein_h3b.c -lm && /tmp/eh3b_check 
 gcc -O2 -o /tmp/rcn_check MovingFrames/real_classno.c -lm && /tmp/rcn_check 5 300000 > /tmp/rcn.txt && python3 MovingFrames/eisenstein_real3.py /tmp/rcn.txt /tmp/eh3b.txt > /tmp/rcn_fit.txt && head -1 /tmp/rcn_fit.txt
 gcc -O2 -o /tmp/ecube_check MovingFrames/eisenstein_cube.c -lm && /tmp/ecube_check 5 200000 > /tmp/ecube.txt && head -2 /tmp/ecube.txt
 gcc -O2 -o /tmp/ecube2_check MovingFrames/eisenstein_cube2.c -lm && /tmp/ecube2_check 5 300000 > /tmp/ecube2.txt && python3 MovingFrames/eisenstein_cube2.py /tmp/ecube2.txt > /tmp/ecube2_fit.txt && tail -1 /tmp/ecube2_fit.txt
+gcc -O2 -o /tmp/eram_check MovingFrames/eisenstein_ram.c -lm && /tmp/eram_check 0 300000 > /tmp/eram.txt && python3 MovingFrames/eisenstein_ram.py --dbins 1 /tmp/eram.txt > /tmp/eram_fit.txt && tail -1 /tmp/eram_fit.txt
 python3 MovingFrames/real_constant5.py 11
 python3 MovingFrames/real_depth_d.py run 200000 4 1 3 5 9 4
 gcc -O2 -o /tmp/lwu_check MovingFrames/lw_units.c && /tmp/lwu_check 2 3 2 0 2000000
