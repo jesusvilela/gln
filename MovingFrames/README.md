@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–95, including these two files.
+The combined check.sh now covers phases 01–96, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All ninety-five phases can be checked together with
+degrees at ramified places. All ninety-six phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–95 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–96 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2185,5 +2185,22 @@ With §94 this covers both halves of [QUARTIC_LAW.md](QUARTIC_LAW.md)
 up to quartic reciprocity. The remaining input, on both branches, is
 the classical law (α/β)₄ = (β/α)₄ for primary α, β, with sign +1
 here.
+
+## 96 · No congruence law for eighth powers (measured)
+
+[Pre-registered](PREREG-96.md). [octic_classes.py](octic_classes.py),
+for ℓ = 5 and p < 5·10⁷:
+
+* **Control.** The fourth-power bit is deterministic in every class mod 80
+  where it is defined (1, 31, 49, 79), as in §90.
+* **Eighth powers.** Among the 93,559 primes with 8 | B and z a fourth
+  power, the eighth-power bit shows no dependence on p mod 800 = 32·25.
+  There are 10 admissible classes; max |z| = 1.36, and χ² = 5.0 on 10 df
+  (p ≈ 0.89).
+
+So the deterministic part of the 2-adic index stops at fourth powers, as
+expected if ℚ(i, z^{1/8}) is non-abelian over ℚ. That non-abelian claim
+is not checked here. Only classes mod 800 were tested; a congruence to a
+larger modulus is not excluded.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

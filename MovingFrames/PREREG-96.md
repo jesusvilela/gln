@@ -14,3 +14,12 @@ it. That is expected, not proved here.
 
 Kill: a class outside 4 sd, or chi-square p < 0.001, reported as a
 candidate octic congruence.
+
+## Outcome (recorded after the run)
+
+* **P161 held:** max |z| = 1.36 over 10 classes; χ² = 5.0 on 10 df,
+  p ≈ 0.89.
+* **P162 held:** the fourth-power bit is deterministic in all four
+  classes mod 80.
+* Only 10 classes mod 800 are admissible, since p ≡ ±1 mod 32 and the
+  quartic law fix p's class; this was not anticipated in the wording.

@@ -46,6 +46,7 @@ python3 MovingFrames/lucas_wieferich.py 20000
 python3 MovingFrames/index_dist.py 200000 quartic
 python3 MovingFrames/quartic_law.py 3 200000 2 3
 python3 MovingFrames/quartic_reduce.py 200000
+python3 MovingFrames/octic_classes.py 2000000
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
 mkdir -p "$out/MovingFrames"

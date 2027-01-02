@@ -1,6 +1,6 @@
 # The collision depth of Gaussian ray labels
 
-A standalone summary of phases 21–24 and 63–95. Every statement marked
+A standalone summary of phases 21–24 and 63–96. Every statement marked
 **proved** is a Lean theorem checked with only the standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`). Statements marked
 **measured** are computations, not proofs, and **conjectural** marks a
@@ -100,7 +100,8 @@ about log₅ p and B, and the square law says exactly when r(p) | B/2.
   likely a consequence of Burde-type rational quartic reciprocity. For
   p ≡ 1 mod 16 it reduces (derived, checked in 111,140 cases, §92) to
   (g mod π / p)₂ · (ℓ/p)₄ = (p/ℓ)₄. Eighth
-  powers look random.
+  powers look random: no dependence on p mod 800 across 93,559 primes
+  (§96).
 * The coprime factor 1, 2 or 4 occurs 1418, 678 and 966 times over 3062
   pairs with MN < 3000 ([factor_control.py](factor_control.py)).
 
@@ -134,4 +135,4 @@ about log₅ p and B, and the square law says exactly when r(p) | B/2.
   * whether there are infinitely many primes like 463.
 
 Pre-registrations with outcomes and failed attempts:
-[PREREG-63](PREREG-63.md) … [PREREG-95](PREREG-95.md).
+[PREREG-63](PREREG-63.md) … [PREREG-96](PREREG-96.md).
