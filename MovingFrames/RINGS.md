@@ -1,6 +1,6 @@
 # z = ḡ/g in four rings: what the roots of unity decide
 
-A standalone summary of phases 121–134. It sits alongside
+A standalone summary of phases 121–135. It sits alongside
 [RAY_DEPTH.md](RAY_DEPTH.md) (ℤ[i]) and [QUARTIC_LAW.md](QUARTIC_LAW.md).
 **Proved** means a Lean theorem with the standard axioms only; **measured**
 means a pre-registered computation. Everything here is what classical
@@ -46,6 +46,9 @@ j ≡ m·(p−ε)/3 − ε·k mod 3 (§124, measured).
   inert prime (`quartic_inert_all`, §121) and at every split prime
   (`quartic_split_all`, §122). Evaluating that character through p mod ℓ is
   quartic reciprocity, which is not formalised.
+* The square class of a norm −1 unit ε: ε² is a non-square in G at inert
+  p and a square at split p (`unit_sq_inert`, `unit_sq_split`, §135). This
+  is the exact step behind §134's factor 7/8.
 * Not proved: the cubic law, and anything about densities.
 
 ## One model for all the statistics
@@ -88,4 +91,4 @@ three imaginary rings:
   independence for ε = 1+√2 (GRH-conditional at best).
 * Infinitely many Lucas–Wieferich primes in any of these rings.
 
-Pre-registrations: [PREREG-121](PREREG-121.md) … [PREREG-134](PREREG-134.md).
+Pre-registrations: [PREREG-121](PREREG-121.md) … [PREREG-135](PREREG-135.md).

@@ -13,3 +13,7 @@ numerically with 0 exceptions, but not proved.
 * Budget: at most 5 failed compiles.
 
 Kill: budget exhausted.
+
+## Outcome (recorded after the proof)
+
+* **P223 held:** all three theorems, standard axioms, 0 failed compiles.

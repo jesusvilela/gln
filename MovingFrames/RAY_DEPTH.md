@@ -2,7 +2,7 @@
 
 For the same questions in ℤ[ω], ℤ[√−2] and ℤ[√2], see [RINGS.md](RINGS.md).
 
-A standalone summary of phases 21–24 and 63–134. Every statement marked
+A standalone summary of phases 21–24 and 63–135. Every statement marked
 **proved** is a Lean theorem checked with only the standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`). Statements marked
 **measured** are computations, not proofs, and **conjectural** marks a
@@ -64,6 +64,7 @@ a prime p ≡ ±1 mod 4.
 | In any ℤ[√d], at inert p: Frobenius is conjugation, and (ḡ/g)^((p+1)/2) = ℓ^((p−1)/2) | [`frob_star`, `square_law_inert_sqrtd`](Phase130.lean) |
 | In any ℤ[√d], at split p: Frobenius is trivial, and (ḡ/g)^((p−1)/2) = ℓ^((p−1)/2) | [`frob_trivial`, `square_law_split_sqrtd`](Phase131.lean) |
 | ℤ[ω] via h = 2g ∈ ℤ[√−3]: the square law at split and inert p | [`square_law_eisenstein_split`, `square_law_eisenstein_inert`](Phase132.lean) |
+| In ℤ[√d]: a norm −1 unit squared is a non-square at inert p, a square at split p | [`unit_sq_inert`, `unit_sq_split`](Phase135.lean) |
 | For every split ℓ = gḡ: if 2 divides B, then r_ℓ(p) divides B/2 iff ℓ is a square mod p | [`gen_square_law_seven`, `gen_square_law_one`](Phase78.lean) (restated, redundantly, in [Phase114](Phase114.lean)) |
 | Quartic reduction, inert: at p ≡ 15 mod 16, r_ℓ(p) ∣ B/4 iff g^{(p²−1)/4} ≡ 1 mod p | [`quartic_inert`](Phase94.lean) |
 | Quartic reduction, split: at p ≡ 1 mod 16, r_ℓ(p) ∣ B/4 iff g^{(p−1)/4} ≡ ḡ^{(p−1)/4} mod π | [`quartic_split`](Phase95.lean) |
@@ -200,4 +201,4 @@ r(p) | B/4.
   * quartic reciprocity in Lean, the one classical input to the quartic law.
 
 Pre-registrations with outcomes and failed attempts:
-[PREREG-63](PREREG-63.md) … [PREREG-134](PREREG-134.md).
+[PREREG-63](PREREG-63.md) … [PREREG-135](PREREG-135.md).

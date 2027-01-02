@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–134, including these two files.
+The combined check.sh now covers phases 01–135, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and thirty-four phases can be checked together with
+degrees at ramified places. All one hundred and thirty-five phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–134 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–135 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2904,5 +2904,20 @@ every one of the 1,769,075 primes, for each g. The ℓ-entanglement (about
 1.4 SE at ℓ = 7) is too small to resolve here. The constant rests on
 Artin-type independence, which is heuristic (unconditional results of this
 kind need GRH). It is of a classical kind, so no novelty is claimed.
+
+## 135 · The unit's square class in ℤ[√d] (Lean)
+
+[Pre-registered](PREREG-135.md). [Phase135.lean](Phase135.lean):
+
+* `pow_succ_norm_inert`: at an inert prime, φ(x)^{p+1} = φ(x·x̄).
+* `unit_sq_inert`: if x·x̄ = −1, then (φ(x)²)^{(p+1)/2} = −1, so ε² is a
+  non-square in the norm-one group.
+* `unit_sq_split`: at a split prime, (φ(x)²)^{(p−1)/2} = 1 for φ(x) a unit.
+
+This is the exact step of §134, the part that yields the factor 7/8, now
+proved for every d and every unit of norm −1 (ε = 1+√2 in particular).
+The rest of that step, that 2 | [G : H_p] exactly when p ≡ 1 mod 8, still
+uses the 2-adic valuation of p − 1 and is not formalised. It compiled
+first time, with standard axioms only.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
