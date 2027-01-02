@@ -119,25 +119,31 @@ r(p) | B/4.
   exception in 236,316 held-out primes. The four mixed classes are those
   where the next 2-adic bit is free. Explained by ρ/r = gcd(ρ, 4), a
   fact proved in Lean for any field (`coll_least`, §106; checked in all
-  primes below 10⁶, §100).
+  primes below 10⁶, §100). With the square and quartic laws this predicts
+  ρ/r for every ℓ wherever the 2-adic position is fixed: 825,099 cases, no
+  exceptions (§103). The remaining cases fit independent fair higher bits
+  (χ² p ≈ 0.95, §105).
 * **Maximal depth, re-tested** (*measured*, §107–§110). This is the
   density constant C_ℓ above, rediscovered in §108 (§118 records the
   duplication). It held on further held-out ranges up to 6·10⁷, also branch
-  by branch.
-* **Two ℓ at once** (*measured*, §119). Maximal depth for both 2+i and 2+3i
-  occurs at 0.37699 of primes below 2·10⁷, against a joint model's 0.37667
-  (+0.74 SE). Independence is off by +131 SE. Two held-out pairs also fit
-  (+0.94, +0.91 SE; §120). Each branch (B odd;
-  B even with (ℓ/p) = ∓1) also fits on held-out ranges (§109–§110); with
-  2.3 million primes, ℓ = 13 and 17 also reject the uncorrected constant.
+  by branch: each branch (B odd; B even with (ℓ/p) = ∓1) fits on held-out
+  ranges (§109–§110), and with 2.3 million primes, ℓ = 13 and 17 also
+  reject the uncorrected constant.
+* **Two ℓ at once** (*measured*, §119–§120). Maximal depth for both 2+i and
+  2+3i occurs at 0.37699 of primes below 2·10⁷, against a joint model's
+  0.37667 (+0.74 SE). Independence is off by +131 SE. Two held-out pairs
+  also fit (+0.94, +0.91 SE; §120).
 * **Average depth** (*measured*, §111–§112). E[r/B] fits a Stephens-type
   constant once ℓ | B is entangled with both the square law and the
   quartic law (εp ≡ 1 mod ℓ is a fourth power). The model without the
   quartic entanglement was killed at +4.9 SE for ℓ = 5. The cube bit shows
   no analogous law (§113, which repeats the q = 3 finding above).
-  With the square and quartic laws this predicts ρ/r for every ℓ wherever
-  the 2-adic position is fixed: 825,099 cases, no exceptions (§103). The
-  remaining cases fit independent fair higher bits (χ² p ≈ 0.95, §105).
+* **The cubic analogue** (*measured*, §123–§124). In ℤ[ω], which contains
+  ζ₃, z = ḡ/g obeys an exact cubic law: z^((p−ε)/3) = ω^j with
+  j = m·(p−ε)/3 − ε·k, where m is the unit twist of g and k the cubic
+  character of εp mod ℓ. 0 exceptions in 6.19 million held-out cases. This
+  is what cubic reciprocity predicts, and it explains §113's missing cubic
+  law in ℤ[i].
 * The coprime factor 1, 2 or 4 occurs 1418, 678 and 966 times over 3062
   pairs with MN < 3000 ([factor_control.py](factor_control.py)).
 
