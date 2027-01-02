@@ -1,4 +1,4 @@
-# Eisenstein discriminants: what phases 139–182 found
+# Eisenstein discriminants: what phases 139–183 found
 
 For squarefree d ≡ 5 mod 8, ℤ[√d] has unit index 1 or 3 in O_K. Index 1
 holds exactly when d is an **Eisenstein discriminant**: the fundamental unit
@@ -30,6 +30,9 @@ at a prime that is partially ramified in a cubic field.
   proportions, a/b = 1.98 and w/b = 0.89 (§181). The pre-registered version of
   that test was invalid. Confirmed on 1.6·10⁷ fresh d (§182): a − 2b =
   +0.01 ± 0.34, w − b = −0.05 ± 0.56, and β = 1.28, 3.5 half-widths above 1.
+* **3-torsion.** Splitting by 3 | h(−3d) changes A (0.09 against 0.23) but not
+  β (1.23 against 1.12, §183). Whether the excess survives in the
+  3-torsion-free group was not decided (too little power).
 
 How this relates to the literature: the abstract of
 [Breuer–Punch](https://arxiv.org/abs/2507.06579) calls the Eisenstein
@@ -185,4 +188,4 @@ relates unit residues to Scholz's theorem. It has not been read.
   (§159), and whether the step/slope difference of §157–§158 is the same
   phenomenon.
 
-Pre-registrations: [PREREG-139](PREREG-139.md) … [PREREG-182](PREREG-182.md).
+Pre-registrations: [PREREG-139](PREREG-139.md) … [PREREG-183](PREREG-183.md).

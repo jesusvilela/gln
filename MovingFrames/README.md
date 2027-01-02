@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–182, including these two files.
+The combined check.sh now covers phases 01–183, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and eighty-two phases can be checked together with
+degrees at ramified places. All one hundred and eighty-three phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–182 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–183 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2870,7 +2870,7 @@ computed, nothing else about ε is needed. The maximal-depth share, about
 absorbs most of G. Whether an averaged constant exists (it would couple
 to Artin's problem for ε) is not addressed.
 
-**Summary of §139–§182.** [EISENSTEIN.md](EISENSTEIN.md) collects the
+**Summary of §139–§183.** [EISENSTEIN.md](EISENSTEIN.md) collects the
 Eisenstein-discriminant thread.
 
 **Summary of §121–§136.** [RINGS.md](RINGS.md) collects the five-ring
@@ -3918,5 +3918,29 @@ Taniguchi–Thorne ratio of secondary to main local density at a partially
 ramified prime. All three of its factors enter in their published
 proportions, and the single exponent β ≈ 1.25 is clearly above 1, for
 reasons still unknown.
+
+## 183 · The exponent with and without 3-torsion (one held, one underpowered)
+
+[Pre-registered](PREREG-183.md). 1.2·10⁸ < d ≤ 1.6·10⁸ with 3 ∤ d
+(3,039,641 d; h(−3d) newly computed; the two kernels agree on every
+Eisenstein bit; [eisenstein_ram3_1p6e8.txt](eisenstein_ram3_1p6e8.txt)):
+
+| group | d | β (68% range) | A |
+|---|---|---|---|
+| 3 ∤ h(−3d) | 1,739,617 | 1.23 (0.90–1.56) | 0.091 |
+| 3 \| h(−3d) | 1,300,024 | 1.12 (0.96–1.27) | 0.230 |
+
+* **P309 held:** β₀ − β₁ = +0.12 ± 0.36.
+* **P310 failed:** β₀ is only 0.7 half-widths above 1. With 1.7·10⁶ d the
+  test had too little power to show the excess inside the 3-torsion-free
+  group.
+* The 3-torsion effect shows up in A (0.09 against 0.23; see §152–§156), not
+  in the exponent. Within each group, composites again predict primes
+  (+0.05 and −0.44 SE).
+
+So 3-torsion changes the overall size of the deficit but not, at this
+precision, its per-prime exponent. Whether β > 1 survives in the
+3-torsion-free group is undecided. About 10⁷ d would settle it, but at the
+measured speed of h(−3d) that is roughly 4 hours.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

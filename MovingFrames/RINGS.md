@@ -1,6 +1,6 @@
 # z = ḡ/g in five rings: what the roots of unity decide
 
-A standalone summary of phases 121–182. It sits alongside
+A standalone summary of phases 121–183. It sits alongside
 [RAY_DEPTH.md](RAY_DEPTH.md) (ℤ[i]) and [QUARTIC_LAW.md](QUARTIC_LAW.md).
 **Proved** means a Lean theorem with the standard axioms only; **measured**
 means a pre-registered computation. Everything here is what classical
@@ -114,6 +114,7 @@ parameter. Averaged over primes, it predicts:
 | shape: log r(p) vs p^{−1/3} | 8,105,667 fresh d, 3.6·10⁸ < d ≤ 4.4·10⁸ | χ² 34.2 against 59.2 on the same 57 cells; Δχ² = +25 for Taniguchi–Thorne (§180) |
 | factors of r(p) | 8,105,658 fresh d, 4.4·10⁸ < d ≤ 5.2·10⁸ | pre-registered two-factor test invalid (omitted W); exploratory three-factor fit a/b = 1.98 (model 2), w/b = 0.89 (model 1) (§181) |
 | three factors confirmed | 16,211,399 fresh d, 6.4·10⁸ < d ≤ 8·10⁸ | a − 2b = +0.01 ± 0.34, w − b = −0.05 ± 0.56; β = 1.28 (1.20–1.36) (§182) |
+| exponent by 3 \| h(−3d) | 3,039,641 d, 1.2·10⁸ < d ≤ 1.6·10⁸ | β₀ = 1.23 (0.90–1.56), β₁ = 1.12 (0.96–1.27); A 0.091 against 0.230 (§183) |
 | fourth-power bit of u, given a square and 4 ∣ n | 30 d ≤ 50 | 1/2 within 1.06 SE (§139) |
 
 The "entanglement" is concrete. If ℓ | n, then εp ≡ 1 mod ℓ, so the laws
@@ -145,7 +146,7 @@ three imaginary rings:
   It is not a 3-torsion proxy: at d ~ 10⁸ its slope is the same with or
   without v₃(h(−3d)) (§156).
 
-The Eisenstein-discriminant thread (§139–§182) is summarised in
+The Eisenstein-discriminant thread (§139–§183) is summarised in
 [EISENSTEIN.md](EISENSTEIN.md).
 
-Pre-registrations: [PREREG-121](PREREG-121.md) … [PREREG-182](PREREG-182.md).
+Pre-registrations: [PREREG-121](PREREG-121.md) … [PREREG-183](PREREG-183.md).

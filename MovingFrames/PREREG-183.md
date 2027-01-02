@@ -15,3 +15,8 @@ checked only the join.
   β₁ for 3 | h(−3d), and the SE is the combined Δχ² = 1 half-widths.
 * **P310 (the excess does not come from 3-torsion):** β₀ exceeds 1 by more
   than one half-width.
+
+## Outcome (recorded after the run)
+
+* **P309 held:** +0.32 SE.
+* **P310 failed:** β₀ = 1.230 (0.895–1.555). The test was underpowered.
