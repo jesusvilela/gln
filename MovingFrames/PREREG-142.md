@@ -20,3 +20,10 @@ mod-p positive control (d = 7: all 9,589 primes below 10⁵ print).
   statistic Σ (k_d − λ_d)²/λ_d has χ²₂₉ p-value above 0.01.
 
 Kill: any P235 mismatch (a code error) or P236 failing.
+
+## Outcome (recorded after the run)
+
+* **P235 held:** d = 2 gives 13, 31, 1546463; d = 5 gives none.
+* **P236 held:** 64 against λ = 73.035 (99% interval 52–96).
+* **P237 held:** dispersion 27.59 on 29 df, p = 0.54.
+* Exploratory: the index-3 rings have 3 against λ = 9.64 (P = 0.013, post hoc).

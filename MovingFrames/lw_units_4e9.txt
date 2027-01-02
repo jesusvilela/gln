@@ -1,0 +1,60 @@
+D=2: 189961810 primes tested, 3 found, lambda = sum 1/p = 2.5242
+D=3: 189961810 primes tested, 2 found, lambda = sum 1/p = 2.5242
+D=5: 189961809 primes tested, 0 found, lambda = sum 1/p = 2.3242
+D=6: 189961810 primes tested, 2 found, lambda = sum 1/p = 2.5242
+D=7: 189961809 primes tested, 1 found, lambda = sum 1/p = 2.3813
+D=10: 189961809 primes tested, 4 found, lambda = sum 1/p = 2.3242
+D=11: 189961809 primes tested, 0 found, lambda = sum 1/p = 2.4333
+D=13: 189961809 primes tested, 1 found, lambda = sum 1/p = 2.4473
+D=14: 189961809 primes tested, 3 found, lambda = sum 1/p = 2.3813
+D=15: 189961809 primes tested, 4 found, lambda = sum 1/p = 2.3242
+D=17: 189961809 primes tested, 0 found, lambda = sum 1/p = 2.4654
+D=19: 189961809 primes tested, 4 found, lambda = sum 1/p = 2.4715
+D=21: 189961809 primes tested, 1 found, lambda = sum 1/p = 2.3813
+D=22: 189961809 primes tested, 4 found, lambda = sum 1/p = 2.4333
+D=23: 189961809 primes tested, 2 found, lambda = sum 1/p = 2.4807
+D=26: 189961809 primes tested, 3 found, lambda = sum 1/p = 2.4473
+D=29: 189961809 primes tested, 1 found, lambda = sum 1/p = 2.4897
+D=30: 189961809 primes tested, 0 found, lambda = sum 1/p = 2.3242
+D=31: 189961809 primes tested, 2 found, lambda = sum 1/p = 2.4919
+D=33: 189961809 primes tested, 3 found, lambda = sum 1/p = 2.4333
+D=34: 189961809 primes tested, 3 found, lambda = sum 1/p = 2.4654
+D=35: 189961808 primes tested, 3 found, lambda = sum 1/p = 2.1813
+D=37: 189961809 primes tested, 4 found, lambda = sum 1/p = 2.4971
+D=38: 189961809 primes tested, 1 found, lambda = sum 1/p = 2.4715
+D=39: 189961809 primes tested, 5 found, lambda = sum 1/p = 2.4473
+D=41: 189961809 primes tested, 3 found, lambda = sum 1/p = 2.4998
+D=42: 189961809 primes tested, 3 found, lambda = sum 1/p = 2.3813
+D=43: 189961809 primes tested, 1 found, lambda = sum 1/p = 2.5009
+D=46: 189961809 primes tested, 0 found, lambda = sum 1/p = 2.4807
+D=47: 189961809 primes tested, 1 found, lambda = sum 1/p = 2.5029
+2: 13 31 1546463 
+3: 103 2297860813 
+5: 
+6: 7 523 
+7: 1347680707 
+10: 191 643 134339 25233137 
+11: 
+13: 241 
+14: 6707879 93140353 1498255181 
+15: 181 1039 2917 2401457 
+17: 
+19: 79 1271731 13599893 31352389 
+21: 46179311 
+22: 43 73 409 28477 
+23: 7 733 
+26: 2683 3967 18587 
+29: 11 
+30: 
+31: 157 261687119 
+33: 29 37 6713797 
+34: 37 547 4733 
+35: 23 577 1325663 
+37: 7 89 257 631 
+38: 5 
+39: 5 7 37 163409 795490667 
+41: 29 53 7211 
+42: 5 43 71 
+43: 479 
+46: 
+47: 5762437 

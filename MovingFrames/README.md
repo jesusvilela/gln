@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–141, including these two files.
+The combined check.sh now covers phases 01–142, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and forty-one phases can be checked together with
+degrees at ramified places. All one hundred and forty-two phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–141 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–142 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -3046,5 +3046,28 @@ Both exact rules held at every prime for all six g: 2 | m iff
 enters the Artin constant as a factor of (1 − 1/6)/(1 − 1/18) ≈ 0.882. This
 is the expected Kummer correction, so no novelty is claimed. The test is that
 it is the only correction needed.
+
+## 142 · Wieferich primes for real quadratic units (held)
+
+[Pre-registered](PREREG-142.md). [lw_units.c](lw_units.c) searches primes
+5 ≤ p < 4·10⁹ with u^{p−(d/p)} ≡ 1 mod p², for the norm-one unit u of each
+of the 30 rings ℤ[√d], squarefree d ≤ 50 (189,961,809 primes per ring; all
+hits are in [lw_units_4e9.txt](lw_units_4e9.txt)).
+
+* **Controls held.** d = 2 gives exactly 13, 31, 1546463, the Pell–Wieferich
+  primes ([OEIS A238736](https://oeis.org/A238736): none else below 10¹⁰).
+  d = 5 gives none (Wall–Sun–Sun primes, none known). A mod-p run prints
+  every prime.
+* **Count held.** There are 64 hits against λ = Σ 1/p = 73.0 (99% interval
+  52–96, P(X ≤ 64) = 0.16). Per-ring dispersion is χ²₂₉ = 27.6, p = 0.54.
+* Examples: d = 3 gives 103 and 2297860813; d = 14 gives 6707879,
+  93140353, 1498255181; d = 7 gives only 1347680707.
+
+Exploratory, not registered: the four index-3 rings (d = 5, 13, 21, 29)
+have 3 hits against λ = 9.64 (P(X ≤ 3) = 0.013). This is a post-hoc subset,
+and the heuristic gives no mechanism, since O_K/p² = ℤ[√d]/p² for odd p.
+Phase 143 tests it on the 13 new index-3 rings. The 1/p heuristic and these
+searches are classical in kind, so no novelty is claimed for the method.
+Lists for the other d were not checked against the literature.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
