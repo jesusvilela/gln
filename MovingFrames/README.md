@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–140, including these two files.
+The combined check.sh now covers phases 01–141, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and forty phases can be checked together with
+degrees at ramified places. All one hundred and forty-one phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–140 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–141 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -3020,5 +3020,31 @@ share exactly 1. All 78 other squarefree d in [51, 200] are within 1.6 SE of
 1/3, with none above 0.5. The rule is classical (the index of ℤ[√d]^× in
 O_K^× for d ≡ 5 mod 8). What the test adds is that the Kummer factor at 3
 depends on it, and nothing else showed up.
+
+## 141 · The depth constant when the unit index is 3 (held)
+
+[Pre-registered](PREREG-141.md). In ℤ[√5] the unit u = ε² = 9+4√5 is a
+cube whenever 3 | n (§139–§140). So the q = 3 factor of the closed-form
+constant is 1 − [3|n]/3 instead of 1 − [3|n]/9, and the constant drops from
+about 0.815 to 0.719. The ramified prime 5 is correlated with the §138
+2-rule, so all small parts are averaged exactly over p mod 120ℓ
+([real_constant5.py](real_constant5.py)). Six new g, 10⁷ ≤ p < 4·10⁷
+(1,769,075 primes each):
+
+| g | N | maximal share | C (index 3) | deviation | generic C |
+|---|---|---|---|---|---|
+| 4+√5 | 11 | 0.719401 | 0.719136 | +0.78 SE | −283 SE |
+| 6+√5 | 31 | 0.719301 | 0.719056 | +0.73 SE | −283 SE |
+| 2+3√5 | −41 | 0.718979 | 0.719054 | −0.22 SE | −284 SE |
+| 1+2√5 | −19 | 0.719313 | 0.719068 | +0.73 SE | −283 SE |
+| 7+2√5 | 29 | 0.719428 | 0.719057 | +1.10 SE | −283 SE |
+| 8+√5 | 59 | 0.719032 | 0.719053 | −0.06 SE | −284 SE |
+
+Both exact rules held at every prime for all six g: 2 | m iff
+(−5/p) = (20/p) = 1 (the §138 rule, now checked for any D in
+[real_depth_d.py](real_depth_d.py)), and 3 | n ⇒ 3 | m. The unit index
+enters the Artin constant as a factor of (1 − 1/6)/(1 − 1/18) ≈ 0.882. This
+is the expected Kummer correction, so no novelty is claimed. The test is that
+it is the only correction needed.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

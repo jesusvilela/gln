@@ -2,7 +2,7 @@
 
 For the same questions in ℤ[ω], ℤ[√−2] and ℤ[√2], see [RINGS.md](RINGS.md).
 
-A standalone summary of phases 21–24 and 63–140. Every statement marked
+A standalone summary of phases 21–24 and 63–141. Every statement marked
 **proved** is a Lean theorem checked with only the standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`). Statements marked
 **measured** are computations, not proofs, and **conjectural** marks a
@@ -168,7 +168,9 @@ r(p) | B/4.
   rings ℤ[√d], squarefree d ≤ 50 (§137), and is exactly 1/4 for every
   non-square d (§138: the square class of u is ((2 + tr u)/p)). The
   3-factor is not universal: when the unit index is 3 (d = 5, 13, 21, 29,
-  53, …), u is a cube at every prime (§139, §140).
+  53, …), u is a cube at every prime (§139, §140), and the ℤ[√5] depth
+  constant drops to 0.719 accordingly: six g within 1.1 SE, generic
+  constant rejected by 283 SE (§141).
 * The coprime factor 1, 2 or 4 occurs 1418, 678 and 966 times over 3062
   pairs with MN < 3000 ([factor_control.py](factor_control.py)).
 
@@ -208,4 +210,4 @@ r(p) | B/4.
   * quartic reciprocity in Lean, the one classical input to the quartic law.
 
 Pre-registrations with outcomes and failed attempts:
-[PREREG-63](PREREG-63.md) … [PREREG-140](PREREG-140.md).
+[PREREG-63](PREREG-63.md) … [PREREG-141](PREREG-141.md).

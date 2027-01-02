@@ -1,0 +1,24 @@
+6+1s (N = 31): 1769075 primes; mean r/m: conditional 0.818431, unconditional 0.818336; maximal: conditional 0.719253, unconditional 0.719112
+   observed mean 0.818545 (SE 0.000224): conditional +0.51 SE, unconditional +0.93 SE
+   observed maximal 0.719301: conditional +0.14 SE, unconditional +0.56 SE
+   exceptions to (2 | m iff (-D/p) = ((2 + tr u)/p) = 1): 0; primes with 3 | n but 3 not dividing m: 0
+4+1s (N = 11): 1769075 primes; mean r/m: conditional 0.818441, unconditional 0.818336; maximal: conditional 0.719290, unconditional 0.719112
+   observed mean 0.818589 (SE 0.000224): conditional +0.66 SE, unconditional +1.13 SE
+   observed maximal 0.719401: conditional +0.33 SE, unconditional +0.86 SE
+   exceptions to (2 | m iff (-D/p) = ((2 + tr u)/p) = 1): 0; primes with 3 | n but 3 not dividing m: 0
+2+3s (N = -41): 1769075 primes; mean r/m: conditional 0.818363, unconditional 0.818336; maximal: conditional 0.719174, unconditional 0.719112
+   observed mean 0.818243 (SE 0.000224): conditional -0.54 SE, unconditional -0.42 SE
+   observed maximal 0.718979: conditional -0.58 SE, unconditional -0.39 SE
+   exceptions to (2 | m iff (-D/p) = ((2 + tr u)/p) = 1): 0; primes with 3 | n but 3 not dividing m: 0
+1+2s (N = -19): 1769075 primes; mean r/m: conditional 0.818424, unconditional 0.818336; maximal: conditional 0.719271, unconditional 0.719112
+   observed mean 0.818505 (SE 0.000224): conditional +0.36 SE, unconditional +0.75 SE
+   observed maximal 0.719313: conditional +0.12 SE, unconditional +0.59 SE
+   exceptions to (2 | m iff (-D/p) = ((2 + tr u)/p) = 1): 0; primes with 3 | n but 3 not dividing m: 0
+7+2s (N = 29): 1769075 primes; mean r/m: conditional 0.818374, unconditional 0.818336; maximal: conditional 0.719180, unconditional 0.719112
+   observed mean 0.818544 (SE 0.000224): conditional +0.76 SE, unconditional +0.93 SE
+   observed maximal 0.719428: conditional +0.73 SE, unconditional +0.94 SE
+   exceptions to (2 | m iff (-D/p) = ((2 + tr u)/p) = 1): 0; primes with 3 | n but 3 not dividing m: 0
+8+1s (N = 59): 1769075 primes; mean r/m: conditional 0.818344, unconditional 0.818336; maximal: conditional 0.719118, unconditional 0.719112
+   observed mean 0.818350 (SE 0.000224): conditional +0.03 SE, unconditional +0.06 SE
+   observed maximal 0.719032: conditional -0.26 SE, unconditional -0.24 SE
+   exceptions to (2 | m iff (-D/p) = ((2 + tr u)/p) = 1): 0; primes with 3 | n but 3 not dividing m: 0

@@ -19,3 +19,9 @@ are averaged exactly over p mod 120ℓ ([real_constant5.py](real_constant5.py)).
   and 3 | n ⇒ 3 | m. 0 exceptions for each g.
 
 Kill: P233 or P234 failing.
+
+## Outcome (recorded after the run)
+
+* **P233 held:** +0.78, +0.73, −0.22, +0.73, +1.10, −0.06 SE against the
+  index-3 constants; the generic constants are off by −283 to −284 SE.
+* **P234 held:** 0 exceptions to both rules for each g.
