@@ -23,3 +23,10 @@ one of them, for four g in both rings.
 
 Kill: P206 or P207 failing. Small p dominate λ, so a failure would point to
 small-prime structure rather than to the tail.
+
+## Outcome (recorded after the run)
+
+* **P206 held:** 38 in total, inside [30, 65].
+* **P207 held:** ℤ[ω] 18, ℤ[√−2] 20, both inside [12, 36].
+* All 38 confirmed by an independent Python computation; list in
+  [lw_rings_1e8.txt](lw_rings_1e8.txt).

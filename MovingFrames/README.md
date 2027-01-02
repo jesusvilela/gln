@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–126, including these two files.
+The combined check.sh now covers phases 01–127, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and twenty-six phases can be checked together with
+degrees at ramified places. All one hundred and twenty-seven phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–126 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–127 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2733,5 +2733,26 @@ So there is no cubic law. Across ℤ[i], ℤ[ω] and ℤ[√−2], a power law
 appears exactly for the roots of unity the ring contains, and the density
 follows once those laws are entangled. This is the pattern Chebotarev and
 power reciprocity predict, not a new theorem.
+
+## 127 · Lucas–Wieferich primes in ℤ[ω] and ℤ[√−2] (held)
+
+[Pre-registered](PREREG-127.md). The ℤ[i] searches (§80–§98) fit the 1/p
+heuristic. [lw_rings.c](lw_rings.c) tests z^{p−ε} ≡ 1 mod p² directly in
+the other two rings. It was validated outside the registered range, against
+Python and with a mod-p positive control. Twenty g, 5 ≤ p < 10⁸
+(5,761,452 primes each):
+
+| ring | found | λ | 99% interval |
+|---|---|---|---|
+| ℤ[ω], ten g (ℓ = 7 … 79) | 18 | 23.0 | [12, 36] |
+| ℤ[√−2], ten g (ℓ = 3 … 83) | 20 | 23.11 | [12, 36] |
+| total | 38 | 46.11 | [30, 65] |
+
+All 38 were rechecked by an independent Python computation. The largest
+are 48453023 (5+3√−2), 5963449 (6+ω) and 648841 (9+4ω); the full list is
+[lw_rings_1e8.txt](lw_rings_1e8.txt). The count is somewhat low (38 against
+46, about −1.2 σ), as in ℤ[i] (27 against 30.4). That is within noise, and
+noted without interpretation. The heuristic predicts infinitely many in
+each ring; nothing here proves it.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
