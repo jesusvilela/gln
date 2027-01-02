@@ -1,7 +1,7 @@
 /* Phase 156: like eisenstein_h3.c, but h(-3d) by enumerating divisors of m = (b^2 + 3d)/4 from a
    smallest-prime-factor table (m <= d), so d ~ 1e8 is reachable. Output as eisenstein_h3 --list:
    d, Eisenstein bit, h(-3d), omega(d). Build: gcc -O2 -o eh3b MovingFrames/eisenstein_h3b.c -lm;
-   run: ./eh3b DLO DHI */
+   run: ./eh3b DLO DHI [--primes] */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -18,10 +18,10 @@ static ll classno(ll A){ ll h=0;
   return h; }
 static int omega(ll d){ int w=0; while(d>1){ ll q=spf[d]; w++; while(d%q==0) d/=q; } return w; }
 int main(int argc,char**argv){
-  ll lo=atoll(argv[1]), hi=atoll(argv[2]);
+  ll lo=atoll(argv[1]), hi=atoll(argv[2]); int primes=argc>3&&!strcmp(argv[3],"--primes");   /* phase 157 */
   spf=calloc(hi+1,4); for(ll i=2;i<=hi;i++) if(!spf[i]) for(ll j=i;j<=hi;j+=i) if(!spf[j]) spf[j]=(uint32_t)i;
   for(ll d=lo+((5-lo)%8+8)%8; d<=hi; d+=8){
-    if(d%3==0) continue; { ll t=d; int sqf=1; while(t>1){ ll q=spf[t]; t/=q; if(t%q==0){ sqf=0; break; } } if(!sqf) continue; }
+    if(d%3==0) continue; if(primes && spf[d]!=(uint32_t)d) continue; { ll t=d; int sqf=1; while(t>1){ ll q=spf[t]; t/=q; if(t%q==0){ sqf=0; break; } } if(!sqf) continue; }
     ll s=(ll)sqrtl((long double)d); while(s*s>d) s--; while((s+1)*(s+1)<=d) s++;
     ll P=1,Q=2; int k0=1,k1=0;
     for(;;){ ll a=(P+s)/Q; int kn=(int)((a&1)*k1 ^ k0); k0=k1; k1=kn; P=a*Q-P; Q=(d-P*P)/Q; if(Q==2) break; }
