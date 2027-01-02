@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–180, including these two files.
+The combined check.sh now covers phases 01–181, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and eighty phases can be checked together with
+degrees at ramified places. All one hundred and eighty-one phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–180 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–181 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2870,7 +2870,7 @@ computed, nothing else about ε is needed. The maximal-depth share, about
 absorbs most of G. Whether an averaged constant exists (it would couple
 to Artin's problem for ε) is not addressed.
 
-**Summary of §139–§180.** [EISENSTEIN.md](EISENSTEIN.md) collects the
+**Summary of §139–§181.** [EISENSTEIN.md](EISENSTEIN.md) collects the
 Eisenstein-discriminant thread.
 
 **Summary of §121–§136.** [RINGS.md](RINGS.md) collects the five-ring
@@ -3870,5 +3870,29 @@ shape of the Taniguchi–Thorne partially-ramified ratio, which gives small
 primes far less weight. This is evidence that the ω mechanism runs through
 that local factor and not just through some decreasing function of p. The
 exponent stays above 1 (1.32 here).
+
+## 181 · The factors of r(p): a flawed test, then an exploratory repair
+
+[Pre-registered](PREREG-181.md). Fresh 4.4·10⁸ < d ≤ 5.2·10⁸ (8,105,658
+d; [eisenstein_ab_5p2e8.txt](eisenstein_ab_5p2e8.txt)).
+
+* **P305 failed as stated:** a − 2b = +0.33 ± 0.06 (+5.6 SE). The design
+  was wrong, though. The pre-registration treated the remaining factor
+  W(p) = log[(1+1/p+1/p²)/((1−p^{−5/3})(1+1/p))] as negligible ("up to
+  1 + O(1/p)"). It is not: at p = 5 it is 0.103, against 0.042 for
+  2·log(1+x) + log(1−x). The model in U and V alone therefore cannot
+  reproduce L. Its best χ² (31.2) is worse than the one-parameter fit in L
+  (30.6), so the (a, b) fit mostly absorbed the omitted W.
+* **Exploratory repair (post hoc, same data):** c = A·exp(aU + bV + wW) with
+  all three free gives a = 2.52, b = 1.27 and w = 1.13. That is a/b = 1.98
+  (Taniguchi–Thorne predicts 2) and w/b = 0.89 (predicts 1). Its χ² is
+  30.0, against 30.6 for the Taniguchi–Thorne direction with a single
+  β = 1.18. So two extra parameters buy Δχ² = 0.6.
+
+Read with the failure disclosed: the pre-registered test says nothing about
+the shape. The exploratory fit is consistent with all three factors of the
+Taniguchi–Thorne ratio entering in their published proportions, with one
+overall exponent of about 1.2. A fresh confirmation of the three-factor fit
+is still needed.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

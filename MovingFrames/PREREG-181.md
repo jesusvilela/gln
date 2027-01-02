@@ -16,3 +16,11 @@ Disclosure: the smoke run on d ≤ 4·10⁵ gave a − 2b = +0.66 ± 0.22
   (1+x) and (1−x) holds.
 * Also reported: the best (a, b), and the implied powers of (1+x) and (1−x)
   as a/β and b/β, where β comes from the one-parameter fit.
+
+## Outcome (recorded after the run)
+
+* **P305 failed:** a − 2b = +0.330 ± 0.059. The test was invalid: W(p) is
+  not negligible at small p (0.103 at p = 5). The two-parameter fit
+  (χ² 31.2) is worse than the one-parameter fit in L (30.6).
+* Exploratory, post hoc: the three-factor fit gives a = 2.52, b = 1.27,
+  w = 1.13, χ² 30.0.

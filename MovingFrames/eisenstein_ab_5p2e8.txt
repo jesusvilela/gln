@@ -1,0 +1,2 @@
+42 cells; one-parameter: beta 1.180, chi2 30.6; two-parameter: a 1.766 +- 0.267, b 0.718 +- 0.147, chi2 31.2
+a - 2b = +0.330 +- 0.059 (+5.61 SE); Taniguchi-Thorne shape predicts 0
