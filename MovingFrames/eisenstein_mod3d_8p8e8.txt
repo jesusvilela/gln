@@ -1,0 +1,8 @@
+== d mod 3 = 0
+model c = A exp(beta L): beta = 0.920 (68% range 0.670 .. 1.160), A = 0.1606, chi2 9.8 on 18 df; at beta = 1: chi2 9.9
+== d mod 3 = 1
+model c = A exp(beta L): beta = 1.180 (68% range 0.970 .. 1.390), A = 0.1460, chi2 11.5 on 23 df; at beta = 1: chi2 12.2
+== d mod 3 = 2
+model c = A exp(beta L): beta = 0.760 (68% range 0.560 .. 0.960), A = 0.1729, chi2 21.9 on 23 df; at beta = 1: chi2 23.3
+pooled (exploratory): model c = A exp(beta L): beta = 0.940 (68% range 0.820 .. 1.055), A = 0.1601, chi2 21.2 on 23 df; at beta = 1: chi2 21.5
+pooled (exploratory): within-omega slope gamma = 0.204 +- 0.132 (+1.55 SE); proportional-model value ~ mean c = 0.214

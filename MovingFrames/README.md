@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–185, including these two files.
+The combined check.sh now covers phases 01–186, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and eighty-five phases can be checked together with
+degrees at ramified places. All one hundred and eighty-six phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–185 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–186 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2870,7 +2870,7 @@ computed, nothing else about ε is needed. The maximal-depth share, about
 absorbs most of G. Whether an averaged constant exists (it would couple
 to Artin's problem for ε) is not addressed.
 
-**Summary of §139–§185.** [EISENSTEIN.md](EISENSTEIN.md) collects the
+**Summary of §139–§186.** [EISENSTEIN.md](EISENSTEIN.md) collects the
 Eisenstein-discriminant thread.
 
 **Summary of §121–§136.** [RINGS.md](RINGS.md) collects the five-ring
@@ -3988,5 +3988,33 @@ kept (1.6·10⁷ d). Every Eisenstein bit was redrawn with P(E) = 1/3 −
 The bias of the estimator, if any, is slightly downward (−0.04 ± 0.02), not
 upward. The measured β ≈ 1.25–1.35 of §175–§184 is therefore not a
 pipeline artefact. If anything it is slightly underestimated.
+
+## 186 · β by d mod 3, and a lower β on a new range (held, with a caution)
+
+[Pre-registered](PREREG-186.md). Fresh 8·10⁸ < d ≤ 8.8·10⁸ (8,105,701 d;
+[eisenstein_mod3d_8p8e8.txt](eisenstein_mod3d_8p8e8.txt)):
+
+| d mod 3 | d | β (68% range) | A |
+|---|---|---|---|
+| 0 | 2,026,422 | 0.92 (0.67–1.16) | 0.161 |
+| 1 (3 split) | 3,039,650 | 1.18 (0.97–1.39) | 0.146 |
+| 2 (3 inert) | 3,039,629 | 0.76 (0.56–0.96) | 0.173 |
+
+* **P316 held:** the largest pairwise gap, between classes 1 and 2, is
+  1.45 SE.
+* **P317 held:** A differs by 18% between d ≡ 1 and d ≡ 2 mod 3. So the local
+  behaviour at 3 shifts A.
+* **Caution (exploratory):** pooled over the classes, this range gives
+  β = 0.94 (0.82–1.06), well below the earlier ranges. The five ranges with
+  a single-β fit and a half-width are §175, §177, §174, §182 and §186. Their
+  exponents are 1.26, 1.20, 1.14, 1.28 and 0.94. The inverse-variance mean
+  is β = 1.21 ± 0.04, with heterogeneity χ² 6.7 on 4 df (p ≈ 0.15). So the
+  ranges are still consistent with one β, but the new range is 2.3 SE below
+  the mean.
+
+The best estimate stays β ≈ 1.2, about 5 SE above 1. The claims in §182–§185
+that β "clearly" exceeds 1 rest on that combined figure, not on any single
+range. If the value drifted down at large d, the β > 1 excess would be a
+finite-range effect. One more range above 9·10⁸ would test that.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

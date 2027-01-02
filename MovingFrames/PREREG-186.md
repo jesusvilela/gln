@@ -12,3 +12,9 @@ separately.
   (combined half-widths).
 * **P317:** A differs between d ≡ 1 and d ≡ 2 mod 3 by more than 10%. This
   is exploratory in direction; its size is pre-registered.
+
+## Outcome (recorded after the run)
+
+* **P316 held:** largest gap 1.45 SE.
+* **P317 held:** A is 0.146 against 0.173, an 18% difference.
+* Exploratory: the pooled β on this range is 0.940 (0.820–1.055).
