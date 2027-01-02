@@ -74,6 +74,7 @@ python3 MovingFrames/unit_index.py 2 50
 python3 MovingFrames/real_constant5.py 11
 python3 MovingFrames/real_depth_d.py run 200000 4 1 3 5 9 4
 gcc -O2 -o /tmp/lwu_check MovingFrames/lw_units.c && /tmp/lwu_check 2 3 2 0 2000000
+python3 MovingFrames/unit_wieferich_many.py /tmp/lwu_check 51 120 100000 MovingFrames/units143.txt | tail -1
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
 mkdir -p "$out/MovingFrames"

@@ -1,6 +1,6 @@
 # z = ḡ/g in five rings: what the roots of unity decide
 
-A standalone summary of phases 121–142. It sits alongside
+A standalone summary of phases 121–144. It sits alongside
 [RAY_DEPTH.md](RAY_DEPTH.md) (ℤ[i]) and [QUARTIC_LAW.md](QUARTIC_LAW.md).
 **Proved** means a Lean theorem with the standard axioms only; **measured**
 means a pre-registered computation. Everything here is what classical
@@ -76,6 +76,7 @@ parameter. Averaged over primes, it predicts:
 | cube bit of u, given 3 ∣ n | 30 d ≤ 50; then 91 d in [51, 200] | 1/3 for unit index 1; identically 1 for unit index 3 (d = 5, 13, 21, 29; 13 new d held) (§139, §140) |
 | maximal depth, unit index 3 | ℤ[√5], six g | C = 0.719 within 1.1 SE; generic 0.815 off by 283 SE (§141) |
 | unit-Wieferich primes, p < 4·10⁹ | 30 ℤ[√d], d ≤ 50 | 64 against λ = 73.0; Pell–Wieferich and Wall–Sun–Sun controls exact (§142) |
+| the 1/p rate | 1,767 fresh ℤ[√d], p < 10⁶ | 3,415 against 3,486.7 (−1.2 SE); the index-3 deficit of §142–§143 retired (§144) |
 | fourth-power bit of u, given a square and 4 ∣ n | 30 d ≤ 50 | 1/2 within 1.06 SE (§139) |
 
 The "entanglement" is concrete. If ℓ | n, then εp ≡ 1 mod ℓ, so the laws
@@ -102,4 +103,4 @@ three imaginary rings:
   independence for ε = 1+√2 (GRH-conditional at best).
 * Infinitely many Lucas–Wieferich primes in any of these rings.
 
-Pre-registrations: [PREREG-121](PREREG-121.md) … [PREREG-142](PREREG-142.md).
+Pre-registrations: [PREREG-121](PREREG-121.md) … [PREREG-144](PREREG-144.md).

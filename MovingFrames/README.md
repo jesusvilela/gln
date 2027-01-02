@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–142, including these two files.
+The combined check.sh now covers phases 01–144, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and forty-two phases can be checked together with
+degrees at ramified places. All one hundred and forty-four phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–142 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–144 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -3066,8 +3066,30 @@ hits are in [lw_units_4e9.txt](lw_units_4e9.txt)).
 Exploratory, not registered: the four index-3 rings (d = 5, 13, 21, 29)
 have 3 hits against λ = 9.64 (P(X ≤ 3) = 0.013). This is a post-hoc subset,
 and the heuristic gives no mechanism, since O_K/p² = ℤ[√d]/p² for odd p.
-Phase 143 tests it on the 13 new index-3 rings. The 1/p heuristic and these
+Phase 143 tests it on the 13 new index-3 rings, and §144 retires it. The 1/p heuristic and these
 searches are classical in kind, so no novelty is claimed for the method.
 Lists for the other d were not checked against the literature.
+
+## 143 · Index-3 rings and unit-Wieferich primes (inconclusive)
+
+[Pre-registered](PREREG-143.md). The 13 index-3 rings with 51 ≤ d ≤ 200
+have 20 hits below 4·10⁹ against λ = 31.69 (P(X ≤ 20) = 0.018). That falls
+between the pre-registered thresholds of 0.01 and 0.05. The 13 index-1
+controls (d ≡ 5 mod 8) also fell short: 24 against 32.54, P = 0.074. All
+hits are in [lw_units143_4e9.txt](lw_units143_4e9.txt). Pooled over §142–§143
+there are 108 against 137.3, concentrated below 10⁶. So the pattern looked
+like a shortfall of the 1/p heuristic in general, not an index-3 effect.
+
+## 144 · The 1/p heuristic holds (held; the §143 shortfall retired)
+
+[Pre-registered](PREREG-144.md). 1,767 fresh rings (squarefree
+51 ≤ d ≤ 3000, not used in §143), p < 10⁶
+([unit_wieferich_many.py](unit_wieferich_many.py),
+[unit_wieferich_1e6.txt](unit_wieferich_1e6.txt)): 3,415 hits against
+λ = 3,486.7, ratio 0.979 (−1.22 SE). By band, not pre-registered: [5, 10²)
+−0.55 SE, [10², 10⁴) −0.36 SE, [10⁴, 10⁶) −1.40 SE. Split p −0.64 SE, inert
+p −1.07 SE. The shortfall in §142–§143 was chance, together with selecting a
+subset after seeing the data. The index-3 observation of §142 is retired
+with it.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

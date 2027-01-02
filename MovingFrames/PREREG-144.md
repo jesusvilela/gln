@@ -14,3 +14,9 @@ The program prints λ_d = Σ 1/p per ring.
   real and the heuristic needs a correction. Both outcomes are reported.
 * Also reported, not registered: the ratio by band [5, 10²), [10², 10⁴),
   [10⁴, 10⁶), and by the class of p (split or inert).
+
+## Outcome (recorded after the run)
+
+* **P240 held:** 1,767 rings, 3,415 hits against λ = 3,486.74, ratio 0.9794
+  (−1.22 SE). The §143 shortfall is retired as chance.
+* Bands: −0.55, −0.36, −1.40 SE; split −0.64, inert −1.07 SE (not registered).
