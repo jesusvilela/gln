@@ -111,8 +111,8 @@ three imaginary rings:
 * In ℤ[√2], a proof of the constant of §134, which rests on Artin-type
   independence for ε = 1+√2 (GRH-conditional at best).
 * Infinitely many Lucas–Wieferich primes in any of these rings.
-
-Pre-registrations: [PREREG-121](PREREG-121.md) … [PREREG-152](PREREG-152.md).
 * Why the Eisenstein coefficient grows with ω(d), from 0.15 for primes by
   about 0.055 per extra factor (§150–§152). It is not the size of the
   factors, and not the sign of N(ε_d). Breuer–Punch do not discuss ω(d).
+
+Pre-registrations: [PREREG-121](PREREG-121.md) … [PREREG-152](PREREG-152.md).
