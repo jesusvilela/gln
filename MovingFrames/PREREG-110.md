@@ -12,3 +12,11 @@ and no mechanism for an excess is known.
 
 Kill of the null: either branch beyond +2 SE. That would make the excess
 an open effect to explain, not noise.
+
+## Outcome (recorded after the run)
+
+* **P183 (null) held:** ℓ = 13 branch +0.00 SE (572,836 primes); ℓ = 17
+  branch +0.92 SE (573,084 primes).
+* Not pre-registered: totals vs the uncorrected constant are +3.72 SE
+  (ℓ = 13) and +3.43 SE (ℓ = 17); vs the corrected formula +0.04 and
+  +1.32 SE.

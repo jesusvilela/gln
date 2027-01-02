@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–109, including these two files.
+The combined check.sh now covers phases 01–110, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and nine phases can be checked together with
+degrees at ramified places. All one hundred and ten phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–109 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–110 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2417,7 +2417,18 @@ tested separately on fresh ranges ([max_depth.py](max_depth.py)):
 
 All branches are within 3 SE (P181, P182). The two small-ℓ B-even
 branches are both high. That is not significant and not explained; it is
-noted as a watch item. The total for ℓ = 5 over 1.70 million primes is
+noted as a watch item (resolved as noise in §110). The total for ℓ = 5 over 1.70 million primes is
 −0.07 SE from the corrected formula and +25.8 SE from the uncorrected one.
+
+## 110 · The B-even excess was noise (held out)
+
+[Pre-registered](PREREG-110.md). On [2·10⁷, 6·10⁷), with about 573,000
+primes per branch, the B-even, (ℓ/p) = −1 branch is 0.75274 vs 0.75274
+(+0.00 SE) for ℓ = 13 and 0.75120 vs 0.75067 (+0.92 SE) for ℓ = 17. So
+§109's upward deviations do not persist. Not pre-registered here, but
+noted: at this sample size (2.29 million primes per ℓ) the uncorrected
+Artin-type constant is +3.72 SE (ℓ = 13) and +3.43 SE (ℓ = 17) off. The
+corrected formula is −0.04… +1.32 SE off, so the separation that §108's
+P180 failed to reach appears with more data.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
