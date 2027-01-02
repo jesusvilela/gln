@@ -11,3 +11,9 @@ in ℤ[ζ₃], not ℤ[i], and I have no derivation.
   deterministic on [2·10⁶, 10⁷). If none, P187 is vacuous.
 
 Kill: a P187 exception.
+
+## Outcome (recorded after the run)
+
+* **Q4:** no deterministic class. ℓ = 13: every εp mod 13 class at
+  0.326–0.338 (about 6,200 each); ℓ = 5: 0.331–0.334; p mod 9: 0.329–0.335.
+* **P187:** vacuous; the held-out range was not run.

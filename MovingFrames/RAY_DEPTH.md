@@ -1,6 +1,6 @@
 # The collision depth of Gaussian ray labels
 
-A standalone summary of phases 21–24 and 63–112. Every statement marked
+A standalone summary of phases 21–24 and 63–113. Every statement marked
 **proved** is a Lean theorem checked with only the standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`). Statements marked
 **measured** are computations, not proofs, and **conjectural** marks a
@@ -124,7 +124,8 @@ r(p) | B/4.
 * **Average depth** (*measured*, §111–§112). E[r/B] fits a Stephens-type
   constant once ℓ | B is entangled with both the square law and the
   quartic law (εp ≡ 1 mod ℓ is a fourth power). The model without the
-  quartic entanglement was killed at +4.9 SE for ℓ = 5.
+  quartic entanglement was killed at +4.9 SE for ℓ = 5. The cube bit shows
+  no analogous law (§113).
   With the square and quartic laws this predicts ρ/r for every ℓ wherever
   the 2-adic position is fixed: 825,099 cases, no exceptions (§103). The
   remaining cases fit independent fair higher bits (χ² p ≈ 0.95, §105).
@@ -167,4 +168,4 @@ r(p) | B/4.
   * quartic reciprocity in Lean, the one classical input to the quartic law.
 
 Pre-registrations with outcomes and failed attempts:
-[PREREG-63](PREREG-63.md) … [PREREG-112](PREREG-112.md).
+[PREREG-63](PREREG-63.md) … [PREREG-113](PREREG-113.md).
