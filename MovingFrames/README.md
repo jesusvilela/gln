@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–168, including these two files.
+The combined check.sh now covers phases 01–169, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and sixty-eight phases can be checked together with
+degrees at ramified places. All one hundred and sixty-nine phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–168 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–169 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2870,7 +2870,7 @@ computed, nothing else about ε is needed. The maximal-depth share, about
 absorbs most of G. Whether an averaged constant exists (it would couple
 to Artin's problem for ε) is not addressed.
 
-**Summary of §139–§168.** [EISENSTEIN.md](EISENSTEIN.md) collects the
+**Summary of §139–§169.** [EISENSTEIN.md](EISENSTEIN.md) collects the
 Eisenstein-discriminant thread.
 
 **Summary of §121–§136.** [RINGS.md](RINGS.md) collects the five-ring
@@ -3649,5 +3649,25 @@ fits all three points. One possibility is a slowly varying or nonzero limit,
 which would mean the cube conditions at 2 and at ℓ stay correlated. That is
 not established: the last step is at 1.9 SE. Stevenhagen's 1/3 does not by
 itself need the correlation to vanish.
+
+## 169 · The large-ℓ stall does not replicate (one prediction failed)
+
+[Pre-registered](PREREG-169.md). Fresh 1.03·10⁹ < d ≤ 1.09·10⁹
+(6,079,294 d; [eisenstein_lgroups.py](eisenstein_lgroups.py),
+[eisenstein_lgroups_1p09e9.txt](eisenstein_lgroups_1p09e9.txt)). Reference:
+the §166 data, scaled by the ratio of mean d^{−1/6} (0.831):
+
+* **P288 held:** the group ℓ ≤ 19 is at −0.00720 against a prediction of
+  −0.00732 (+0.45 SE).
+* **P289 failed:** the group ℓ ∈ {31, 37, 43} is at −0.00580 against
+  −0.00560 (−0.50 SE). It decays like the others.
+* The pooled slope per cube is −0.00523 ± 0.00017, matching d^{−1/6} (−0.80
+  SE) and §168's registered prediction −0.0053.
+
+So on fresh data the effect decays like d^{−1/6} from 3.5·10⁸ to 1.06·10⁹,
+for small and large ℓ alike. The §168 window (−0.00599 ± 0.00023) differs
+from this adjacent window by 2.7 SE. It looks like a fluctuation, but that is
+not shown. §168's "slow decay" should be read as unconfirmed. Over the
+whole span, the 5·10⁶ point (§167) still decays faster than d^{−1/6}.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

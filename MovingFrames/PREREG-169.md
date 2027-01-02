@@ -13,3 +13,10 @@ Fresh range: 1.03·10⁹ < d ≤ 1.09·10⁹ (`--seg`).
   d^{−1/6}-scaled prediction.
 * **P289:** the large group {31, 37, 43} is more negative than its
   d^{−1/6}-scaled prediction by more than 2 SE.
+
+## Outcome (recorded after the run)
+
+* **P288 held:** +0.45 SE. **P289 failed:** −0.50 SE.
+* Pooled slope −0.00523 ± 0.00017; the §168 window differs by 2.7 SE.
+* Disclosure: the "seen" numbers in the text above were first typed from
+  memory, then corrected to the computed values before the commit.
