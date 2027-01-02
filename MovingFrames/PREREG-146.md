@@ -22,3 +22,12 @@ Test range: 10⁴ < d ≤ 3·10⁶, in digit bins (5, 6 and 7 digits).
   in the pooled range.
 
 This is a replication at a smaller scale than the source, so no novelty.
+
+## Outcome (recorded after the run)
+
+* **P243 held:** −1.36 SE (5 digits), −1.49 SE (6 digits), −1.24 and −0.71 SE
+  (the two 7-digit runs; −1.38 SE combined).
+* **P244 held:** flat 1/3 rejected by −8.4, −16.4, −14.2 and −12.5 SE (about
+  −25 SE pooled).
+* Exploratory: pooled −2.2 SE against the formula; fitted coefficient
+  0.220 ± 0.009.

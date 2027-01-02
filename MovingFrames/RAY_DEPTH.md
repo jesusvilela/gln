@@ -2,7 +2,7 @@
 
 For the same questions in ℤ[ω], ℤ[√−2] and ℤ[√2], see [RINGS.md](RINGS.md).
 
-A standalone summary of phases 21–24 and 63–145. Every statement marked
+A standalone summary of phases 21–24 and 63–146. Every statement marked
 **proved** is a Lean theorem checked with only the standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`). Statements marked
 **measured** are computations, not proofs, and **conjectural** marks a
@@ -171,7 +171,9 @@ r(p) | B/4.
   3-factor is not universal: when the unit index is 3 (d = 5, 13, 21, 29,
   53, …), u is a cube at every prime (§139, §140), and the ℤ[√5] depth
   constant drops to 0.719 accordingly: six g within 1.1 SE, generic
-  constant rejected by 283 SE (§141). Unit-Wieferich primes below 4·10⁹
+  constant rejected by 283 SE (§141). Index 1 is the Eisenstein case:
+  its share among d ≡ 5 mod 8 follows Breuer–Punch's 1/3 − 0.201/d^{1/6}
+  within 1.5 SE per bin on 3·10⁵ held-out d (§146). Unit-Wieferich primes below 4·10⁹
   in the 30 rings: 64 against λ = 73.0, controls exact (§142). A suspected
   shortfall (§143) was retired on 1,767 fresh rings: ratio 0.979, −1.2 SE
   (§144).
@@ -214,4 +216,4 @@ r(p) | B/4.
   * quartic reciprocity in Lean, the one classical input to the quartic law.
 
 Pre-registrations with outcomes and failed attempts:
-[PREREG-63](PREREG-63.md) … [PREREG-145](PREREG-145.md).
+[PREREG-63](PREREG-63.md) … [PREREG-146](PREREG-146.md).

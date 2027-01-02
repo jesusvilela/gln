@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–145, including these two files.
+The combined check.sh now covers phases 01–146, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and forty-five phases can be checked together with
+degrees at ramified places. All one hundred and forty-six phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–145 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–146 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -3104,5 +3104,30 @@ within a budget of 6). The inert case uses φ(x)^{p+1} = 4σ and
 all 17 index-3 d ≤ 200. For example, d = 5: x = 1+√5, σ = −1, k = 2; d = 21:
 x = 5+√21, σ = 1, k = 1. So the exact rule used in §140–§141 is now a
 theorem for each of those rings.
+
+## 146 · Eisenstein discriminants: an independent check (held)
+
+[Pre-registered](PREREG-146.md). For squarefree d ≡ 5 mod 8, unit index 1
+holds exactly when d is an Eisenstein discriminant: ε_d ≡ 1 mod 2O_K, i.e.
+x² − dy² = 4 has no odd solution. Stevenhagen conjectured the proportion is
+1/3. Breuer and Punch ([arXiv:2507.06579](https://arxiv.org/abs/2507.06579);
+source-reported, computed to 10¹¹) fit 1/3 − 0.201/d^{1/6}, a secondary term
+of order x^{5/6}. [eisenstein_disc.py](eisenstein_disc.py) computes ε_d
+exactly, checks its norm, and agrees with the §140 method on d ≤ 2000. On the
+held-out range 10⁴ < d ≤ 3·10⁶ (302,943 d;
+[eisenstein_disc_3e6.txt](eisenstein_disc_3e6.txt)):
+
+| d | count | Eisenstein | share | vs 1/3 − 0.201/d^{1/6} | vs flat 1/3 |
+|---|---|---|---|---|---|
+| 5 digits | 9,118 | 2,674 | 0.2933 | −1.36 SE | −8.35 SE |
+| 6 digits | 91,188 | 28,102 | 0.3082 | −1.49 SE | −16.42 SE |
+| 7 digits (≤ 3·10⁶) | 202,637 | 63,597 | 0.3138 | −1.38 SE | −19 SE |
+
+Both predictions held. The secondary term is visible at this scale, and
+flat 1/3 is rejected by about 25 SE pooled. Exploratory: all bins fall
+slightly below the formula (pooled −2.2 SE). Fitting the coefficient here
+gives 0.220 ± 0.009 instead of 0.201, which is plausible from the
+O(x^{2/3}) terms at small d. Of the three units ℤ[√d] can miss, this
+confirms the 2/3 majority that gave §139 its surprise.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
