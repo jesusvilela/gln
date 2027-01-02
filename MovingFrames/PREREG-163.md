@@ -9,3 +9,8 @@ in §162 ([eisenstein_jump_v3.py](eisenstein_jump_v3.py)).
   share by more than 2 SE. Power note: at the §162 effect size about
   −2.6 SE is expected.
 * **P277:** for primes with 3 | h(p), the gap is within 2 SE of 0.
+
+## Outcome (recorded after the run)
+
+* **P276 failed narrowly:** −0.0074 (−1.99 SE).
+* **P277 held:** +0.0033 (+0.40 SE).

@@ -1,6 +1,6 @@
 # z = ḡ/g in five rings: what the roots of unity decide
 
-A standalone summary of phases 121–162. It sits alongside
+A standalone summary of phases 121–163. It sits alongside
 [RAY_DEPTH.md](RAY_DEPTH.md) (ℤ[i]) and [QUARTIC_LAW.md](QUARTIC_LAW.md).
 **Proved** means a Lean theorem with the standard axioms only; **measured**
 means a pre-registered computation. Everything here is what classical
@@ -96,6 +96,7 @@ parameter. Averaged over primes, it predicts:
 | rank-jump replication | 303,963 fresh d, 5·10⁶ < d ≤ 9·10⁶ | γ_R = −0.100 ± 0.037; shares 0.3248 / 0.3083 / 0.3161 (§160) |
 | rank jump among primes | 131,089 primes, 10⁶ < p ≤ 9·10⁶ | 0.3262 / 0.3118 / 0.3211; both minus jump +2.2 SE (§161) |
 | v₃ dose inside the jump cell | same data | primes flat (+0.18 SE); all d −1.8 SE (registered bar 2 missed); exploratory −3.0 SE in the both-cell (§162) |
+| both-cell dose, fresh d | 455,938 d, 9·10⁶ < d ≤ 1.5·10⁷ | −1.99 SE (bar 2: failed narrowly); primes +0.40 SE (§163) |
 | fourth-power bit of u, given a square and 4 ∣ n | 30 d ≤ 50 | 1/2 within 1.06 SE (§139) |
 
 The "entanglement" is concrete. If ℓ | n, then εp ≡ 1 mod ℓ, so the laws
@@ -127,7 +128,7 @@ three imaginary rings:
   It is not a 3-torsion proxy: at d ~ 10⁸ its slope is the same with or
   without v₃(h(−3d)) (§156).
 
-The Eisenstein-discriminant thread (§139–§162) is summarised in
+The Eisenstein-discriminant thread (§139–§163) is summarised in
 [EISENSTEIN.md](EISENSTEIN.md).
 
-Pre-registrations: [PREREG-121](PREREG-121.md) … [PREREG-162](PREREG-162.md).
+Pre-registrations: [PREREG-121](PREREG-121.md) … [PREREG-163](PREREG-163.md).

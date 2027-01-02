@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–162, including these two files.
+The combined check.sh now covers phases 01–163, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and sixty-two phases can be checked together with
+degrees at ramified places. All one hundred and sixty-three phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–162 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–163 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2870,7 +2870,7 @@ computed, nothing else about ε is needed. The maximal-depth share, about
 absorbs most of G. Whether an averaged constant exists (it would couple
 to Artin's problem for ε) is not addressed.
 
-**Summary of §139–§162.** [EISENSTEIN.md](EISENSTEIN.md) collects the
+**Summary of §139–§163.** [EISENSTEIN.md](EISENSTEIN.md) collects the
 Eisenstein-discriminant thread.
 
 **Summary of §121–§136.** [RINGS.md](RINGS.md) collects the five-ring
@@ -3488,5 +3488,25 @@ With no 3-torsion the shares are 0.3236 for all d and 0.3262 for primes.
   Q(√d) also has 3-torsion (0.3184 → 0.3086, −3.0 SE). For primes it does not
   (−0.25 SE). So §158's all-d slope comes mostly from composite d whose real
   field has 3-torsion. That needs a fresh test.
+
+## 163 · The dose where Q(√d) has 3-torsion, on fresh d (failed narrowly)
+
+[Pre-registered](PREREG-163.md). Fresh 9·10⁶ < d ≤ 1.5·10⁷ (455,938 d;
+[eisenstein_jump_v3_1p5e7.txt](eisenstein_jump_v3_1p5e7.txt)):
+
+| | v₃ = 1, 3 ∤ h(d) | v₃ ≥ 2, 3 ∤ h(d) | v₃ = 1, 3 ∣ h(d) | v₃ ≥ 2, 3 ∣ h(d) |
+|---|---|---|---|---|
+| all d | 0.3132 | 0.3093 | 0.3209 | 0.3135 |
+| primes | 0.3195 | 0.3155 | 0.3218 | 0.3251 |
+
+* **P276 failed:** for all d with 3 | h(d), the v₃ ≥ 2 share is lower by
+  −0.0074, −1.99 SE. The bar was 2, and the power note predicted −2.6.
+* **P277 held:** primes with 3 | h(p) show no gap (+0.40 SE).
+
+The sign replicates, but the §162 claim that the all-d dose sits mainly in
+the both-cell is weaker. The jump cell shows a dose of the same sign again
+(−0.0039, −1.40 SE, after −1.80 in §162). A small v₃ dose present in both
+cells of composite d fits the data as well. For primes the dose is absent in
+both cells in both ranges. Which form is right stays open.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

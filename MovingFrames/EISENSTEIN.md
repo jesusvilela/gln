@@ -1,4 +1,4 @@
-# Eisenstein discriminants: what phases 139–162 found
+# Eisenstein discriminants: what phases 139–163 found
 
 For squarefree d ≡ 5 mod 8, ℤ[√d] has unit index 1 or 3 in O_K. Index 1
 holds exactly when d is an **Eisenstein discriminant**: the fundamental unit
@@ -54,7 +54,9 @@ and 0.148 are empirical, and their numbers are source-reported here.
   −0.100 ± 0.037, §160). Among primes too: 0.3262 / 0.3118 / 0.3211 (§161).
   For primes, inside the jump cell, v₃ = 1 and v₃ ≥ 2 agree (§162). So the
   prime step is one rank jump. For all d the extra dose appears mainly where
-  Q(√d) also has 3-torsion (exploratory, −3.0 SE).
+  Q(√d) also has 3-torsion (exploratory, −3.0 SE). On fresh d that gave −1.99
+  SE against a registered bar of 2 (§163), and the jump cell again showed a
+  same-sign dose. So a small dose for composite d in both cells fits as well.
 
 ## Tools
 
@@ -77,4 +79,4 @@ and 0.148 are empirical, and their numbers are source-reported here.
   (§159), and whether the step/slope difference of §157–§158 is the same
   phenomenon.
 
-Pre-registrations: [PREREG-139](PREREG-139.md) … [PREREG-162](PREREG-162.md).
+Pre-registrations: [PREREG-139](PREREG-139.md) … [PREREG-163](PREREG-163.md).
