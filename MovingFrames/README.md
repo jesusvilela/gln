@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–125, including these two files.
+The combined check.sh now covers phases 01–126, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and twenty-five phases can be checked together with
+degrees at ramified places. All one hundred and twenty-six phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–125 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–126 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2710,5 +2710,28 @@ One deviation: a smoke test on p < 2·10⁵ for 3+ω ran before the full run.
 It is inside the registered range and is reported in the pre-registration.
 This is a heuristic Artin-type model fitted to nothing, not a theorem, and
 such constants are classical in form, so no novelty is claimed.
+
+## 126 · A third ring: ℤ[√−2] (held)
+
+[Pre-registered](PREREG-126.md). ℤ[√−2] has units ±1 only, so the
+principle of §123–§125 predicts a square law and nothing more. The a-priori
+model ([eisenstein_model2.py](eisenstein_model2.py)) entangles only the
+square law with ℓ. [sqrt2_depth.py](sqrt2_depth.py), about 1,270,604
+primes below 2·10⁷:
+
+| g | ℓ | maximal | model | unentangled |
+|---|---|---|---|---|
+| 1+√−2 | 3 | 0.598409 | 0.598329, +0.18 SE | +86.2 SE |
+| 3+√−2 | 11 | 0.562956 | 0.562649, +0.70 SE | +4.6 SE |
+| 3+2√−2 | 17 | 0.561893 | 0.561624, +0.61 SE | — |
+| 1+3√−2 | 19 | 0.561425 | 0.561482, −0.13 SE | — |
+| 3+4√−2 | 41 | 0.561295 | 0.561048, +0.56 SE | — |
+
+Control: with no cube root of unity in the ring, the cube bit has rate
+between 0.325 and 0.342 in every class of p mod 3ℓ, for ℓ = 11, 17, 19, 41.
+So there is no cubic law. Across ℤ[i], ℤ[ω] and ℤ[√−2], a power law
+appears exactly for the roots of unity the ring contains, and the density
+follows once those laws are entangled. This is the pattern Chebotarev and
+power reciprocity predict, not a new theorem.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

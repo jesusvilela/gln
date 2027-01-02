@@ -20,3 +20,11 @@ factors at every other odd q. Averaged exactly over p mod 8ℓ.
   cube rate of z in each class of p mod 3ℓ lies in [0.25, 0.42].
 
 Kill: any of P203–P205 failing.
+
+## Outcome (recorded after the run)
+
+* **P203 held:** +0.18, +0.70, +0.61, −0.13, +0.56 SE.
+* **P204 held:** the unentangled model is off by +86.2 SE (ℓ = 3) and
+  +4.6 SE (ℓ = 11).
+* **P205 held:** cube rates lie in [0.325, 0.342] for every class of p mod 3ℓ
+  (the registered ℓ = 11, 17, and also ℓ = 19, 41).
