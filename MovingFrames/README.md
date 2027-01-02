@@ -2620,4 +2620,11 @@ Both held. All three joint runs (with §119) deviate upward, by +0.7 to
 +0.9 SE. They share primes, so they are not independent tests, and this
 is noted without interpretation.
 
+Exploratory follow-up, not pre-registered: below 2·10⁷, primes with B odd
+(p ≡ 3, 5 mod 8) make up 0.500124 rather than ½, a small class
+imbalance of Chebyshev type. Using the observed class shares in place of
+½ and ⅛ reduces the deviations to +0.51, +0.70 and +0.64 SE. The
+imbalance accounts for about a quarter SE of each run; the rest is within
+noise.
+
 Run `lake env bash MovingFrames/check.sh` from the repository root.
