@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–158, including these two files.
+The combined check.sh now covers phases 01–159, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and fifty-eight phases can be checked together with
+degrees at ramified places. All one hundred and fifty-nine phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–158 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–159 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2870,7 +2870,7 @@ computed, nothing else about ε is needed. The maximal-depth share, about
 absorbs most of G. Whether an averaged constant exists (it would couple
 to Artin's problem for ε) is not addressed.
 
-**Summary of §139–§158.** [EISENSTEIN.md](EISENSTEIN.md) collects the
+**Summary of §139–§159.** [EISENSTEIN.md](EISENSTEIN.md) collects the
 Eisenstein-discriminant thread.
 
 **Summary of §121–§136.** [RINGS.md](RINGS.md) collects the five-ring
@@ -3407,5 +3407,30 @@ On the §154 data, seen before this registration, the same model gives
 lowering the share, but among primes (§157) it does not (0.216 against
 0.219). The ω slope replicates again (0.038 ± 0.014). So 3-torsion acts
 differently on primes and composite d. That is measured, not explained.
+
+## 159 · The real field's own 3-torsion (one prediction failed)
+
+[Pre-registered](PREREG-159.md). [real_classno.c](real_classno.c) counts
+cycles of reduced indefinite forms to get h⁺(d); it matches the analytic
+class number formula on all 305 d ≤ 3000. Over 10⁶ < d ≤ 5·10⁶ (303,965 d,
+all matched to §153's h(−3d); d divisible by 3 dropped in the join;
+[eisenstein_real3_5e6.txt](eisenstein_real3_5e6.txt)):
+
+| 3 ∣ h(−3d) | 3 ∣ h(d) | d | Eisenstein share |
+|---|---|---|---|
+| no | no | 177,321 | 0.3225 |
+| yes | no | 84,705 | 0.3040 |
+| yes | yes | 41,939 | 0.3129 |
+
+* **P270 held:** no d has 3 | h(d) without 3 | h(−3d), as Scholz requires.
+* **P269 held:** γ_I = 0.147 ± 0.015 with the real variable in the model.
+* **P268 failed:** γ_R = −0.098 ± 0.032 (−3.1 SE). The real variable is not
+  redundant, and its sign is opposite to the proxy's.
+
+So the drop in the Eisenstein share sits mainly with d where Q(√−3d) has
+3-torsion that Q(√d) lacks: Scholz's rank-jump case (r₃(−3d) = r₃(d) + 1).
+Where the 3-torsion is present in the real field too, the drop is about
+half as large. This is measured, not derived. It suggests that the §153–§158
+variable was measuring the reflection jump rather than real 3-torsion.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

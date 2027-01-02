@@ -1,4 +1,4 @@
-# Eisenstein discriminants: what phases 139–158 found
+# Eisenstein discriminants: what phases 139–159 found
 
 For squarefree d ≡ 5 mod 8, ℤ[√d] has unit index 1 or 3 in O_K. Index 1
 holds exactly when d is an **Eisenstein discriminant**: the fundamental unit
@@ -47,6 +47,10 @@ and 0.148 are empirical, and their numbers are source-reported here.
 * **Primes against composites.** Among primes, 3-torsion acts as a step
   (c = 0.110, 0.216, 0.219, §157; the registered slope match failed). For
   all d it is a slope (§158: the second factor of 3 adds 0.086 ± 0.042).
+* **The rank jump, not real 3-torsion.** With h(d) of Q(√d) itself (§159),
+  the share is 0.3225 with no 3-torsion, 0.3040 when only Q(√−3d) has it, and
+  0.3129 when Q(√d) has it too. The registered 'proxy suffices' prediction
+  failed at −3.1 SE.
 
 ## Tools
 
@@ -56,6 +60,7 @@ and 0.148 are empirical, and their numbers are source-reported here.
   Options `--primes`, `--omega` (with smallest-factor class and norm sign).
 * [eisenstein_h3.c](eisenstein_h3.c), [eisenstein_h3b.c](eisenstein_h3b.c):
   with h(−3d), the second by divisor enumeration (reaches 10⁸).
+* [real_classno.c](real_classno.c): h⁺(d) of Q(√d) by cycles of reduced forms.
 * [eisenstein_joint.py](eisenstein_joint.py), [eisenstein_beta.py](eisenstein_beta.py),
   [eisenstein_v3.py](eisenstein_v3.py), [eisenstein_v3p.py](eisenstein_v3p.py): fits.
 
@@ -64,6 +69,8 @@ and 0.148 are empirical, and their numbers are source-reported here.
 * Why ω(d) matters, and whether its slope shrinks with d (0.057 at ~2·10⁶,
   0.037 at ~10⁸).
 * Why 3-torsion acts as a step for primes but a slope for composite d.
-* Whether the v₃ proxy can be replaced by the 3-rank of Cl(Q(√d)) itself.
+* Why the Scholz rank jump, rather than 3-torsion in Q(√d), carries the effect
+  (§159), and whether the step/slope difference of §157–§158 is the same
+  phenomenon.
 
-Pre-registrations: [PREREG-139](PREREG-139.md) … [PREREG-158](PREREG-158.md).
+Pre-registrations: [PREREG-139](PREREG-139.md) … [PREREG-159](PREREG-159.md).

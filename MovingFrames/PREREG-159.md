@@ -16,3 +16,10 @@ c = α + β(ω − 1) + γ_I·min(v₃(h(−3d)), 2) + γ_R·[3 | h(d)].
 * **P268 (proxy suffices):** |γ_R| < 2·SE(γ_R).
 * **P269:** γ_I stays positive by more than 3 SE with γ_R in the model.
 * **P270 (Scholz, a check):** no d has 3 | h(d) with 3 ∤ h(−3d).
+
+## Outcome (recorded after the run)
+
+* **P270 held** (0 violations). **P269 held** (γ_I = 0.1471 ± 0.0150).
+* **P268 failed:** γ_R = −0.0978 ± 0.0320.
+* Deviation: real_classno.c does not skip d divisible by 3, and the join
+  drops them. All 303,965 d with 3 ∤ d were matched.
