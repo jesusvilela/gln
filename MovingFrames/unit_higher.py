@@ -1,8 +1,9 @@
 """Phase 139: cube share of u given 3 | n, and fourth-power share given 4 | n and u square, for the
-norm-one unit generator u of Z[sqrt d].  Usage: unit_higher.py N"""
+norm-one unit generator u of Z[sqrt d].  Usage: unit_higher.py N [DLO DHI]"""
 import sys
 exec(open(__file__.replace('unit_higher.py', 'unit_two_density.py')).read().split("for d in range(2, 51):")[0])
-for d in range(2, 51):
+DLO, DHI = (int(sys.argv[2]), int(sys.argv[3])) if len(sys.argv) > 3 else (2, 50)   # phase 140
+for d in range(DLO, DHI + 1):
     if not sqfree(d): continue
     x, y, s = pell(d)
     u = (x, y) if s == 1 else (x*x + d*y*y, 2*x*y); t = 2 * u[0]
