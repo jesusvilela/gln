@@ -17,3 +17,8 @@ p ≡ ε mod 3, put n = p − ε, w = −a·b⁻¹ mod ℓ (ω mod g), k with
 * The value m = "unit twist" is fixed by the rule above, not fitted.
 
 Kill: any exception.
+
+## Outcome (recorded after the run)
+
+* **P200 held:** 6,187,752 cases (515,646 primes × 12 g), 0 exceptions;
+  m = 0, 1, 2 all occur (m = 2 for both 43-g).

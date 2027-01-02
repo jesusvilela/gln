@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–122, including these two files.
+The combined check.sh now covers phases 01–124, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and twenty-two phases can be checked together with
+degrees at ramified places. All one hundred and twenty-four phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–122 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–124 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2657,5 +2657,34 @@ fourth-power bit is reduced to a quadratic or quartic character at every
 odd p ≠ ℓ. Evaluating those characters through p mod ℓ is quartic
 reciprocity, still unformalised. It compiled first time, with standard
 axioms only.
+
+## 123 · A cubic law in ℤ[ω] (held)
+
+[Pre-registered](PREREG-123.md). §113 found no cubic law for z = ḡ/g in
+ℤ[i] and suggested, untested, that the reason is ζ₃ ∉ ℤ[i]. In the
+Eisenstein integers ℤ[ω], which contain ζ₃, the analogue of the quartic
+law appears. [eisenstein_cubic.py](eisenstein_cubic.py), five g with
+ℓ = 7 to 37 and p < 2·10⁶:
+
+* whenever 9 | p − ε, z is a cube iff εp is a cube mod ℓ: 0 exceptions in
+  about 49,600 primes per g;
+* control: the fourth-power bit (i ∉ ℤ[ω]) has every class rate of εp mod
+  ℓ in [0.483, 0.513], so no law.
+
+## 124 · The cubic unit law, held out (held)
+
+[Pre-registered](PREREG-124.md). Reading §123's tables (post hoc) gave an
+exact formula for the cube root of unity z^{(p−ε)/3} = ω^j, which was then
+tested on new g and new primes. Write g = ω^m·g₀ with g₀ ≡ ±1 mod 3,
+w ≡ ω mod g in F_ℓ, and (εp)^{(ℓ−1)/3} ≡ w^k. Then
+
+> j ≡ m·(p−ε)/3 − ε·k mod 3.
+
+[eisenstein_law.py](eisenstein_law.py), twelve new g (ℓ = 43 to 97, all
+three values of m), 2·10⁶ < p < 10⁷: 6,187,752 cases, 0 exceptions.
+
+This is the behaviour cubic reciprocity predicts for the character of ḡ/g,
+so I claim no novelty. It confirms §113's explanation: the law appears
+exactly when the root of unity lies in the ring.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.
