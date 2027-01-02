@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–164, including these two files.
+The combined check.sh now covers phases 01–165, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and sixty-four phases can be checked together with
+degrees at ramified places. All one hundred and sixty-five phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–164 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–165 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2870,7 +2870,7 @@ computed, nothing else about ε is needed. The maximal-depth share, about
 absorbs most of G. Whether an averaged constant exists (it would couple
 to Artin's problem for ε) is not addressed.
 
-**Summary of §139–§164.** [EISENSTEIN.md](EISENSTEIN.md) collects the
+**Summary of §139–§165.** [EISENSTEIN.md](EISENSTEIN.md) collects the
 Eisenstein-discriminant thread.
 
 **Summary of §121–§136.** [RINGS.md](RINGS.md) collects the five-ring
@@ -3537,5 +3537,38 @@ derived, and a wider literature search was not made.
 [Dalla Torre's thesis](https://hdl.handle.net/1887/82075) links unit
 residues to Scholz's theorem. It was not read, and it is the obvious next
 source.
+
+## 165 · Cubes at 3 and at tame primes (the "special to 3" idea killed)
+
+[Pre-registered](PREREG-165.md). Dalla Torre's thesis (Thm 8.23) makes the
+rank jump a local condition at 3. Checked: on all 6,752 d ≤ 10⁵ with
+3 ∤ h(d), the jump occurs exactly when ε⁸ ≡ 1 mod 9. That is classical and
+verified here, not new. The Eisenstein condition is itself a cube condition
+at 2: ε mod 2 lies in 𝔽₄*, of order 3, and d ∈ E iff it is 1.
+[eisenstein_cube.c](eisenstein_cube.c) reduces ε mod 4·9·7·13 along the
+continued fraction, validated on d ≤ 10⁵. On fresh 2·10⁸ < d ≤ 3·10⁸
+(7.6·10⁶ d; [eisenstein_cube_3e8.txt](eisenstein_cube_3e8.txt)):
+
+| ℓ | share, ε not a cube at ℓ | share, ε a cube at ℓ | difference |
+|---|---|---|---|
+| 3 | 0.3280 | 0.3199 | −22.4 SE |
+| 7 | 0.3289 | 0.3234 | −16.7 SE |
+| 13 | 0.3283 | 0.3236 | −14.7 SE |
+
+* **P278 held:** a 3-adic cube lowers the share (−22.4 SE).
+* **P279 failed, and the kill fired:** the tame primes move it by −16.7 and
+  −14.7 SE.
+* Design flaw, found after the run: for inert ℓ ≡ 1 mod 3, every unit of
+  norm ±1 is a cube, since that subgroup has order 2(ℓ + 1), prime to 3. So
+  the tame flag partly recorded (d/ℓ). Exploratory split on 2·10⁸ < d ≤
+  2.25·10⁸: among split ℓ, a cube gives 0.3175 against 0.3290 at ℓ = 7, and
+  0.3183 against 0.3285 at ℓ = 13. That is as large as at 3 (0.3200 against
+  0.3286 when 3 splits).
+
+So the 3-torsion effect of §153–§163 looks like one case of a wider
+pattern: ε being a local cube at a prime makes ε ≡ 1 mod 2 (a cube at 2)
+less likely. A candidate link to the ω trend, untested: at ℓ | d, ε² ≡ N(ε)
+mod the prime above ℓ, which forces a cube when ℓ ≡ 1 mod 3. No mechanism
+is derived.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

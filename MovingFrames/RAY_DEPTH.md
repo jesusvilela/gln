@@ -2,7 +2,7 @@
 
 For the same questions in ℤ[ω], ℤ[√−2] and ℤ[√2], see [RINGS.md](RINGS.md).
 
-A standalone summary of phases 21–24 and 63–164. Every statement marked
+A standalone summary of phases 21–24 and 63–165. Every statement marked
 **proved** is a Lean theorem checked with only the standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`). Statements marked
 **measured** are computations, not proofs, and **conjectural** marks a
@@ -193,7 +193,9 @@ r(p) | B/4.
   drop sits with the Scholz rank jump: shares 0.3225 / 0.3040 / 0.3129 for no
   3-torsion / imaginary only / real as well (§159), replicated on fresh d
   (γ_R = −0.100 ± 0.037, §160), and among primes alone (+2.2 SE, §161). Within the jump cell the prime
-  share does not depend on v₃ (§162, again in §163). Unit-Wieferich primes below 4·10⁹
+  share does not depend on v₃ (§162, again in §163). The effect is one case
+  of a wider pattern: ε a local cube at ℓ = 3, 7 or 13 lowers the share
+  (§165). Unit-Wieferich primes below 4·10⁹
   in the 30 rings: 64 against λ = 73.0, controls exact (§142). A suspected
   shortfall (§143) was retired on 1,767 fresh rings: ratio 0.979, −1.2 SE
   (§144).
@@ -236,4 +238,4 @@ r(p) | B/4.
   * quartic reciprocity in Lean, the one classical input to the quartic law.
 
 Pre-registrations with outcomes and failed attempts:
-[PREREG-63](PREREG-63.md) … [PREREG-163](PREREG-163.md).
+[PREREG-63](PREREG-63.md) … [PREREG-165](PREREG-165.md).

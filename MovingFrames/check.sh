@@ -79,6 +79,7 @@ gcc -O2 -o /tmp/eis_check MovingFrames/eisenstein_fast.c -lm && /tmp/eis_check 5
 gcc -O2 -o /tmp/eh3_check MovingFrames/eisenstein_h3.c -lm && /tmp/eh3_check 5 20000
 gcc -O2 -o /tmp/eh3b_check MovingFrames/eisenstein_h3b.c -lm && /tmp/eh3b_check 5 300000 > /tmp/eh3b.txt && python3 MovingFrames/eisenstein_beta.py /tmp/eh3b.txt | tail -1
 gcc -O2 -o /tmp/rcn_check MovingFrames/real_classno.c -lm && /tmp/rcn_check 5 300000 > /tmp/rcn.txt && python3 MovingFrames/eisenstein_real3.py /tmp/rcn.txt /tmp/eh3b.txt > /tmp/rcn_fit.txt && head -1 /tmp/rcn_fit.txt
+gcc -O2 -o /tmp/ecube_check MovingFrames/eisenstein_cube.c -lm && /tmp/ecube_check 5 200000 > /tmp/ecube.txt && head -2 /tmp/ecube.txt
 python3 MovingFrames/real_constant5.py 11
 python3 MovingFrames/real_depth_d.py run 200000 4 1 3 5 9 4
 gcc -O2 -o /tmp/lwu_check MovingFrames/lw_units.c && /tmp/lwu_check 2 3 2 0 2000000

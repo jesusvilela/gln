@@ -19,3 +19,10 @@ never computed here. For each ℓ, d with ℓ | d are excluded.
   2 SE, and the same at 13.
 * **Kill, for "special to 3":** either tame prime moves the share by more
   than 3 SE.
+
+## Outcome (recorded after the run)
+
+* **P278 held:** −0.0081 (−22.41 SE).
+* **P279 failed; kill fired:** ℓ = 7 −16.68 SE, ℓ = 13 −14.69 SE.
+* Design flaw: for inert ℓ ≡ 1 mod 3, norm-±1 units are automatically
+  cubes. The exploratory split by (d/ℓ) is in README §165.
