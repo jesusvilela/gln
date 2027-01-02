@@ -7,12 +7,12 @@ Stevenhagen conjectured that a third of such d are Eisenstein. This thread
 reached the question from unit statistics (§139) and then measured it. All
 results are pre-registered. Failures are listed with the rest.
 
-## Current best description (§175–§178)
+## Current best description (§175–§187)
 
-Write the Eisenstein share as 1/3 − c(d)/d^{1/6}. Then, on 3·10⁷ fresh d
-up to 2.8·10⁸,
+Write the Eisenstein share as 1/3 − c(d)/d^{1/6}. Then, on about 10⁸
+fresh d from 2·10⁷ to 1.18·10⁹,
 
-  c(d) ≈ 0.15 · ∏_{p | d} r(p)^{1.2},
+  c(d) ≈ A · ∏_{p | d} r(p)^β,  A ≈ 0.15,  β = 1.20 ± 0.04,
   r(p) = (1+x)²(1−x)(1+1/p+1/p²) / ((1−p^{−5/3})(1+1/p)), x = p^{−1/3}.
 
 Here r(p) is the Taniguchi–Thorne ratio of secondary to main local density
@@ -65,6 +65,15 @@ This equals the Taniguchi–Thorne r(p) identically, agreeing to 10⁻¹⁵ for
 so any ring-versus-field correction sits at p = 2. That would change A, not
 the per-prime exponent. The Harvard thesis was not readable (bot
 protection).
+
+Checks passed so far:
+
+* β is the same across d-ranges (six ranges, χ² 6.9 on 5 df), across small
+  and large p, across p mod 3 and d mod 3, and with or without
+  3-torsion (§178–§187).
+* A depends on the 3-part and on d mod 3. It is 0.09 when 3 ∤ h(−3d) and
+  0.22 when 3 | h(−3d), and it shifts by 18% between d ≡ 1 and d ≡ 2 mod 3.
+* On synthetic data the pipeline shows no upward bias in β (§185).
 
 A and the exponent are fitted, not derived. What has not been derived:
 
