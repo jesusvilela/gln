@@ -13,3 +13,9 @@ with roughly 1.7 times its share, not subtle departures.
 * **P307:** |w − b| < 2 SE.
 * **P308:** the one-parameter β exceeds 1 by more than 2 SE, where the SE
   comes from the Δχ² = 1 half-width of the §175 script on the same data.
+
+## Outcome (recorded after the run)
+
+* **P306 held:** +0.02 SE.
+* **P307 held:** −0.09 SE.
+* **P308 held:** β = 1.280 (1.200–1.360).

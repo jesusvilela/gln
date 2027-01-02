@@ -198,7 +198,7 @@ lean -DwarningAsError=true MovingFrames/Phase05.lean
 lean -DwarningAsError=true MovingFrames/Phase06.lean
 ```
 
-The combined check.sh now covers phases 01–181, including these two files.
+The combined check.sh now covers phases 01–182, including these two files.
 
 ## 07 · From one endpoint to an entire history
 
@@ -370,7 +370,7 @@ ideal-indexed data. Equality of the original unsieved series does not imply
 equality of the filtered series. The proofs do not construct automorphic
 representations or Hecke characters realizing the probes, prove convergence
 or comparison for the challenge's families, or identify local monodromy
-degrees at ramified places. All one hundred and eighty-one phases can be checked together with
+degrees at ramified places. All one hundred and eighty-two phases can be checked together with
 `lake env bash MovingFrames/check.sh`.
 
 ## 13 · Which character did we actually construct?
@@ -447,7 +447,7 @@ comparisons from the original untwisted equality. A construction of suitable
 idele-class twists with the analytic identities for the challenge remains
 open. Three depths still involve all prime-power exponents in this proof.
 
-Run `lake env bash MovingFrames/check.sh` to check phases 01–181 together.
+Run `lake env bash MovingFrames/check.sh` to check phases 01–182 together.
 
 ## 16 · Which changes of frame really distinguish two ideals?
 
@@ -2870,7 +2870,7 @@ computed, nothing else about ε is needed. The maximal-depth share, about
 absorbs most of G. Whether an averaged constant exists (it would couple
 to Artin's problem for ε) is not addressed.
 
-**Summary of §139–§181.** [EISENSTEIN.md](EISENSTEIN.md) collects the
+**Summary of §139–§182.** [EISENSTEIN.md](EISENSTEIN.md) collects the
 Eisenstein-discriminant thread.
 
 **Summary of §121–§136.** [RINGS.md](RINGS.md) collects the five-ring
@@ -3894,5 +3894,29 @@ the shape. The exploratory fit is consistent with all three factors of the
 Taniguchi–Thorne ratio entering in their published proportions, with one
 overall exponent of about 1.2. A fresh confirmation of the three-factor fit
 is still needed.
+
+## 182 · The three factors confirmed; the exponent is above 1 (held)
+
+[Pre-registered](PREREG-182.md). Fresh 6.4·10⁸ < d ≤ 8·10⁸ (16,211,399
+d; [eisenstein_ab3_8e8.txt](eisenstein_ab3_8e8.txt)):
+
+* **P306 and P307 held.** The three-factor fit gives a = 2.52, b = 1.26 and
+  w = 1.21, with a − 2b = +0.01 ± 0.34 and w − b = −0.05 ± 0.56. Its χ²
+  equals that of the one-parameter Taniguchi–Thorne fit (44.7). The three
+  factors of r(p) enter in their published proportions.
+* **P308 held:** β = 1.28 (68% range 1.20–1.36), 3.5 half-widths above 1.
+  At β = 1 the χ² is 36.5, against 25.2 at the best fit, on 23 df.
+* By-products on the same data:
+  * the within-ω slope is +3.9 SE from zero (the §175 result);
+  * composites predict primes to within 0.73 SE (the §177 result).
+* As before, the pre-registered two-factor (U, V) fit is mis-specified
+  (+8.7 SE against the wrong null; see §181).
+
+On the evidence of §175–§182 the rise with ω has a precise form. The
+Eisenstein deficit coefficient is A·∏_{p|d} r(p)^β, where r(p) is the
+Taniguchi–Thorne ratio of secondary to main local density at a partially
+ramified prime. All three of its factors enter in their published
+proportions, and the single exponent β ≈ 1.25 is clearly above 1, for
+reasons still unknown.
 
 Run `lake env bash MovingFrames/check.sh` from the repository root.

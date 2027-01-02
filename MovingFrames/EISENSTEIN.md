@@ -1,4 +1,4 @@
-# Eisenstein discriminants: what phases 139–181 found
+# Eisenstein discriminants: what phases 139–182 found
 
 For squarefree d ≡ 5 mod 8, ℤ[√d] has unit index 1 or 3 in O_K. Index 1
 holds exactly when d is an **Eisenstein discriminant**: the fundamental unit
@@ -28,7 +28,8 @@ at a prime that is partially ramified in a cubic field.
 * **The shape.** It beats the plain Σ p^{−1/3} weighting by Δχ² = 25 on the
   same cells (§180). Exploratory: its three factors enter in the published
   proportions, a/b = 1.98 and w/b = 0.89 (§181). The pre-registered version of
-  that test was invalid.
+  that test was invalid. Confirmed on 1.6·10⁷ fresh d (§182): a − 2b =
+  +0.01 ± 0.34, w − b = −0.05 ± 0.56, and β = 1.28, 3.5 half-widths above 1.
 
 A and the exponent are fitted, not derived. What has not been derived:
 
@@ -161,4 +162,4 @@ relates unit residues to Scholz's theorem. It has not been read.
   (§159), and whether the step/slope difference of §157–§158 is the same
   phenomenon.
 
-Pre-registrations: [PREREG-139](PREREG-139.md) … [PREREG-181](PREREG-181.md).
+Pre-registrations: [PREREG-139](PREREG-139.md) … [PREREG-182](PREREG-182.md).
